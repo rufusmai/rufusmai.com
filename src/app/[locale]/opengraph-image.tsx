@@ -4,6 +4,13 @@ import { getTranslations } from 'next-intl/server';
 import { type Locale, routing } from '@/i18n/routing';
 import { iconDataUrl } from '@/lib/logoMarkup';
 import { loadOgFonts } from '@/lib/ogFonts';
+import { color, withAlpha } from '@/lib/tokens';
+
+// The share image uses the design system's dark colours
+const ground = color('background', 'dark');
+const ink = color('foreground', 'dark');
+const wing = color('brand-wing', 'dark');
+const muted = color('muted-foreground', 'dark');
 
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
@@ -37,9 +44,8 @@ export default async function OpenGraphImage({
         alignItems: 'center',
         justifyContent: 'space-between',
         padding: '72px 88px',
-        background:
-          'radial-gradient(circle at 80% 30%, rgba(209, 99, 61, 0.28), transparent 55%), #18181b',
-        color: '#fafafa',
+        background: `radial-gradient(circle at 80% 30%, ${withAlpha(wing, 0.28)}, transparent 55%), ${ground}`,
+        color: ink,
         fontFamily: 'Geist',
       }}
     >
@@ -49,7 +55,7 @@ export default async function OpenGraphImage({
             fontSize: 22,
             letterSpacing: 6,
             textTransform: 'uppercase',
-            color: '#d1633d',
+            color: wing,
           }}
         >
           {t('eyebrow')}
@@ -72,18 +78,18 @@ export default async function OpenGraphImage({
             fontStyle: 'italic',
             fontSize: 64,
             fontWeight: 400,
-            color: '#d1633d',
+            color: wing,
             marginTop: 8,
           }}
         >
           {t('title')}
         </div>
-        <div style={{ fontSize: 26, color: '#a1a1aa', marginTop: 40 }}>
+        <div style={{ fontSize: 26, color: muted, marginTop: 40 }}>
           {brands}
         </div>
       </div>
       <img
-        src={iconDataUrl('#fafafa', '#d1633d')}
+        src={iconDataUrl(color('brand-ink', 'dark'), wing)}
         width={340}
         height={340}
         alt=""

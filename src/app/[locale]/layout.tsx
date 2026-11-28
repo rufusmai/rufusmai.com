@@ -14,6 +14,7 @@ import { SiteHeader } from '@/components/site/SiteHeader';
 import type { LocaleParams } from '@/i18n/request';
 import { routing } from '@/i18n/routing';
 import { HOST } from '@/lib/metadata';
+import { color } from '@/lib/tokens';
 import { cn } from '@/lib/utils';
 
 // Headlines and captions: Bricolage Grotesque with its optical size axis for
@@ -65,7 +66,7 @@ export async function generateMetadata({
 }
 
 export const viewport: Viewport = {
-  themeColor: '#fafafa',
+  themeColor: color('background'),
   // The site has a light design only; keeps form controls and scrollbars light
   colorScheme: 'light',
 };
