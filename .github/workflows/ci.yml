@@ -4,6 +4,11 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+  # yarn install reads @rufusmai/design-system from GitHub Packages
+  packages: read
+
 jobs:
   ci:
     runs-on: ubuntu-latest
@@ -16,15 +21,32 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: 24
+          # The automatic package manager cache runs `yarn cache dir` with the
+          # runner's global Yarn 1, which refuses to run in a project that
+          # pins Yarn 4 in packageManager. Corepack isn't enabled yet here.
+          package-manager-cache: false
 
       - name: Enable corepack
         run: corepack enable
 
       - name: Install dependencies
         run: yarn install --immutable
+        env:
+          # .yarnrc.yml authenticates the @rufusmai scope with NPM_TOKEN. The
+          # package must grant this repository read access under "Manage
+          # Actions access" in its package settings.
+          NPM_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # next-env.d.ts (image import types) and .next/types are gitignored and
+      # only written by next dev/build; without them lint sees error types
+      - name: Generate Next.js types
+        run: yarn next typegen
 
       - name: Lint
         run: yarn lint
+
+      - name: Check design system copies
+        run: yarn design-system:check
 
       - name: Check formatting
         run: yarn format:check
