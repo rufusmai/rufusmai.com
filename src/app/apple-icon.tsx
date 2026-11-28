@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og';
 
 import { iconDataUrl } from '@/lib/logoMarkup';
+import { color } from '@/lib/tokens';
 
 export const size = { width: 180, height: 180 };
 export const contentType = 'image/png';
@@ -14,12 +15,12 @@ export default function AppleIcon() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: '#fafafa',
+        background: color('background'),
       }}
     >
       {}
       <img
-        src={iconDataUrl('#18181b', '#c75a34')}
+        src={iconDataUrl(color('brand-ink'), color('brand-wing'))}
         width={136}
         height={136}
         alt=""

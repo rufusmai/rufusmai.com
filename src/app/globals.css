@@ -1,33 +1,14 @@
 @import 'tailwindcss';
+/* Colours, radii, shadows and easing from the rufusmai design system: the
+   :root variables (light only here, the site never sets .dark) and the
+   utilities on top of them. Brand book: system/README.md in the package. */
+@import '@rufusmai/design-system/tailwind.css';
 @import 'tw-animate-css';
 
 @plugin '@tailwindcss/typography';
 
-/* Design tokens, see design-system/rufusmai/MASTER.md */
+/* Fonts, the fluid type scale and the animations stay in the site for now */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-button: var(--button);
-  --color-button-foreground: var(--button-foreground);
-  --color-brand-wing: var(--brand-wing);
-  --color-brand-ink: var(--brand-ink);
-
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-heading:
     var(--font-bricolage-grotesque), ui-sans-serif, system-ui, sans-serif;
@@ -36,13 +17,6 @@
   --font-caption:
     var(--font-bricolage-grotesque), ui-sans-serif, system-ui, sans-serif;
   --font-caption--font-variation-settings: 'wdth' 80;
-
-  --radius-sm: calc(var(--radius) * 0.5);
-  --radius-md: calc(var(--radius) * 0.75);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.25);
-  --radius-2xl: calc(var(--radius) * 1.5);
-  --radius-3xl: calc(var(--radius) * 2);
 }
 
 @theme {
@@ -59,12 +33,6 @@
   /* Condensed Bricolage captions run small, so they sit at 13px, not 12px */
   --text-caption: 0.8125rem;
   --text-caption--line-height: 1.4;
-
-  --shadow-soft: 0 1px 2px rgb(24 24 27 / 0.06);
-  --shadow-card: 0 8px 24px -12px rgb(24 24 27 / 0.18);
-  --shadow-lift: 0 24px 48px -24px rgb(176 74 38 / 0.28);
-
-  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 
   --animate-float: float 7s ease-in-out infinite;
   --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
@@ -105,36 +73,6 @@
       transform: scale(0.8);
     }
   }
-}
-
-:root {
-  /* Light design only, also for form controls and scrollbars */
-  color-scheme: light;
-  --radius: 0.875rem;
-  --background: #fafafa;
-  --foreground: #18181b;
-  --card: #ffffff;
-  --card-foreground: #18181b;
-  --popover: #ffffff;
-  --popover-foreground: #18181b;
-  --primary: #b04a26;
-  --primary-foreground: #ffffff;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #18181b;
-  --muted: #f4f4f5;
-  --muted-foreground: #52525b;
-  /* Quiet hover surface for ghost buttons and menu rows: primary at 6% over
-     the background, with primary text on it (4.8:1) */
-  --accent: #f6efed;
-  --accent-foreground: #b04a26;
-  --destructive: #dc2626;
-  --border: #e4e4e7;
-  --input: #d4d4d8;
-  --ring: #b04a26;
-  --button: #b04a26;
-  --button-foreground: #ffffff;
-  --brand-wing: #c75a34;
-  --brand-ink: #18181b;
 }
 
 @layer base {

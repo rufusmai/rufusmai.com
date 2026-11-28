@@ -13,7 +13,9 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix && prettier --write .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "design-system:sync": "node scripts/sync-design-system.mjs",
+    "design-system:check": "node scripts/sync-design-system.mjs --check"
   },
   "dependencies": {
     "@aws-sdk/client-sesv2": "^3.1156.0",

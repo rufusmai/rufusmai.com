@@ -1,4 +1,5 @@
-// Generated from rufusmai-branding/logos/export/{logo,icon}.svg — do not edit by hand.
+// Generated from @rufusmai/design-system/logos/{logo,icon}.svg by
+// scripts/sync-design-system.mjs — do not edit by hand.
 
 export interface LogoPath {
   d: string;
