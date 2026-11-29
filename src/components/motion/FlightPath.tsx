@@ -6,7 +6,7 @@ import {
   useReducedMotion,
   useScroll,
 } from 'motion/react';
-import { useCallback, useEffect, useId, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 
 import {
   BeetleCard,
@@ -28,6 +28,9 @@ const SMOOTH_TIME = 0.25;
 /** The tip of the path follows this line, as a fraction of the viewport. */
 const READING_LINE = 0.6;
 const SAMPLE_STEP = 6;
+/** The dots of the path: each DASH long, GAP apart. */
+const DASH = 5;
+const GAP = 11;
 /** Radius of the rounded corners between margin runs and crossings. */
 const CORNER_RADIUS = 140;
 /**
@@ -69,11 +72,9 @@ const COVER_INSET = 48;
  * clicked, it tells why the logo is a red Maikäfer.
  */
 export function FlightPath({ children }: { children: React.ReactNode }) {
-  const maskId = useId();
   const container = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
   const trail = useRef<SVGPathElement>(null);
-  const reveal = useRef<SVGPathElement>(null);
   const beetle = useRef<HTMLButtonElement>(null);
   const card = useRef<BeetleCardHandle>(null);
   const shown = useRef(false);
@@ -83,6 +84,8 @@ export function FlightPath({ children }: { children: React.ReactNode }) {
   const lastLength = useRef(0);
   const facing = useRef(1);
   const geometry = useRef<Geometry | null>(null);
+  /** How many dots are drawn, -1 after a rebuild. */
+  const drawnDots = useRef(-1);
   const introState = useRef<'waiting' | 'running' | 'done'>('waiting');
   const reduceMotion = useReducedMotion() ?? false;
   const { scrollY } = useScroll();
@@ -94,7 +97,7 @@ export function FlightPath({ children }: { children: React.ReactNode }) {
   /** Draws the path up to `length` and puts the beetle at its tip. */
   const paint = useCallback((length: number) => {
     const g = geometry.current;
-    if (!g || !trail.current || !reveal.current || !beetle.current) return;
+    if (!g || !trail.current || !beetle.current) return;
     const at = Math.min(g.total, Math.max(0, length));
     // Scrolling back up, the beetle turns round and flies back along the path
     if (Math.abs(at - lastLength.current) > 0.5) {
@@ -102,7 +105,19 @@ export function FlightPath({ children }: { children: React.ReactNode }) {
     }
     lastLength.current = at;
 
-    reveal.current.style.strokeDashoffset = String(g.total - at);
+    // Only the dots the beetle has passed, so they stay where they are. A
+    // dash pattern instead of an SVG mask: Safari renders a mask in software,
+    // over the whole height of the page, on every frame (half the frame rate)
+    const dots = Math.max(0, Math.floor((at - DASH) / (DASH + GAP)) + 1);
+    if (dots !== drawnDots.current) {
+      drawnDots.current = dots;
+      trail.current.style.visibility = dots ? 'visible' : 'hidden';
+      if (dots) {
+        trail.current.style.strokeDasharray = `${`${DASH} ${GAP} `.repeat(
+          dots - 1
+        )}${DASH} ${g.total}`;
+      }
+    }
 
     const tip = trail.current.getPointAtLength(at);
     const behind = trail.current.getPointAtLength(Math.max(0, at - 8));
@@ -176,7 +191,7 @@ export function FlightPath({ children }: { children: React.ReactNode }) {
 
   const build = useCallback(() => {
     const root = container.current;
-    if (!root || !svg.current || !trail.current || !reveal.current) return;
+    if (!root || !svg.current || !trail.current) return;
     if (!window.matchMedia(MEDIA_QUERY).matches) {
       geometry.current = null;
       return;
@@ -221,7 +236,6 @@ export function FlightPath({ children }: { children: React.ReactNode }) {
     svg.current.setAttribute('height', String(box.height));
     svg.current.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
     trail.current.setAttribute('d', path);
-    reveal.current.setAttribute('d', path);
     const landing = runs[runs.length - 1];
     if (pad.current) {
       pad.current.style.transform = `translate(${landing.x - PAD_SIZE / 2}px, ${
@@ -235,7 +249,7 @@ export function FlightPath({ children }: { children: React.ReactNode }) {
       samples.push({ length, y: trail.current.getPointAtLength(length).y });
     }
 
-    reveal.current.style.strokeDasharray = `${total} ${total}`;
+    drawnDots.current = -1;
     geometry.current = { total, samples };
 
     if (introState.current === 'waiting') {
@@ -286,19 +300,14 @@ export function FlightPath({ children }: { children: React.ReactNode }) {
         fill="none"
         className="pointer-events-none absolute top-0 left-0 -z-10 hidden xl:block"
       >
-        <defs>
-          <mask id={maskId} maskUnits="userSpaceOnUse">
-            <path ref={reveal} stroke="white" strokeWidth={10} />
-          </mask>
-        </defs>
+        {/* Hidden until the first paint sets its dots */}
         <path
           ref={trail}
-          mask={`url(#${maskId})`}
+          visibility="hidden"
           stroke="var(--primary)"
           strokeOpacity={0.55}
           strokeWidth={2}
           strokeLinecap="round"
-          strokeDasharray="5 11"
         />
       </svg>
       <div

@@ -80,7 +80,10 @@ Overrides `MASTER.md` for the landing page (`/de`, `/en`).
   `data-flight="x,y;x,y"` attributes (`x` as a fraction, `L`/`R` for the margin middle, `R~200` for
   the margin middle where the element covers it and 200px further in where it doesn't; the hero's
   markers span the shrunk card's width, `--card-side`). A sideways step under 48px is straightened
-  out instead of rounded (it would show as a kink). Wide screens (≥1280px) only.
+  out instead of rounded (it would show as a kink). The dots behind the beetle are drawn with a
+  dash pattern that lists only the dots it has passed, not with an SVG mask: Safari renders a mask
+  in software over the whole height of the page on every frame, which halved its frame rate (36
+  instead of 72 fps while scrolling). Wide screens (≥1280px) only.
 - **Hero motion:** word-by-word headline reveal, CTAs fade in after the headline, scroll hint pulses
   (on phones and portrait screens centred 24px below the buttons; on landscape screens at the bottom
   middle of the hero, hidden on screens under 760px tall). The entrance is CSS (`animate-hero-word`,
