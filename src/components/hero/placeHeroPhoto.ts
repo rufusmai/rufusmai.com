@@ -14,7 +14,7 @@
  * fonts load and the screen resizes. Offsets ignore the card's transform, so
  * the shrink doesn't move them. Until the sharp image is in, the photo
  * carries `data-sharp="loading"`, so the image can fade in over the blurred
- * cuts. A second call on the same card replaces the first one's observer.
+ * cuts, which stay extra soft until then, under a spinner. A second call on the same card replaces the first one's observer.
  * Returns a function that stops it.
  *
  * Called by the inline script, it marks the card with `placedOnPageLoad`,

@@ -1,9 +1,11 @@
 'use client';
 
+import { LoaderCircleIcon } from 'lucide-react';
 import Image from 'next/image';
 import { type CSSProperties, useLayoutEffect, useRef } from 'react';
 
 import { heroPhoto } from '@/content/profile';
+import { cn } from '@/lib/utils';
 
 import { placeHeroPhoto } from './placeHeroPhoto';
 
@@ -60,6 +62,18 @@ const DOWN_STEPS = {
   sm: { from: 0.05, to: 0.15 },
   sharp: { from: 0, to: 0.1 },
 } as const;
+/**
+ * Until the sharp photo is in, the sharpest blurred cut (`sm`) is blurred
+ * this much more (fraction of the photo height), about as soft as `md`. On
+ * its own it looks like a low-quality photo of Rufus rather than a blur.
+ */
+const LOADING_BLUR = 0.015;
+/**
+ * The extra blur, on while `data-sharp="loading"` and eased out as the sharp
+ * photo fades in. It comes on at once, so the first paint has it.
+ */
+const LOADING_SOFTEN =
+  'transition-[filter] duration-700 ease-out-expo motion-reduce:transition-none [[data-sharp=loading]_&]:blur-(--loading-blur) [[data-sharp=loading]_&]:transition-none';
 /** On phones and portrait screens the top of the head sits this far down. */
 const STACKED_HEAD_TOP = '3.75rem';
 /**
@@ -109,7 +123,8 @@ const SHARP_SIZES = [
  *
  * While the page loads it builds up from what arrives first: a tiny blurred
  * panorama inlined in the page, then the blurred cuts (about 30 KB), and the
- * sharp photo fades in over them once it is in.
+ * sharp photo fades in over them once it is in. Until then the sharpest cut
+ * is blurred further (`LOADING_BLUR`) and a spinner sits over Rufus.
  */
 export function HeroPhoto({ alt }: { alt: string }) {
   const root = useRef<HTMLDivElement>(null);
@@ -142,6 +157,7 @@ export function HeroPhoto({ alt }: { alt: string }) {
           // From the top of the cuts, which show the landscape above the photo
           '--down-at-stacked': `calc(var(--photo-h) * ${(heroPhoto.top + SOFTEN_DOWN_FROM.stacked).toFixed(4)})`,
           '--down-at-wide': `calc(var(--photo-h) * ${(heroPhoto.top + SOFTEN_DOWN_FROM.wide).toFixed(4)})`,
+          '--loading-blur': `calc(var(--photo-h) * ${LOADING_BLUR})`,
         } as CSSProperties
       }
     >
@@ -157,6 +173,7 @@ export function HeroPhoto({ alt }: { alt: string }) {
             key={size}
             size={size}
             mask={softenAround(STEPS[size], DOWN_STEPS[size])}
+            className={size === 'sm' ? LOADING_SOFTEN : undefined}
           />
         ))}
         {/* Masked across the whole hero, like the blurred cuts; fades in
@@ -208,6 +225,23 @@ export function HeroPhoto({ alt }: { alt: string }) {
           backgroundImage: `linear-gradient(to bottom, transparent calc(var(--text-top, ${STACKED_TEXT_TOP}) - 5rem), ${shade(VEIL)} calc(var(--text-top, ${STACKED_TEXT_TOP}) - 0.5rem), ${shade(VEIL + 0.1)})`,
         }}
       />
+
+      {/* Until the sharp photo is in, a spinner over Rufus, halfway down
+          what shows of him: to the text on phones and portrait screens, to
+          the bottom of the first screen beside the text. It shows at once
+          and fades out */}
+      <div
+        aria-hidden="true"
+        className="invisible absolute top-(--spinner-y) left-(--person-x) grid size-10 -translate-1/2 place-items-center rounded-full bg-foreground/40 text-white opacity-0 transition-[opacity,visibility] duration-300 motion-reduce:transition-none sm:landscape:top-(--spinner-y-wide) [[data-sharp=loading]_&]:visible [[data-sharp=loading]_&]:opacity-100 [[data-sharp=loading]_&]:transition-none"
+        style={
+          {
+            '--spinner-y': `calc((var(--head-top-stacked) + var(--text-top, ${STACKED_TEXT_TOP})) / 2)`,
+            '--spinner-y-wide': 'calc((var(--head-top-wide) + 100svh) / 2)',
+          } as CSSProperties
+        }
+      >
+        <LoaderCircleIcon className="size-5 animate-spin" />
+      </div>
     </div>
   );
 }
@@ -221,17 +255,19 @@ function BlurredCut({
   size,
   mask,
   placeholder,
+  className,
 }: {
   size: keyof typeof heroPhoto.blur;
   /** Mask layers, intersected. */
   mask?: string;
   /** A tiny version of the same cut, shown until it has loaded. */
   placeholder?: string;
+  className?: string;
 }) {
   return (
     <div
       aria-hidden="true"
-      className="absolute inset-0"
+      className={cn('absolute inset-0', className)}
       style={{ maskImage: mask, maskComposite: mask && 'intersect' }}
     >
       <div
