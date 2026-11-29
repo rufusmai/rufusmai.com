@@ -75,8 +75,11 @@ const CUSTOMER_AREA = 'https://customer.rufusmai.com';
 const GLIDE = { duration: 1.2, ease: [0.65, 0, 0.35, 1] } as const;
 /** Scrolling counts as stopped after this long without a scroll event (ms). */
 const SETTLE_DELAY = 140;
-/** The hero's glide into its full or shrunk state when scrolling stops halfway. */
-const SNAP = { duration: 0.5, ease: [0.22, 1, 0.36, 1] } as const;
+/**
+ * After wheel input it counts as stopped only this much later (ms): a
+ * trackpad sends nothing while the fingers rest on it, mid-scroll.
+ */
+const WHEEL_SETTLE_DELAY = 400;
 /**
  * Coming back up, the page stops at the shrunk card. Wheel events this far
  * apart (ms) belong to separate gestures, and only a new one opens the hero.
@@ -706,8 +709,11 @@ function usePinSide(
  * when scrolling stops inside the pinned stretch, the page glides on to the
  * end it was heading for, the full hero going up and the card going down.
  * Before the pin (a hero that runs on below the first screen) the page
- * scrolls freely. It waits while a finger is on the screen, and a wheel,
- * touch or key stops the glide. Without the pin (reduced motion) there is
+ * scrolls freely. It waits while a finger is on the screen, and a trackpad
+ * resting mid-scroll gets WHEEL_SETTLE_DELAY. The glide is the browser's own
+ * smooth scroll, which any scrolling stops: driven from script frame by
+ * frame, it fought the scrolling Safari does on its own thread, and the
+ * hero flickered back and forth. Without the pin (reduced motion) there is
  * nothing to snap.
  */
 function useSnapOutOfShrink(
@@ -721,33 +727,42 @@ function useSnapOutOfShrink(
     let direction = 0;
     let timer = 0;
     let touching = false;
-    let snap: ReturnType<typeof animate> | null = null;
+    let lastWheel = Number.NEGATIVE_INFINITY;
+    // Where the glide goes, while it runs
+    let gliding: number | null = null;
 
     const settle = () => {
-      if (touching || snap || activeGlide) return;
+      // Quiet for a while: any glide has arrived or been stopped
+      gliding = null;
+      if (touching || activeGlide) return;
       const { start, end } = pinnedStretch(element);
       const y = window.scrollY;
       if (y <= start + 1 || y >= end - 1 || direction === 0) return;
-      const current = animate(y, direction < 0 ? start : end, {
-        ...SNAP,
-        onUpdate: (value) => window.scrollTo(0, value),
-      });
-      snap = current;
-      void current.finished.then(() => {
-        if (snap === current) snap = null;
-      });
+      gliding = direction < 0 ? start : end;
+      window.scrollTo({ top: gliding, behavior: 'smooth' });
+    };
+    const settleLater = () => {
+      window.clearTimeout(timer);
+      const wheeled = performance.now() - lastWheel < WHEEL_SETTLE_DELAY;
+      timer = window.setTimeout(
+        settle,
+        wheeled ? WHEEL_SETTLE_DELAY : SETTLE_DELAY
+      );
     };
     const onScroll = () => {
       const y = window.scrollY;
-      // The snap's own scrolling doesn't count as a direction
-      if (!snap && y !== lastY) direction = Math.sign(y - lastY);
+      // The glide's own scrolling doesn't count as a direction
+      if (gliding === null && y !== lastY) direction = Math.sign(y - lastY);
       lastY = y;
-      window.clearTimeout(timer);
-      timer = window.setTimeout(settle, SETTLE_DELAY);
+      settleLater();
     };
+    // Scrolling stops the browser's glide by itself
     const interrupt = () => {
-      snap?.stop();
-      snap = null;
+      gliding = null;
+    };
+    const onWheel = () => {
+      lastWheel = performance.now();
+      interrupt();
     };
     const onTouchStart = () => {
       touching = true;
@@ -755,21 +770,19 @@ function useSnapOutOfShrink(
     };
     const onTouchEnd = () => {
       touching = false;
-      window.clearTimeout(timer);
-      timer = window.setTimeout(settle, SETTLE_DELAY);
+      settleLater();
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('wheel', interrupt, { passive: true });
+    window.addEventListener('wheel', onWheel, { passive: true });
     window.addEventListener('keydown', interrupt);
     window.addEventListener('touchstart', onTouchStart, { passive: true });
     window.addEventListener('touchend', onTouchEnd);
     window.addEventListener('touchcancel', onTouchEnd);
     return () => {
-      interrupt();
       window.clearTimeout(timer);
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('wheel', interrupt);
+      window.removeEventListener('wheel', onWheel);
       window.removeEventListener('keydown', interrupt);
       window.removeEventListener('touchstart', onTouchStart);
       window.removeEventListener('touchend', onTouchEnd);

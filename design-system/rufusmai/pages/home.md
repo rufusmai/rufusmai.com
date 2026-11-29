@@ -119,9 +119,12 @@ Overrides `MASTER.md` for the landing page (`/de`, `/en`).
   of the site: after a client-side navigation to the home page (from another page or the language
   switcher) the page starts at the end of the pinned stretch, with the hero already shrunk. A full
   page load is told by the inline photo script, which only runs then. The hero never rests half shrunk: when scrolling
-  stops inside the pinned stretch, the page glides on (0.5s) to the end it was heading for, the full
-  hero going up and the card going down. It waits while a finger is on the screen, and a wheel, touch
-  or key stops the glide. Coming back up from the page, scrolling stops at the shrunk card (the end of
+  stops inside the pinned stretch (140ms without scrolling, 400ms after wheel input, as a trackpad
+  sends nothing while the fingers rest on it), the page glides on to the end it was heading for, the
+  full hero going up and the card going down. It waits while a finger is on the screen. The glide is
+  the browser's own smooth scroll, which any scrolling stops: driven from script frame by frame, it
+  fought the scrolling Safari does on its own thread, and the hero flickered back and forth when
+  scrolling slowly. Coming back up from the page, scrolling stops at the shrunk card (the end of
   the pinned stretch): a spinning wheel, a swipe's momentum or a held key end there, and only a new
   gesture (a wheel turn or swipe after a 250ms pause, a fresh key press) grows the hero back. At the
   card the page freezes (`overflow: hidden`, with a stable scrollbar gutter) until the wheel has been
