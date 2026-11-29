@@ -15,9 +15,9 @@ import {
   sendContactMessage,
 } from '@/app/[locale]/contact/actions';
 import type { ContactField } from '@/app/[locale]/contact/schema';
+import { EmailLink } from '@/components/site/EmailLink';
 import { Button } from '@/components/ui/button';
 import { Input, Label, Textarea } from '@/components/ui/input';
-import { profile } from '@/content/profile';
 import { Link } from '@/i18n/routing';
 import { cn } from '@/lib/utils';
 
@@ -205,8 +205,10 @@ export function ContactForm({ className }: { className?: string }) {
                 role="alert"
                 className="rounded-xl bg-destructive/10 px-4 py-3 text-sm text-destructive"
               >
-                {t(state.status === 'bot' ? 'botError' : 'error', {
-                  email: profile.email,
+                {t.rich(state.status === 'bot' ? 'botError' : 'error', {
+                  email: () => (
+                    <EmailLink className="font-medium underline underline-offset-4" />
+                  ),
                 })}
               </p>
             )}

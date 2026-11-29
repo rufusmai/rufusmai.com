@@ -11,8 +11,17 @@ Overrides `MASTER.md` for the landing page (`/de`, `/en`).
   - On landscape screens from `sm` up, Rufus stands in the middle of the space right of the text; the
     photo is sized so the top of his head rises 2.5rem above the caption over the name at every
     width (the hero measures the text). Phones and portrait screens (tablets included) have no room
-    beside the text:
-    he stands near the top and the text sits at the bottom (`sm:landscape:` switches between them).
+    beside the text: he stands centred, his head 3.75rem below the top, and the text starts just
+    below his chest (`heroPhoto.chest`, where the lapels meet), so his head and chest stay free
+    (`sm:landscape:` switches between them). On phones the text has as much room below it as at the
+    sides (`max(1rem, 4vw)`).
+  - Taller than the screen: the photo always ends at the bottom of the first screen (100svh). Where
+    the text runs on below it (on phones, and on landscape screens too short for the text beside
+    Rufus) the hero simply grows (see Hero motion for how it pins).
+    Downwards the photo softens in the same three cuts as to the sides, each over 10% of the photo
+    height, staggered by 5%: on phones and portrait screens from just above the top of the text, on
+    short landscape screens from just below the jacket (`data-tall`, set by the inline script). Below
+    the photo's bottom edge the softest cut runs on, mirrored, so the two meet without a seam.
   - Around the photo the landscape continues: an AI extension of the photo (OpenAI `gpt-image-2`,
     2 photo widths to the left, 1 to the right, half a photo height above) with the original laid back
     over it. It is sharp for 12% of the photo width past the photo's edges, then softens over 95% in
@@ -37,8 +46,8 @@ Overrides `MASTER.md` for the landing page (`/de`, `/en`).
     stays dark longer behind the serif line and fades out over the gap before Rufus, about 15% at
     his left edge. On landscape screens this still leaves parts of the text over bright landscape
     below 4.5:1 and the end of the serif line below 3:1 (a trial).
-    Stacked, the veil runs from just above the text to the bottom and keeps white text at 4.5:1 and
-    the serif line at 3:1.
+    Stacked, the veil runs from just above the text to the bottom, over the softened photo, and keeps
+    white text at 4.5:1 and the serif line at 3:1.
   - The eyebrow above the name is 18px on wider screens (16px on phones).
   - Text in white; the serif line in a light terracotta (`primary` mixed with white). Outline and ghost
     buttons turn white; the primary button stays `button`.
@@ -52,26 +61,50 @@ Overrides `MASTER.md` for the landing page (`/de`, `/en`).
     about 2.8:1. The logos (`src/assets/education`, from Wikimedia Commons, public domain) name the
     university in a tooltip on hover; it is no control (not focusable, not hoverable), and the full
     name is also the logo's alt text. Then the buttons, with no lead paragraph: "Projekte ansehen" (primary; glides to the
-    projects, `#projects` on the labs projects section, like the scroll hint), "Login" (outline; the
+    projects, `#projects` on the selected client projects, the first section after About, like the
+    scroll hint), "Login" (outline; the
     customer area at customer.rufusmai.com) and "Kontakt aufnehmen" (ghost, with a `MessagesSquare`
-    icon). The buttons are a size above `lg` on wider screens (56px high, 18px text, 20px
+    icon; on phones with half the side padding, 14px, so it fits beside "Login"). The buttons are a size above `lg` on wider screens (56px high, 18px text, 20px
     icons) and sit 40px below the list.
-- **Flight path:** a dotted terracotta path (`src/components/motion/FlightPath.tsx`) starts in the
-  middle of the right margin, 70svh down, and runs straight down that margin with no sideways step;
-  above the closing CTA band it turns in with a rounded corner and the Maikäfer lands on the band.
-  The start sits within the first screen, so from about 1700px wide the shrinking card covers it at
-  every scroll position, also while it grows back (lower down, the start peeked out and the beetle
-  flashed up on its way home). On narrower wide screens (1280 to about 1700px) the margin lies
-  beside the shrunk card, so the line runs down beside it. Waypoints are `data-flight="x,y;x,y"`
-  attributes (`x` as a fraction, `L`/`R` for the margin middle). A sideways step under 48px is
-  straightened out instead of rounded (it would show as a kink). Wide screens (≥1280px) only.
+- **Flight path:** a dotted terracotta path (`src/components/motion/FlightPath.tsx`) starts under the
+  hero card, 70svh down the screen-high stretch of the hero that pins and shrinks at the bottom (the
+  first screen, unless the hero runs on below it), and runs down the middle of the right
+  margin; above the closing
+  CTA band it turns in with a rounded corner and the Maikäfer lands on the band. The card covers the
+  start at every scroll position, also while it grows back (lower down, the start peeked out and the
+  beetle flashed up on its way home). From about 1700px wide the shrunk card covers the margin line,
+  so the path starts on it and comes straight out below the card. On narrower wide screens (1280 to
+  about 1700px) the margin lies beside the card: there the path starts 200px further in, comes out
+  below the card and swings over into the margin in an S of two 100px bends, which fits in the gap
+  above About (the card no longer shows a line running down beside it). Waypoints are
+  `data-flight="x,y;x,y"` attributes (`x` as a fraction, `L`/`R` for the margin middle, `R~200` for
+  the margin middle where the element covers it and 200px further in where it doesn't; the hero's
+  markers span the shrunk card's width, `--card-side`). A sideways step under 48px is straightened
+  out instead of rounded (it would show as a kink). Wide screens (≥1280px) only.
 - **Hero motion:** word-by-word headline reveal, CTAs fade in after the headline, scroll hint pulses
-  (hidden when stacked and on screens under 760px tall). The entrance is CSS (`animate-hero-word`,
+  (on phones and portrait screens centred 24px below the buttons; on landscape screens at the bottom
+  middle of the hero, hidden on screens under 760px tall). The entrance is CSS (`animate-hero-word`,
   `animate-hero-rise`), so it runs before the page's scripts have loaded. The scroll hint glides to
   the next section instead of jumping (1.2s, slow in and out), so the hero visibly shrinks on the
-  way; a wheel, touch or key stops it, and under reduced motion it jumps. For the first 40svh
-  of scrolling the hero stays pinned and only shrinks into a rounded card (`radius-3xl`), leaving 80px
-  above it for the header and 72px below. The header doesn't move: it sits in its place below the
+  way; a wheel, touch or key stops it, and under reduced motion it jumps. For the first 40svh of
+  scrolling the hero stays pinned at the top and only shrinks into a rounded card (`radius-3xl`),
+  leaving 80px above it for the header and 72px below (on phones, below `sm`, 72px above, 16px under
+  the logo, and 16px below, so it shrinks less there); a clip path rounds the corners. A hero
+  taller than the screen (see Taller than the screen) with the text beside Rufus (short landscape
+  screens) always pins at the top, so the text stays below the header: it shrinks over the first
+  40svh into a card that runs on below the screen. With the text below his chest (phones, portrait
+  screens) it pins differently by direction. On the way
+  down the page first scrolls through the full hero, with no snapping, until its bottom reaches the
+  bottom of the screen; there it pins and shrinks whole, into a card that runs on above the screen
+  (its top under the header, nothing cut off). On the way back up the whole card comes down
+  shrunk and only grows back once its top, with Rufus's head, sits below the header: there it pins
+  at the top (`data-pin-top` on the hero) and grows over the first 40svh. A shrunk whole card is
+  shorter than the shrunk stretch leaves room for, so pinned at the top the page below moves up by
+  the rest (`--card-extra`, a negative bottom margin on the hero) and the gap stays the same. The
+  switch to the top waits until the card has shrunk, then comes with the next wheel event or key
+  press, or as a new touch starts (a touch swipe's momentum would stop; a wheel's or trackpad's
+  comes as wheel events and goes on), and moves the scroll with the page, so nothing moves on
+  screen; back at the top of the page it switches back. The header doesn't move: it sits in its place below the
   hero, which covers it at first and uncovers it as it shrinks. Once the hero has shrunk
   (`data-hero-passed` on the root element) or the header holds the keyboard focus (`:focus-visible`: a header link clicked with the mouse keeps the focus after the navigation and when the browser tab comes back, and must not count), the header is back
   on top and the page scrolls on under it. Until the page actually runs under it (`data-hero-under`,
@@ -83,7 +116,10 @@ Overrides `MASTER.md` for the landing page (`/de`, `/en`).
   page load is told by the inline photo script, which only runs then. The hero never rests half shrunk: when scrolling
   stops inside the pinned stretch, the page glides on (0.5s) to the end it was heading for, the full
   hero going up and the card going down. It waits while a finger is on the screen, and a wheel, touch
-  or key stops the glide. Under reduced
+  or key stops the glide. Coming back up from the page, scrolling stops at the shrunk card (the end of
+  the pinned stretch): a spinning wheel, a swipe's momentum or a held key end there, and only a new
+  gesture (a wheel turn or swipe after a 250ms pause, a fresh key press) grows the hero back. A finger
+  on the screen and a dragged scrollbar pass freely. Under reduced
   motion there is no pin: the card is shown shrunk and the header on top. The flight path tip follows a line at 60% of the viewport as you
   scroll, eased by a critically damped follower (no jumps, no overshoot). Corners have a 140px radius.
   Under reduced motion the full path and the landed beetle are shown.
@@ -96,6 +132,15 @@ Overrides `MASTER.md` for the landing page (`/de`, `/en`).
 - **Landing pad:** when the beetle lands above the closing CTA band, two terracotta rings pulse out
   from the landing point, once per landing. While the CTA button is hovered or focused, a few white
   pollen dots drift into it (`animate-pollen`, motion-safe only).
+- **Maikäfer card (easter egg):** resting the mouse on the flying beetle for 500ms opens a dark card
+  ("Was ist das? Ein Maikäfer?", copy in `common.beetle`) that closes when the mouse leaves (150ms
+  grace to move onto it). A click opens it at once, or pins a hovered one, and moves the focus into
+  it: it then stays open until a click or the focus goes elsewhere, Escape, or another click on the
+  beetle. The card follows the beetle as it flies and closes when the beetle hides at the start. The
+  beetle shows a pointer cursor and grows to 115% while hovered or open. It is no tab stop and hidden
+  from screen readers (`src/components/site/BeetleCard.tsx`). The header logo shows the same card
+  after 1000ms on the Maikäfer alone (not the wordmark, `LOGO_MARK_AREA`); a click there still
+  follows the link.
 - Background: the hero photo only; the rest stays on `--background`.
 - **Replacing the hero photo:** put it at `src/assets/hero/rufus-hero.jpg`, run `yarn hero:extend`
   (needs `OPENAI_API_KEY` in `.env.local`, sends the photo to OpenAI, about $0.20 per variant), pick a

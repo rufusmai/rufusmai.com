@@ -5,6 +5,7 @@ import { profile } from '@/content/profile';
 import { Link } from '@/i18n/routing';
 
 import { GitHubIcon, LinkedInIcon } from './brandIcons';
+import { EmailLink } from './EmailLink';
 import { Logo } from './Logo';
 
 const linkClassName =
@@ -49,13 +50,11 @@ export function SiteFooter() {
 
         <FooterColumn title={t('connect')}>
           <li>
-            <a
-              href={`mailto:${profile.email}`}
+            <EmailLink
               className={`${linkClassName} inline-flex items-center gap-2`}
             >
               <MailIcon className="size-4" />
-              {profile.email}
-            </a>
+            </EmailLink>
           </li>
           <li>
             <a

@@ -8,6 +8,10 @@ import {
 } from 'motion/react';
 import { useCallback, useEffect, useId, useRef } from 'react';
 
+import {
+  BeetleCard,
+  type BeetleCardHandle,
+} from '@/components/site/BeetleCard';
 import { Logo } from '@/components/site/Logo';
 
 type Point = { x: number; y: number };
@@ -40,6 +44,11 @@ const BEETLE_SIZE = 36;
 const PAD_SIZE = 56;
 /** The path needs side margins next to the content, so wide screens only. */
 const MEDIA_QUERY = '(min-width: 1280px)';
+/**
+ * `R~n` (or `L~n`) keeps to the margin line only where the element covers it
+ * by at least this much.
+ */
+const COVER_INSET = 48;
 
 /**
  * A dotted flight path that draws itself through the page as you scroll, with
@@ -48,10 +57,16 @@ const MEDIA_QUERY = '(min-width: 1280px)';
  * Children mark waypoints with `data-flight="x,y;x,y"`: points as fractions of
  * the element's box, connected in document order. Instead of a fraction, `x`
  * can be `L` or `R` for the middle of the left or right margin beside the page
- * content (the first `.container`). The path runs straight from waypoint to
- * waypoint with rounded corners; on the home page it starts below the hero,
- * so the line comes out from under the photo. If the reading line is already
- * past the start on load, the path draws in up to it.
+ * content (the first `.container`). `R~n` is that margin line where the
+ * element covers it (by COVER_INSET), and n px left of it, inside the page,
+ * where it doesn't (`L~n` likewise to the right): so a path can start under
+ * an element and only then swing out to the margin. The path runs straight
+ * from waypoint to waypoint with rounded corners; on the home page it starts
+ * below the hero, so the line comes out from under the photo. If the reading
+ * line is already past the start on load, the path draws in up to it.
+ *
+ * The beetle hides an easter egg, `BeetleCard`: hovered for half a second or
+ * clicked, it tells why the logo is a red Maikäfer.
  */
 export function FlightPath({ children }: { children: React.ReactNode }) {
   const maskId = useId();
@@ -59,7 +74,9 @@ export function FlightPath({ children }: { children: React.ReactNode }) {
   const svg = useRef<SVGSVGElement>(null);
   const trail = useRef<SVGPathElement>(null);
   const reveal = useRef<SVGPathElement>(null);
-  const beetle = useRef<HTMLDivElement>(null);
+  const beetle = useRef<HTMLButtonElement>(null);
+  const card = useRef<BeetleCardHandle>(null);
+  const shown = useRef(false);
   const pad = useRef<HTMLDivElement>(null);
   const landed = useRef(false);
   /** The last painted length and the way the beetle faces (1 forwards). */
@@ -104,7 +121,15 @@ export function FlightPath({ children }: { children: React.ReactNode }) {
     if (hasLanded && !landed.current) pulse(pad.current);
     landed.current = hasLanded;
 
-    beetle.current.style.opacity = at > 1 ? '1' : '0';
+    // Back at the start (under the hero card) the beetle is hidden and can't
+    // be hovered or clicked, and its card closes
+    const visible = at > 1;
+    if (visible !== shown.current) {
+      shown.current = visible;
+      beetle.current.style.opacity = visible ? '1' : '0';
+      beetle.current.style.pointerEvents = visible ? 'auto' : '';
+      if (!visible) card.current?.close();
+    }
     beetle.current.style.transform = `translate(${tip.x - BEETLE_SIZE / 2}px, ${
       tip.y - BEETLE_SIZE / 2
     }px) rotate(${rotation}deg)`;
@@ -166,16 +191,23 @@ export function FlightPath({ children }: { children: React.ReactNode }) {
     const groups: Point[][] = [];
     root.querySelectorAll<HTMLElement>('[data-flight]').forEach((element) => {
       const rect = element.getBoundingClientRect();
+      const left = rect.left - box.left;
+      const right = rect.right - box.left;
+      const toX = (x: string) => {
+        const [side, step] = x.split('~');
+        if (side !== 'L' && side !== 'R') return left + Number(x) * rect.width;
+        const line = margin[side];
+        if (step === undefined) return line;
+        // Where the element doesn't cover the margin line, step into the page
+        if (side === 'R') {
+          return line <= right - COVER_INSET ? line : line - Number(step);
+        }
+        return line >= left + COVER_INSET ? line : line + Number(step);
+      };
       groups.push(
         (element.dataset.flight ?? '').split(';').map((pair) => {
           const [x, y] = pair.split(',');
-          return {
-            x:
-              x === 'L' || x === 'R'
-                ? margin[x]
-                : rect.left - box.left + Number(x) * rect.width,
-            y: rect.top - box.top + Number(y) * rect.height,
-          };
+          return { x: toX(x), y: rect.top - box.top + Number(y) * rect.height };
         })
       );
     });
@@ -278,14 +310,23 @@ export function FlightPath({ children }: { children: React.ReactNode }) {
         <span className="absolute inset-0 rounded-full border-2 border-primary opacity-0" />
         <span className="absolute inset-0 rounded-full border-2 border-primary opacity-0" />
       </div>
-      <div
-        ref={beetle}
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 z-20 hidden opacity-0 will-change-transform xl:block"
-        style={{ width: BEETLE_SIZE, height: BEETLE_SIZE }}
-      >
-        <Logo variant="icon" className="size-full" />
-      </div>
+      <BeetleCard ref={card} openDelay={500} pinnable>
+        {/* No tab stop and hidden from screen readers: the card is an extra
+            for the eye, and the beetle comes before the page content */}
+        <button
+          ref={beetle}
+          type="button"
+          tabIndex={-1}
+          aria-hidden="true"
+          className="group pointer-events-none absolute top-0 left-0 z-20 hidden cursor-pointer opacity-0 will-change-transform outline-none xl:block"
+          style={{ width: BEETLE_SIZE, height: BEETLE_SIZE }}
+        >
+          <Logo
+            variant="icon"
+            className="size-full transition-transform duration-200 group-hover:scale-115 group-data-[state=open]:scale-115 motion-reduce:transition-none"
+          />
+        </button>
+      </BeetleCard>
       {children}
     </div>
   );

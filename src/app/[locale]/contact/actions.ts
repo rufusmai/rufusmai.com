@@ -2,7 +2,7 @@
 
 import { checkBotId } from 'botid/server';
 
-import { profile } from '@/content/profile';
+import { emailAddress } from '@/content/email';
 import { sendMail } from '@/lib/mail';
 
 import {
@@ -59,7 +59,7 @@ export async function sendContactMessage(
   const { name, email, company, message } = parsed.data;
   try {
     await sendMail({
-      to: process.env.RECEIVER_MAIL_ADDRESS ?? profile.email,
+      to: process.env.RECEIVER_MAIL_ADDRESS ?? emailAddress('de'),
       replyTo: `${name.replace(/[<>"]/g, '')} <${email}>`,
       subject: `Neue Kontaktanfrage über rufusmai.com: ${name}`,
       text: [

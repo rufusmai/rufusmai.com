@@ -11,14 +11,17 @@ import { useTranslations } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { use } from 'react';
 
+import { NumiLink } from '@/components/about/NumiLink';
 import { ContactCard } from '@/components/contact/ContactCard';
 import { Hero } from '@/components/hero/Hero';
 import { FlightPath } from '@/components/motion/FlightPath';
 import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal';
 import { ProjectCard } from '@/components/projects/ProjectCard';
+import { ProjectCarousel } from '@/components/projects/ProjectCarousel';
 import { ProjectLinks } from '@/components/projects/ProjectLinks';
 import { ProjectLogo } from '@/components/projects/ProjectLogo';
 import { ProjectPreview } from '@/components/projects/ProjectPreview';
+import { ProjectTags } from '@/components/projects/ProjectTags';
 import { CtaBand } from '@/components/site/CtaBand';
 import { JsonLd } from '@/components/site/JsonLd';
 import {
@@ -29,7 +32,7 @@ import {
 } from '@/components/site/Section';
 import { Button } from '@/components/ui/button';
 import { education, experience, profile } from '@/content/profile';
-import { getProjectsByBrand } from '@/content/projects';
+import { getProject, getProjectsByBrand } from '@/content/projects';
 import type { TimelineEntry } from '@/content/types';
 import type { LocaleParams } from '@/i18n/request';
 import { Link, type Locale } from '@/i18n/routing';
@@ -56,7 +59,7 @@ export default function HomePage({ params }: LocaleParams) {
   const locale = use(params).locale as Locale;
   setRequestLocale(locale);
   const t = useTranslations('home');
-  const tMeta = useTranslations('meta');
+  const tCommon = useTranslations('common');
 
   return (
     <>
@@ -69,7 +72,6 @@ export default function HomePage({ params }: LocaleParams) {
               '@id': `${HOST}/#person`,
               name: profile.name,
               url: HOST,
-              email: `mailto:${profile.email}`,
               image: `${HOST}${profile.portrait.src}`,
               jobTitle: 'Senior Software Engineer',
               worksFor: {
@@ -86,16 +88,7 @@ export default function HomePage({ params }: LocaleParams) {
                 addressCountry: 'DE',
               },
               sameAs: [profile.links.linkedin, profile.links.github],
-            },
-            {
-              '@type': 'ProfessionalService',
-              '@id': `${HOST}/#consulting`,
-              name: 'rufusmai consulting',
-              description: tMeta('description'),
-              url: HOST,
-              email: profile.email,
-              founder: { '@id': `${HOST}/#person` },
-              areaServed: ['DE', 'EU'],
+              // A portfolio: no service on offer, only what Rufus knows
               knowsAbout: [
                 'Web development',
                 'Web applications',
@@ -141,15 +134,14 @@ export default function HomePage({ params }: LocaleParams) {
         />
 
         <About locale={locale} />
-        <Brands />
-        <LabsProjects locale={locale} />
         <ConsultingProjects />
+        <LabsProjects locale={locale} />
         <Journey locale={locale} />
 
         <CtaBand
-          title={t('cta.title')}
-          body={t('cta.body')}
-          button={t('cta.button')}
+          title={tCommon('cta.title')}
+          body={tCommon('cta.body')}
+          button={tCommon('getInTouch')}
           // Straight down the right margin, then the beetle lands on the band
           flight="R,-0.25;0.9,-0.07"
         />
@@ -173,18 +165,12 @@ function About({ locale }: { locale: Locale }) {
         <Reveal className="lg:col-span-7">
           <div className="flex flex-col gap-6">
             <Eyebrow>{t('eyebrow')}</Eyebrow>
-            <div className="flex items-center gap-5">
-              <Image
-                src={profile.portrait}
-                alt={t('photoAlt')}
-                placeholder="blur"
-                sizes="96px"
-                className="size-20 rounded-2xl object-cover sm:size-24"
-              />
-              <h2 className="text-h2 font-bold">{t('title')}</h2>
-            </div>
-            <p className="text-lead text-muted-foreground">
-              {t('body', { since })}
+            <h2 className="text-h2 font-bold">{t('title')}</h2>
+            {/* The copy breaks its lines with `\n`; <numi> marks the employer */}
+            <p className="text-lead whitespace-pre-line text-muted-foreground">
+              {t.rich('body', {
+                numi: (chunks) => <NumiLink>{chunks}</NumiLink>,
+              })}
             </p>
             <ul className="flex flex-col gap-3">
               {facts.map(({ icon: Icon, label }) => (
@@ -207,51 +193,11 @@ function About({ locale }: { locale: Locale }) {
   );
 }
 
-function Brands() {
-  const t = useTranslations('home.brands');
-  const brands = [
-    { key: 'consulting', href: '/consulting', icon: BriefcaseIcon },
-    { key: 'labs', href: '/labs', icon: FlaskConicalIcon },
-  ] as const;
-
-  return (
-    <Section
-      className="pt-0 sm:pt-0" // This section has no top padding: cross over above its top edge
-    >
-      <SectionHeader eyebrow={t('eyebrow')} title={t('title')} />
-      <Stagger className="mt-10 grid gap-4 md:grid-cols-2">
-        {brands.map(({ key, href, icon: Icon }) => (
-          <StaggerItem key={key}>
-            <Link
-              href={href}
-              className="group flex h-full flex-col gap-5 rounded-3xl border border-border bg-card p-6 shadow-card transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lift sm:p-8"
-            >
-              <span className="flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                <Icon className="size-6" />
-              </span>
-              <h3 className="text-h3 font-bold">
-                rufusmai <span className="text-primary">{key}</span>
-              </h3>
-              <p className="text-muted-foreground">{t(`${key}.body`)}</p>
-              <span className="mt-auto inline-flex items-center gap-2 font-medium text-primary">
-                {t(`${key}.cta`)}
-                <ArrowRightIcon className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </span>
-            </Link>
-          </StaggerItem>
-        ))}
-      </Stagger>
-    </Section>
-  );
-}
-
 function LabsProjects({ locale }: { locale: Locale }) {
   const t = useTranslations('home.labs');
-  const tCommon = useTranslations('common');
 
   return (
-    // The hero's "View projects" glides here
-    <Section id="projects" className="scroll-mt-16 bg-muted/40">
+    <Section>
       <div className="flex flex-wrap items-end justify-between gap-6">
         <SectionHeader
           eyebrow={t('eyebrow')}
@@ -271,7 +217,7 @@ function LabsProjects({ locale }: { locale: Locale }) {
             <article className="grid items-center gap-8 rounded-3xl border border-border bg-card p-4 shadow-card sm:p-6 lg:grid-cols-2 lg:gap-10 lg:p-8">
               <ProjectPreview
                 image={project.image}
-                url={project.liveUrl}
+                url={project.demoUrl ?? project.liveUrl}
                 alt={project.title}
                 className="shadow-none"
               />
@@ -285,13 +231,7 @@ function LabsProjects({ locale }: { locale: Locale }) {
                     </p>
                   </div>
                 </div>
-                {project.status && (
-                  <p className="inline-flex w-fit items-center gap-2 rounded-full border border-border px-3 py-1 font-caption text-caption">
-                    <span className="size-2 animate-pulse-dot rounded-full bg-primary" />
-                    <span className="sr-only">{tCommon('status')}: </span>
-                    {project.status[locale]}
-                  </p>
-                )}
+                <ProjectTags project={project} locale={locale} />
                 <p className="text-muted-foreground">
                   {project.summary[locale]}
                 </p>
@@ -314,29 +254,44 @@ function LabsProjects({ locale }: { locale: Locale }) {
 
 function ConsultingProjects() {
   const t = useTranslations('home.consulting');
+  const projects = getProjectsByBrand('consulting');
 
   return (
-    <Section>
-      <div className="flex flex-wrap items-end justify-between gap-6">
-        <SectionHeader
-          eyebrow={t('eyebrow')}
-          title={t('title')}
-          lead={t('lead')}
-        />
-        <Button asChild variant="outline" className="group">
-          <Link href="/consulting">
-            {t('cta')}
-            <ArrowRightIcon className="transition-transform duration-200 group-hover:translate-x-0.5" />
-          </Link>
-        </Button>
-      </div>
-      <Stagger className="mt-10 grid gap-6 md:grid-cols-2">
-        {getProjectsByBrand('consulting').map((project) => (
-          <StaggerItem key={project.slug}>
-            <ProjectCard project={project} />
-          </StaggerItem>
+    // The first projects after About; the hero's "View projects" glides here
+    <Section id="projects" className="scroll-mt-16 bg-muted/40">
+      <ProjectCarousel
+        header={
+          <SectionHeader
+            eyebrow={t('eyebrow')}
+            title={t('title')}
+            lead={t('lead')}
+          />
+        }
+        action={
+          <Button asChild variant="outline" className="group">
+            <Link href="/consulting">
+              {t('cta')}
+              <ArrowRightIcon className="transition-transform duration-200 group-hover:translate-x-0.5" />
+            </Link>
+          </Button>
+        }
+        labels={{
+          carousel: t('carousel.label'),
+          previous: t('carousel.previous'),
+          next: t('carousel.next'),
+          slides: projects.map((project, index) =>
+            t('carousel.slide', {
+              title: project.title,
+              index: index + 1,
+              count: projects.length,
+            })
+          ),
+        }}
+      >
+        {projects.map((project) => (
+          <ProjectCard key={project.slug} project={project} />
         ))}
-      </Stagger>
+      </ProjectCarousel>
     </Section>
   );
 }
@@ -380,6 +335,8 @@ function Timeline({
   locale: Locale;
   currentLabel: string;
 }) {
+  const t = useTranslations('home.journey');
+
   return (
     <div className="flex flex-col gap-6">
       <h3 className="flex items-center gap-3 text-h3 font-bold">
@@ -414,13 +371,57 @@ function Timeline({
             <p className="font-heading text-lg font-semibold">
               {entry.title[locale]}
             </p>
-            <p className="text-sm font-medium">{entry.organisation}</p>
-            <p className="text-sm text-muted-foreground">
-              {entry.description[locale]}
+            <p className="flex items-center gap-2 text-sm font-medium">
+              {entry.logo ? (
+                // Sized here: not every SVG states its own size
+                <Image
+                  src={entry.logo}
+                  alt=""
+                  width={20}
+                  height={20}
+                  unoptimized
+                  className="size-5 shrink-0 object-contain"
+                />
+              ) : (
+                // The organisation's initials where there is no free logo
+                <span
+                  aria-hidden="true"
+                  className="flex size-5 shrink-0 items-center justify-center rounded bg-muted text-[0.5625rem] font-semibold text-muted-foreground"
+                >
+                  {entry.organisation
+                    .split(' ')
+                    .map((word) => word[0])
+                    .join('')
+                    .slice(0, 2)}
+                </span>
+              )}
+              {entry.organisation}
             </p>
+            {entry.description && (
+              <p className="text-sm text-muted-foreground">
+                {entry.description[locale]}
+              </p>
+            )}
+            <CaseStudyLink slug={entry.caseStudy} label={t('caseStudy')} />
           </StaggerItem>
         ))}
       </Stagger>
     </div>
+  );
+}
+
+/** Links a timeline entry to the case study of its work, if there is one. */
+function CaseStudyLink({ slug, label }: { slug?: string; label: string }) {
+  const project = slug ? getProject(slug) : undefined;
+  if (!project?.caseStudy) return null;
+
+  return (
+    <Link
+      href={{ pathname: '/projects/[slug]', params: { slug: project.slug } }}
+      className="group mt-1 inline-flex w-fit items-center gap-1.5 text-sm font-medium text-primary"
+    >
+      {label}: {project.title}
+      <ArrowRightIcon className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+    </Link>
   );
 }

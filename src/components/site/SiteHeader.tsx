@@ -10,7 +10,8 @@ import { Button } from '@/components/ui/button';
 import { Link, usePathname } from '@/i18n/routing';
 import { cn } from '@/lib/utils';
 
-import { Logo } from './Logo';
+import { BeetleCard } from './BeetleCard';
+import { Logo, LOGO_MARK_AREA } from './Logo';
 import { MobileNav } from './MobileNav';
 import { isNavItemActive, NAV_ITEMS } from './navItems';
 
@@ -67,7 +68,18 @@ export function SiteHeader() {
           className="-ml-1 rounded-md p-1 transition-opacity hover:opacity-80"
           aria-label={`rufusmai – ${t('home')}`}
         >
-          <Logo className="h-8 w-auto sm:h-9" title="rufusmai" />
+          <span className="relative block">
+            <Logo className="h-8 w-auto sm:h-9" title="rufusmai" />
+            {/* Hovering the Maikäfer (not the wordmark) shows the easter egg
+                card; a click still goes to the link */}
+            <BeetleCard openDelay={1000}>
+              <span
+                aria-hidden="true"
+                className="absolute"
+                style={LOGO_MARK_AREA}
+              />
+            </BeetleCard>
+          </span>
         </Link>
 
         <nav aria-label={t('primary')} className="hidden md:block">

@@ -1,7 +1,6 @@
+import { EmailLink } from '@/components/site/EmailLink';
 import { profile } from '@/content/profile';
 import { Link } from '@/i18n/routing';
-
-import { Placeholder } from './Placeholder';
 
 export function ImprintDe() {
   return (
@@ -12,18 +11,16 @@ export function ImprintDe() {
         <br />
         rufusmai – Softwareentwicklung
         <br />
-        <Placeholder>Straße und Hausnummer</Placeholder>
+        Oberstraße 14a
         <br />
-        <Placeholder>PLZ Ort</Placeholder>
+        20144 Hamburg
         <br />
         Deutschland
       </p>
 
       <h2>Kontakt</h2>
       <p>
-        E-Mail: <a href={`mailto:${profile.email}`}>{profile.email}</a>
-        <br />
-        Telefon: <Placeholder>Telefonnummer (optional)</Placeholder>
+        E-Mail: <EmailLink />
         <br />
         Kontaktformular:{' '}
         <Link href="/contact" locale="de">
@@ -33,8 +30,8 @@ export function ImprintDe() {
 
       <h2>Umsatzsteuer</h2>
       <p>
-        Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz:{' '}
-        <Placeholder>USt-IdNr. – oder Hinweis auf § 19 UStG</Placeholder>
+        Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz:
+        DE331167580
       </p>
 
       <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
@@ -83,18 +80,16 @@ export function ImprintEn() {
         <br />
         rufusmai – software development
         <br />
-        <Placeholder>Street and number</Placeholder>
+        Oberstraße 14a
         <br />
-        <Placeholder>Postcode, city</Placeholder>
+        20144 Hamburg
         <br />
         Germany
       </p>
 
       <h2>Contact</h2>
       <p>
-        E-mail: <a href={`mailto:${profile.email}`}>{profile.email}</a>
-        <br />
-        Phone: <Placeholder>Phone number (optional)</Placeholder>
+        E-mail: <EmailLink />
         <br />
         Contact form:{' '}
         <Link href="/contact" locale="en">
@@ -104,8 +99,8 @@ export function ImprintEn() {
 
       <h2>VAT</h2>
       <p>
-        VAT identification number according to § 27a of the German VAT Act:{' '}
-        <Placeholder>VAT ID – or note on § 19 UStG</Placeholder>
+        VAT identification number according to § 27a of the German VAT Act:
+        DE331167580
       </p>
 
       <h2>Responsible for the content according to § 18 (2) MStV</h2>
