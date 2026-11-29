@@ -28,7 +28,7 @@
     "clsx": "^2.1.1",
     "lucide-react": "^1.26.0",
     "motion": "^14.6.0",
-    "next": "^16.2.11",
+    "next": "^16.4.6",
     "next-intl": "^4.14.9",
     "radix-ui": "^1.6.5",
     "react": "^19.2.8",
@@ -44,10 +44,10 @@
     "@types/node": "^24",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
-    "@typescript-eslint/eslint-plugin": "^8.65.0",
-    "@typescript-eslint/parser": "^8.65.0",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
     "eslint": "^9.39.5",
-    "eslint-config-next": "16.2.11",
+    "eslint-config-next": "16.4.6",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-simple-import-sort": "^14.0.0",
     "eslint-plugin-tailwindcss": "^4.2.0",
@@ -56,6 +56,9 @@
     "sharp": "^0.35.5",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3"
+  },
+  "resolutions": {
+    "@tailwindcss/typography/postcss-selector-parser": "^6.1.6"
   },
   "packageManager": "yarn@4.14.1+sha512.64df448055b2d37ba269d7db535a469b8da93f8ef1140c25fd7a83c00a8fbaacb214ca0e02553b92a2c54cef78bb67d0b4817fab02001df0e24fac0faccc3b42"
 }
