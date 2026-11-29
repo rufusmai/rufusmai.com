@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteName": "rufusmai",
-    "title": "Rufus Maiwald – Software Engineer aus Hamburg",
+    "title": "Rufus Maiwald – Software für Unternehmen",
     "description": "Rufus Maiwald, Senior Software Engineer und freiberuflicher Full-Stack-Entwickler aus Hamburg. Websites, Web-Apps und Backends mit rufusmai consulting, eigene Produkte mit rufusmai labs."
   },
   "nav": {
@@ -36,7 +36,7 @@
     "requestProject": "Projekt anfragen"
   },
   "footer": {
-    "tagline": "Softwareentwicklung aus Hamburg – Kundenprojekte als rufusmai consulting, eigene Produkte als rufusmai labs.",
+    "tagline": "Softwareentwicklung gegründet 2020 in München – Softwareentwicklung für Unternehmen, Open Source und Apps",
     "navigation": "Navigation",
     "legal": "Rechtliches",
     "imprint": "Impressum",
@@ -47,12 +47,28 @@
   "home": {
     "hero": {
       "eyebrow": "Senior Software Engineer · Hamburg",
-      "title": "baut Software, die abhebt.",
-      "lead": "Ich konzipiere und entwickle Websites, Web-Apps und Produkte – für Kunden als rufusmai consulting und als eigene Experimente in den rufusmai labs.",
-      "ctaConsulting": "rufusmai consulting",
-      "ctaLabs": "rufusmai labs",
+      "title": "baut Software, mit der\nUnternehmen wachsen.",
+      "education": {
+        "lmu": {
+          "degree": "B.Sc. Informatik",
+          "year": "2026",
+          "school": "Ludwig-Maximilians-Universität München"
+        },
+        "uhh": {
+          "degree": "M.Sc. IT-Management & Consulting",
+          "year": "2028",
+          "school": "Universität Hamburg"
+        }
+      },
+      "experience": {
+        "label": "Softwareentwicklung",
+        "since": "seit {since}"
+      },
+      "photoAlt": "Rufus Maiwald im Anzug an einem Aussichtspunkt über einem Flusstal, dahinter die Alpen",
+      "ctaProjects": "Projekte ansehen",
+      "ctaLogin": "Login",
       "ctaContact": "Kontakt aufnehmen",
-      "scroll": "Weiter scrollen"
+      "scroll": "Mehr entdecken"
     },
     "about": {
       "eyebrow": "Über mich",

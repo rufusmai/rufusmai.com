@@ -15,7 +15,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "design-system:sync": "node scripts/sync-design-system.mjs",
-    "design-system:check": "node scripts/sync-design-system.mjs --check"
+    "design-system:check": "node scripts/sync-design-system.mjs --check",
+    "hero:assets": "node scripts/build-hero-assets.mjs",
+    "hero:extend": "node --env-file-if-exists=.env.local scripts/extend-hero-photo.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-sesv2": "^3.1156.0",
@@ -51,6 +53,7 @@
     "eslint-plugin-tailwindcss": "^4.2.0",
     "eslint-plugin-unused-imports": "^4.4.1",
     "prettier": "^3.9.6",
+    "sharp": "^0.35.5",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3"
   },

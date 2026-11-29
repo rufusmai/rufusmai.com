@@ -37,6 +37,24 @@
   --animate-float: float 7s ease-in-out infinite;
   --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
   --animate-pollen: pollen 1.4s ease-in infinite both;
+  /* The home hero's entrance, in CSS so it runs before the scripts load */
+  --animate-hero-rise: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-hero-word: hero-word 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  /* Starts the word just below its mask, which reaches 0.08em + 0.25em past
+     the word's box (see Word in Hero) */
+  @keyframes hero-word {
+    from {
+      transform: translateY(calc(100% + 0.35em));
+    }
+  }
 
   @keyframes float {
     0%,

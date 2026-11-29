@@ -1,5 +1,6 @@
 'use client';
 
+import { MessagesSquareIcon } from 'lucide-react';
 import { useMotionValueEvent, useScroll } from 'motion/react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
@@ -21,14 +22,32 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
 
   useMotionValueEvent(scrollY, 'change', (y) => setScrolled(y > 16));
+  // On the home page the header takes its scrolled look (border, glass,
+  // compact height) only once the page runs on under it past the shrunk hero
+  // (`data-hero-under`, set by Hero). Until then it sits bare and full height
+  // in the space the shrinking card leaves above it.
+  const onHome = pathname === '/';
 
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color,backdrop-filter] duration-300',
-        scrolled
-          ? 'border-border/80 bg-background/75 backdrop-blur-xl'
-          : 'border-transparent bg-transparent'
+        'fixed inset-x-0 top-0 border-b transition-[background-color,border-color,backdrop-filter] duration-300',
+        'border-transparent bg-transparent',
+        scrolled &&
+          (onHome
+            ? '[[data-hero-under]_&]:border-border/80 [[data-hero-under]_&]:bg-background/75 [[data-hero-under]_&]:backdrop-blur-xl'
+            : 'border-border/80 bg-background/75 backdrop-blur-xl'),
+        // On the home page the header stays in place below the hero, which
+        // covers it and uncovers it as it shrinks; once the hero has shrunk
+        // (`data-hero-passed`, set by Hero) or the header holds the keyboard
+        // focus, it is back on top. At the very top it is hidden
+        // (`data-hero-top`), so overscrolling never shows it behind the hero.
+        // Keyboard focus means `:focus-visible`: a link clicked with the mouse
+        // keeps the focus after the navigation (and gets it back when the
+        // browser tab is shown again), which must not lift the header.
+        onHome
+          ? 'z-0 has-focus-visible:z-40 [[data-hero-passed]_&]:z-40 [[data-hero-top]_&:not(:has(:focus-visible))]:opacity-0'
+          : 'z-40'
       )}
     >
       <a
@@ -39,8 +58,8 @@ export function SiteHeader() {
       </a>
       <div
         className={cn(
-          'container flex items-center justify-between gap-4 transition-[height] duration-300',
-          scrolled ? 'h-16' : 'h-20'
+          'container flex h-20 items-center justify-between gap-4 transition-[height] duration-300',
+          scrolled && (onHome ? '[[data-hero-under]_&]:h-16' : 'h-16')
         )}
       >
         <Link
@@ -79,7 +98,10 @@ export function SiteHeader() {
         <div className="flex items-center gap-1">
           <LocaleSwitcher />
           <Button asChild size="sm" className="ml-2 hidden md:inline-flex">
-            <Link href="/contact">{tCommon('getInTouch')}</Link>
+            <Link href="/contact">
+              <MessagesSquareIcon aria-hidden="true" />
+              {tCommon('getInTouch')}
+            </Link>
           </Button>
           <MobileNav />
         </div>

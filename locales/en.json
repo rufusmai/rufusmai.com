@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteName": "rufusmai",
-    "title": "Rufus Maiwald – Software Engineer from Hamburg",
+    "title": "Rufus Maiwald – Software for businesses",
     "description": "Rufus Maiwald, senior software engineer and freelance full-stack developer from Hamburg. Websites, web apps and backends with rufusmai consulting, own products with rufusmai labs."
   },
   "nav": {
@@ -36,7 +36,7 @@
     "requestProject": "Request a project"
   },
   "footer": {
-    "tagline": "Software engineering from Hamburg – client work as rufusmai consulting, own products as rufusmai labs.",
+    "tagline": "Software engineering founded in Munich in 2020 – software for businesses, open source and apps",
     "navigation": "Navigation",
     "legal": "Legal",
     "imprint": "Imprint",
@@ -47,10 +47,26 @@
   "home": {
     "hero": {
       "eyebrow": "Senior Software Engineer · Hamburg",
-      "title": "builds software that takes off.",
-      "lead": "I design and build websites, web apps and products – for clients as rufusmai consulting and as my own experiments in rufusmai labs.",
-      "ctaConsulting": "rufusmai consulting",
-      "ctaLabs": "rufusmai labs",
+      "title": "builds software that\nhelps businesses grow.",
+      "education": {
+        "lmu": {
+          "degree": "B.Sc. Computer Science",
+          "year": "2026",
+          "school": "Ludwig Maximilian University of Munich"
+        },
+        "uhh": {
+          "degree": "M.Sc. IT Management & Consulting",
+          "year": "2028",
+          "school": "University of Hamburg"
+        }
+      },
+      "experience": {
+        "label": "Software engineering",
+        "since": "since {since}"
+      },
+      "photoAlt": "Rufus Maiwald in a suit at a viewpoint above a river valley, with the Alps behind",
+      "ctaProjects": "View projects",
+      "ctaLogin": "Log in",
       "ctaContact": "Get in touch",
       "scroll": "Scroll to explore"
     },

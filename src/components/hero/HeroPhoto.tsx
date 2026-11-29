@@ -1,0 +1,245 @@
+'use client';
+
+import Image from 'next/image';
+import { type CSSProperties, useLayoutEffect, useRef } from 'react';
+
+import { heroPhoto } from '@/content/profile';
+
+import { placeHeroPhoto } from './placeHeroPhoto';
+
+/**
+ * How dark the veil gets, left of where the landscape is at its softest. It
+ * covers the whole height and fades out towards Rufus.
+ */
+const VEIL = 0.65;
+/** The landscape stays sharp this far past the photo (fraction of its width). */
+const SHARP_REACH = 0.12;
+/**
+ * Length of the fade from sharp to soft (fraction of the photo width). Its
+ * outer end, `SHARP_REACH + FADE` past the photo, is where the veil starts.
+ */
+const FADE = 0.95;
+/**
+ * The veil is gone this far past the middle of the gap between text and Rufus
+ * (fraction of the photo width). Its last stretch is faint, so little of it
+ * shows on him.
+ */
+const VEIL_PAST_GAP = 0.6;
+/**
+ * How much longer the upper bend of the veil's S-curve is than the lower one.
+ * 1 is a symmetric S; above 1 the veil stays dark longer behind the text and
+ * fades out over a shorter stretch before Rufus.
+ */
+const VEIL_HOLD = 1.3;
+/**
+ * The cuts on top of the softest one, from soft to sharp. Each is opaque up
+ * to `from` and gone at `to`, as fractions of `FADE` past `SHARP_REACH` on
+ * both sides of the photo, so the landscape softens in overlapping steps.
+ * `yarn hero:assets` cuts each a little wider than it shows.
+ */
+const STEPS = {
+  md: { from: 0.55, to: 1 },
+  sm: { from: 0.25, to: 0.7 },
+  sharp: { from: 0, to: 0.45 },
+} as const;
+
+/**
+ * On landscape screens the top of Rufus's head rises this far above the top
+ * of the text, the caption over the name. The photo is sized to match.
+ */
+const HEAD_ABOVE_CAPTION = '2.5rem';
+
+/** Left edge of the photo: Rufus's middle sits at `--person-x`. */
+const PHOTO_LEFT = `calc(var(--person-x) - var(--photo-w) * ${heroPhoto.personCenter})`;
+/**
+ * The sharp cut is served for its displayed width: the photo is about 55vw
+ * wide beside the text and wider than the screen when stacked.
+ */
+const SHARP_WIDTH = 1 + 2 * heroPhoto.reach.sharp;
+const SHARP_SIZES = [
+  `(min-width: 1024px) and (orientation: landscape) ${Math.round(55 * SHARP_WIDTH)}vw`,
+  `(min-width: 640px) and (orientation: landscape) ${Math.round(100 * SHARP_WIDTH)}vw`,
+  `${Math.round(220 * SHARP_WIDTH)}vw`,
+].join(', ');
+
+/**
+ * Rufus with the landscape around him, softer the further it is from him,
+ * under a veil for the white text. An inline script (`placeHeroPhoto`) sets
+ * the measured `--hero-h`, `--text-right` and `--text-top` on it before the
+ * first paint; the fallbacks only apply without scripts. The photo is sized
+ * so the top of the head rises `HEAD_ABOVE_CAPTION` above the caption, with
+ * Rufus centred in the space right of the text. Phones and portrait
+ * screens have no room beside the text: there he stands just below the top
+ * and the text sits at the bottom.
+ *
+ * While the page loads it builds up from what arrives first: a tiny blurred
+ * panorama inlined in the page, then the blurred cuts (about 30 KB), and the
+ * sharp photo fades in over them once it is in.
+ */
+export function HeroPhoto({ alt }: { alt: string }) {
+  const root = useRef<HTMLDivElement>(null);
+  // The inline script only runs on a full page load. After a client-side
+  // navigation or a hot reload the photo places itself, before the paint.
+  useLayoutEffect(
+    () =>
+      placeHeroPhoto(root.current?.closest<HTMLElement>('[data-hero-card]')),
+    []
+  );
+
+  return (
+    <div
+      ref={root}
+      data-hero-photo
+      // The inline script sets the measurements before React hydrates
+      suppressHydrationWarning
+      className="absolute inset-0 -z-10 overflow-hidden [--head-top:3.75rem] [--person-x:72%] sm:landscape:[--head-top:var(--head-top-wide)] sm:landscape:[--person-x:var(--person-x-wide)]"
+      style={
+        {
+          backgroundColor: heroPhoto.sky,
+          // `--head-top` is where the top of Rufus's head sits in the hero
+          '--photo-h': `calc((var(--hero-h, 100svh) - var(--head-top)) / ${1 - heroPhoto.headTop})`,
+          '--photo-w': `calc(var(--photo-h) * ${heroPhoto.aspect})`,
+          '--head-top-wide': `calc(var(--text-top, 40svh) - ${HEAD_ABOVE_CAPTION})`,
+          '--person-x-wide': 'calc((var(--text-right, 55vw) + 100%) / 2)',
+        } as CSSProperties
+      }
+    >
+      <div
+        className="absolute inset-x-0 bottom-0"
+        style={{
+          // The photo and the landscape above it, which fades into the sky
+          height: `calc(var(--photo-h) * ${1 + heroPhoto.top})`,
+          maskImage:
+            'linear-gradient(to bottom, transparent, black calc(var(--photo-h) * 0.08))',
+        }}
+      >
+        <BlurredCut size="lg" placeholder={heroPhoto.placeholder} />
+        {(['md', 'sm'] as const).map((size) => (
+          <BlurredCut key={size} size={size} mask={fadeOut(STEPS[size])} />
+        ))}
+        {/* Masked across the whole hero, like the blurred cuts; fades in
+            over them once loaded */}
+        <div
+          className="absolute inset-0 transition-opacity duration-700 ease-out-expo motion-reduce:transition-none [[data-sharp=loading]_&]:opacity-0"
+          style={{ maskImage: fadeOut(STEPS.sharp) }}
+        >
+          <div
+            className="absolute inset-y-0"
+            style={cutBox(heroPhoto.reach.sharp)}
+          >
+            <Image
+              src={heroPhoto.src}
+              alt={alt}
+              fill
+              preload
+              sizes={SHARP_SIZES}
+              className="object-cover"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Over the whole height, as dark as the landscape is soft */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 hidden sm:landscape:block"
+        style={{ backgroundImage: veilFade() }}
+      />
+      {/* On phones and portrait screens the text sits at the bottom, over Rufus */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 sm:landscape:hidden"
+        style={{
+          backgroundImage: `linear-gradient(to bottom, transparent calc(var(--text-top, 50svh) - 5rem), ${shade(VEIL)} calc(var(--text-top, 50svh) - 0.5rem), ${shade(VEIL + 0.1)})`,
+        }}
+      />
+    </div>
+  );
+}
+
+/**
+ * One of the blurred cuts, lined up with the photo and masked across the
+ * whole hero. They are small and already blurred, so they are served as they
+ * are.
+ */
+function BlurredCut({
+  size,
+  mask,
+  placeholder,
+}: {
+  size: keyof typeof heroPhoto.blur;
+  mask?: string;
+  /** A tiny version of the same cut, shown until it has loaded. */
+  placeholder?: string;
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      className="absolute inset-0"
+      style={{ maskImage: mask }}
+    >
+      <div
+        className="absolute inset-y-0 bg-size-[100%_100%] bg-no-repeat"
+        style={{
+          ...cutBox(heroPhoto.reach[size]),
+          backgroundImage: [heroPhoto.blur[size].src, placeholder]
+            .filter(Boolean)
+            .map((url) => `url("${url}")`)
+            .join(', '),
+        }}
+      />
+    </div>
+  );
+}
+
+/**
+ * Where a cut sits: `reach` photo widths past the photo on both sides. Set
+ * with `left`, not `background-position`, where `%` (in `--person-x`) would
+ * mean something else.
+ */
+function cutBox(reach: number) {
+  return {
+    left: `calc(${PHOTO_LEFT} - var(--photo-w) * ${reach})`,
+    width: `calc(var(--photo-w) * ${1 + 2 * reach})`,
+  };
+}
+
+/**
+ * A cut's mask across the hero: opaque over the photo and `from` past it on
+ * both sides, gone at `to` (fractions of `FADE` past `SHARP_REACH`). The
+ * landscape only softens past the photo's edges, so on the right it shows on
+ * wide screens only.
+ */
+function fadeOut({ from, to }: { from: number; to: number }) {
+  const past = (step: number) =>
+    `var(--photo-w) * ${(SHARP_REACH + step * FADE).toFixed(4)}`;
+  const right = `${PHOTO_LEFT} + var(--photo-w)`;
+  return `linear-gradient(to right, transparent calc(${PHOTO_LEFT} - ${past(to)}), black calc(${PHOTO_LEFT} - ${past(from)}), black calc(${right} + ${past(from)}), transparent calc(${right} + ${past(to)}))`;
+}
+
+/**
+ * The veil is at full strength up to where the landscape is at its softest
+ * (`SHARP_REACH + FADE` left of the photo) and fades out from there until
+ * past the gap between the text and Rufus (`VEIL_PAST_GAP` past its middle).
+ * It follows smootherstep, which starts and ends without a bend, so neither
+ * end shows as an edge, run on `t ** VEIL_HOLD` instead of `t`: that keeps
+ * both ends smooth and moves the steepest part away from the text.
+ */
+function veilFade() {
+  const from = `${PHOTO_LEFT} - var(--photo-w) * ${(SHARP_REACH + FADE).toFixed(4)}`;
+  const gapMiddle = `(var(--text-right, 55vw) + var(--person-x) - var(--photo-w) * ${heroPhoto.personCenter - heroPhoto.personLeft}) / 2`;
+  const to = `${gapMiddle} + var(--photo-w) * ${VEIL_PAST_GAP}`;
+  const STOPS = 16;
+  const stops = Array.from({ length: STOPS + 1 }, (_, index) => {
+    const t = index / STOPS;
+    const s = t ** VEIL_HOLD;
+    const eased = s * s * s * (s * (6 * s - 15) + 10);
+    return `${shade(VEIL * (1 - eased))} calc(${from} + (${to} - (${from})) * ${t.toFixed(4)})`;
+  });
+  return `linear-gradient(to right, ${stops.join(', ')})`;
+}
+
+/** The ink colour at `alpha`, for the veil. */
+function shade(alpha: number) {
+  return `color-mix(in oklab, var(--foreground) ${Math.round(alpha * 100)}%, transparent)`;
+}
