@@ -5,6 +5,7 @@ import immoaukLogo from '@/assets/organisations/immoauk.png';
 import mconeLogo from '@/assets/organisations/mc-one.png';
 import behnckeGalleryLogo from '@/assets/projects/behncke-gallery-logo.png';
 import immoaukImage from '@/assets/projects/immoauk.jpg';
+import immoaukFullImage from '@/assets/projects/immoauk-full.jpg';
 import ludwigSpaceImage from '@/assets/projects/ludwig-space.jpg';
 import ludwigSpaceFullImage from '@/assets/projects/ludwig-space-full.jpg';
 import mconeImage from '@/assets/projects/mcone.jpg';
@@ -424,8 +425,10 @@ const numi: Project = {
   },
 };
 
-// The platform is offline: its picture is the home page as the Internet
-// Archive kept it in October 2021, so there is no live or demo link.
+// The platform is offline: its pictures are the home page as the Internet
+// Archive kept it in October 2021, so there is no live or demo link. The
+// example auction on it is a real house, so the scroll image blurs its photo,
+// title, place and figures.
 const immoauk: Project = {
   slug: 'immoauk',
   brand: 'consulting',
@@ -457,6 +460,7 @@ const immoauk: Project = {
     'GitHub Actions',
   ],
   image: immoaukImage,
+  scrollImage: immoaukFullImage,
   logo: { src: immoaukLogo, alt: 'Immoauk' },
   status: { de: 'Projekt beendet', en: 'Project ended' },
   ended: true,
@@ -518,8 +522,8 @@ const immoauk: Project = {
       ],
     },
     outcome: {
-      de: 'Immoauk ging unter immoauk.de live und versteigerte Immobilien in Echtzeit. Das Projekt ist inzwischen beendet und die Plattform offline.',
-      en: 'Immoauk went live at immoauk.de and auctioned property in real time. The project has since ended and the platform is offline.',
+      de: 'Immoauk ging live und versteigerte Immobilien in Echtzeit. Das Projekt ist inzwischen beendet und die Plattform offline.',
+      en: 'Immoauk went live and auctioned property in real time. The project has since ended and the platform is offline.',
     },
   },
 };
