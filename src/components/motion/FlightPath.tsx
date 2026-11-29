@@ -321,13 +321,17 @@ export function FlightPath({ children }: { children: React.ReactNode }) {
       </div>
       <BeetleCard ref={card} openDelay={500} pinnable>
         {/* No tab stop and hidden from screen readers: the card is an extra
-            for the eye, and the beetle comes before the page content */}
+            for the eye, and the beetle comes before the page content. No
+            `will-change`: as a layer of its own under the hero card, it put
+            the hero on a layer too, which Safari placed 1px off (a light line
+            along the top or bottom of the screen); repainting the small
+            beetle costs next to nothing */}
         <button
           ref={beetle}
           type="button"
           tabIndex={-1}
           aria-hidden="true"
-          className="group pointer-events-none absolute top-0 left-0 z-20 hidden cursor-pointer opacity-0 will-change-transform outline-none xl:block"
+          className="group pointer-events-none absolute top-0 left-0 z-20 hidden cursor-pointer opacity-0 outline-none xl:block"
           style={{ width: BEETLE_SIZE, height: BEETLE_SIZE }}
         >
           <Logo

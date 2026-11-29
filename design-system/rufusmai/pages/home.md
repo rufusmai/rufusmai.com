@@ -83,7 +83,9 @@ Overrides `MASTER.md` for the landing page (`/de`, `/en`).
   out instead of rounded (it would show as a kink). The dots behind the beetle are drawn with a
   dash pattern that lists only the dots it has passed, not with an SVG mask: Safari renders a mask
   in software over the whole height of the page on every frame, which halved its frame rate (36
-  instead of 72 fps while scrolling). Wide screens (≥1280px) only.
+  instead of 72 fps while scrolling). The beetle has no `will-change`: as a layer of its own under
+  the hero card it put the hero on a layer too, which Safari placed 1px off, with a light line
+  along the top or bottom of the screen. Wide screens (≥1280px) only.
 - **Hero motion:** word-by-word headline reveal, CTAs fade in after the headline, scroll hint pulses
   (on phones and portrait screens centred 24px below the buttons; on landscape screens at the bottom
   middle of the hero, hidden on screens under 760px tall). The entrance is CSS (`animate-hero-word`,
