@@ -39,15 +39,22 @@ export const config = {
 /**
  * Links without a locale prefix (the old site, demo.rufusmai.com and the other
  * rufusmai sites) are sent to the translated page in the visitor's language.
+ * Projects under a former slug are sent to their current one.
  */
 function getLegacyRedirect(request: NextRequest) {
   const pathname = request.nextUrl.pathname.replace(/\/$/, '') || '/';
-  const project = /^\/(?:projects|projekte)\/([a-z0-9-]+)$/.exec(pathname);
+  const project = /^(?:\/(de|en))?\/(?:projects|projekte)\/([a-z0-9-]+)$/.exec(
+    pathname
+  );
 
   if (project) {
+    const [, locale, slug] = project;
+    const renamed = RENAMED_PROJECTS[slug];
+    if (locale && !renamed) return null;
+
     return getPathname({
-      locale: resolveLocale(request),
-      href: { pathname: '/projects/[slug]', params: { slug: project[1] } },
+      locale: isLocale(locale) ? locale : resolveLocale(request),
+      href: { pathname: '/projects/[slug]', params: { slug: renamed ?? slug } },
     });
   }
 
@@ -56,6 +63,11 @@ function getLegacyRedirect(request: NextRequest) {
     ? getPathname({ locale: resolveLocale(request), href: target })
     : null;
 }
+
+/** Former project slugs and the current ones */
+const RENAMED_PROJECTS: Record<string, string> = {
+  'ludwig-space': 'behncke-gallery',
+};
 
 const LEGACY_PATHS: Record<
   string,

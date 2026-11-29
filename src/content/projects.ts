@@ -3,11 +3,11 @@ import type { StaticImageData } from 'next/image';
 import numiLogoSvg from '@/assets/numi/numi-mark.svg';
 import immoaukLogo from '@/assets/organisations/immoauk.png';
 import mconeLogo from '@/assets/organisations/mc-one.png';
+import behnckeGalleryImage from '@/assets/projects/behncke-gallery.jpg';
+import behnckeGalleryFullImage from '@/assets/projects/behncke-gallery-full.jpg';
 import behnckeGalleryLogo from '@/assets/projects/behncke-gallery-logo.png';
 import immoaukImage from '@/assets/projects/immoauk.jpg';
 import immoaukFullImage from '@/assets/projects/immoauk-full.jpg';
-import ludwigSpaceImage from '@/assets/projects/ludwig-space.jpg';
-import ludwigSpaceFullImage from '@/assets/projects/ludwig-space-full.jpg';
 import mconeImage from '@/assets/projects/mcone.jpg';
 import numiImage from '@/assets/projects/numi.jpg';
 import numiFullImage from '@/assets/projects/numi-full.jpg';
@@ -225,10 +225,12 @@ const mcone: Project = {
   },
 };
 
-// Shown with the demo of the ludwig space site: the 2025 design of Behncke
-// Gallery is not Rufus's, only its technical build. The URL keeps the old slug.
+// The demo shows the site in Rufus's design, from before the 2025 redesign.
+// The gallery dropped the name ludwig space in 2023/24, so the demo already
+// says Behncke Gallery. The 2025 design is not Rufus's, only its technical
+// build. The old slug ludwig-space redirects here (src/proxy.ts).
 const behnckeGallery: Project = {
-  slug: 'ludwig-space',
+  slug: 'behncke-gallery',
   brand: 'consulting',
   title: 'Behncke Gallery',
   subtitle: {
@@ -236,8 +238,8 @@ const behnckeGallery: Project = {
     en: 'Website and CMS for a Munich gallery of contemporary art',
   },
   summary: {
-    de: 'Seit 2022 entwickle und betreibe ich die Website der Galerie – erst als ludwig space mit eigenem Design, seit 2025 als Behncke Gallery. 2026 habe ich sie von TinaCMS auf Payload CMS mit PostgreSQL und AWS umgezogen.',
-    en: 'Since 2022 I have been building and running the gallery’s website – first as ludwig space with my own design, since 2025 as Behncke Gallery. In 2026 I moved it from TinaCMS to Payload CMS with PostgreSQL and AWS.',
+    de: 'Seit 2022 entwickle und betreibe ich die Website der Galerie, bis zum Redesign 2025 mit eigenem Design. 2026 habe ich sie von TinaCMS auf Payload CMS mit PostgreSQL und AWS umgezogen.',
+    en: 'Since 2022 I have been building and running the gallery’s website, in my own design until the 2025 redesign. In 2026 I moved it from TinaCMS to Payload CMS with PostgreSQL and AWS.',
   },
   formerly: 'ludwig space',
   client: 'Dietlinde Behncke',
@@ -257,14 +259,14 @@ const behnckeGallery: Project = {
     'next-intl',
     'Vercel',
   ],
-  image: ludwigSpaceImage,
-  scrollImage: ludwigSpaceFullImage,
+  image: behnckeGalleryImage,
+  scrollImage: behnckeGalleryFullImage,
   logo: { src: behnckeGalleryLogo, alt: 'Behncke Gallery' },
-  demoUrl: 'https://ludwig-space.demo.rufusmai.com',
+  demoUrl: 'https://behncke-gallery.demo.rufusmai.com',
   liveUrl: 'https://behncke-gallery.com',
   snapshotNote: {
-    de: 'Die Demo zeigt die Seite als ludwig space vor dem Redesign 2025 – mit meinem Design. Das heutige Design der Behncke Gallery stammt nicht von mir, nur die technische Umsetzung. Formulare und Newsletter sind in der Demo deaktiviert.',
-    en: 'The demo shows the site as ludwig space before the 2025 redesign – with my design. Today’s Behncke Gallery design is not mine, only its technical build. Forms and newsletter are disabled in the demo.',
+    de: 'Die Demo zeigt die Seite vor dem Redesign 2025 – mit meinem Design. Das heutige Design der Behncke Gallery stammt nicht von mir, nur die technische Umsetzung. Formulare und Newsletter sind in der Demo deaktiviert.',
+    en: 'The demo shows the site before the 2025 redesign – with my design. Today’s Behncke Gallery design is not mine, only its technical build. Forms and newsletter are disabled in the demo.',
   },
   highlights: {
     de: [
@@ -282,12 +284,12 @@ const behnckeGallery: Project = {
   },
   caseStudy: {
     idea: {
-      de: 'Die Behncke Gallery, bis 2025 ludwig space, ist eine Galerie für zeitgenössische Kunst und Diskurs im Klenze Palais in München. Die Website zeigt Künstler:innen, Werke, Ausstellungen, Messen, News und Talks bis hin zur Reihe Munich Speech©. Sie soll sich wie ein Ausstellungsraum anfühlen, täglich vom Galerie-Team ohne Entwickler gepflegt werden und ein wachsendes Archiv aus Werken, Ausstellungen und Talks tragen.',
-      en: 'Behncke Gallery, called ludwig space until 2025, is a gallery for contemporary art and discourse in the Klenze Palais in Munich. The website shows artists, artworks, exhibitions, fairs, news and talks, including the Munich Speech© series. It should feel like an exhibition space, be updated daily by the gallery team without a developer, and carry a growing archive of works, exhibitions and talks.',
+      de: 'Die Behncke Gallery, anfangs ludwig space, ist eine Galerie für zeitgenössische Kunst und Diskurs im Klenze Palais in München. Die Website zeigt Künstler:innen, Werke, Ausstellungen, Messen, News und Talks bis hin zur Reihe Munich Speech©. Sie soll sich wie ein Ausstellungsraum anfühlen, täglich vom Galerie-Team ohne Entwickler gepflegt werden und ein wachsendes Archiv aus Werken, Ausstellungen und Talks tragen.',
+      en: 'Behncke Gallery, originally called ludwig space, is a gallery for contemporary art and discourse in the Klenze Palais in Munich. The website shows artists, artworks, exhibitions, fairs, news and talks, including the Munich Speech© series. It should feel like an exhibition space, be updated daily by the gallery team without a developer, and carry a growing archive of works, exhibitions and talks.',
     },
     role: {
-      de: 'Ich betreue die Seite seit Ende 2022. Als ludwig space habe ich sie von der ersten Skizze bis zum Betrieb allein verantwortet: Konzept, Design und Entwicklung. Das Design der Behncke Gallery von 2025 stammt nicht von mir – ich habe es technisch umgesetzt und verantworte seitdem Entwicklung, CMS, Infrastruktur und Support für das Galerie-Team.',
-      en: 'I have looked after the site since late 2022. As ludwig space, I was solely responsible for it from the first sketch to day-to-day operation: concept, design and development. The 2025 Behncke Gallery design is not mine – I built it and have been responsible for development, the CMS, infrastructure and support for the gallery team since.',
+      de: 'Ich betreue die Seite seit Ende 2022. Bis zum Redesign 2025 habe ich sie von der ersten Skizze bis zum Betrieb allein verantwortet: Konzept, Design und Entwicklung – erst als ludwig space, dann als Behncke Gallery. Das Design von 2025 stammt nicht von mir – ich habe es technisch umgesetzt und verantworte seitdem Entwicklung, CMS, Infrastruktur und Support für das Galerie-Team.',
+      en: 'I have looked after the site since late 2022. Until the 2025 redesign, I was solely responsible for it from the first sketch to day-to-day operation: concept, design and development – first as ludwig space, then as Behncke Gallery. The 2025 design is not mine – I built it and have been responsible for development, the CMS, infrastructure and support for the gallery team since.',
     },
     architecture: {
       de: [
