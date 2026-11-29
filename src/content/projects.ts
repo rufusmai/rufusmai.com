@@ -11,6 +11,9 @@ import ludwigSpaceFullImage from '@/assets/projects/ludwig-space-full.jpg';
 import mconeImage from '@/assets/projects/mcone.jpg';
 import numiImage from '@/assets/projects/numi.jpg';
 import numiFullImage from '@/assets/projects/numi-full.jpg';
+import oppermannImage from '@/assets/projects/oppermann.jpg';
+import oppermannFullImage from '@/assets/projects/oppermann-full.jpg';
+import oppermannLogo from '@/assets/projects/oppermann-logo.png';
 import pounceImage from '@/assets/projects/pounce.jpg';
 import pounceLogoSvg from '@/assets/projects/pounce-logo.svg';
 import zeigLiImage from '@/assets/projects/zeig-li.jpg';
@@ -528,6 +531,112 @@ const immoauk: Project = {
   },
 };
 
+// The design is Petra Hilke's (she made the practice's whole visual identity);
+// Rufus built it as a WordPress theme. The slug matches the demo's subdomain.
+const oppermann: Project = {
+  slug: 'oppermann',
+  brand: 'consulting',
+  title: 'Naturheilkunde Oppermann',
+  subtitle: {
+    de: 'WordPress-Website für eine Heilpraxis am Starnberger See',
+    en: 'WordPress website for a naturopathy practice on Lake Starnberg',
+  },
+  summary: {
+    de: 'Für eine Heilpraxis am Starnberger See habe ich 2021 das Design von Petra Hilke als eigenes WordPress-Theme umgesetzt – mit Tailwind CSS statt Page-Builder. Beiträge und Bilder pflegt die Praxis seitdem selbst.',
+    en: 'In 2021 I built Petra Hilke’s design for a naturopathy practice on Lake Starnberg as a custom WordPress theme – with Tailwind CSS instead of a page builder. The practice has updated its posts and images itself ever since.',
+  },
+  client: 'Ganzheitliche Therapie Maxhöhe – Stephanie Buschke',
+  years: '2021–2025',
+  role: {
+    de: 'WordPress-Entwicklung nach Design von Petra Hilke',
+    en: 'WordPress development from Petra Hilke’s design',
+  },
+  stack: [
+    'WordPress',
+    'PHP',
+    'Tailwind CSS',
+    'Alpine.js',
+    'Laravel Mix',
+    'Splide',
+    'Contact Form 7',
+    'Google Maps',
+  ],
+  image: oppermannImage,
+  scrollImage: oppermannFullImage,
+  logo: { src: oppermannLogo, alt: 'Naturheilkunde Oppermann' },
+  demoUrl: 'https://oppermann.demo.rufusmai.com',
+  liveUrl: 'https://www.naturheilkunde-oppermann.de',
+  snapshotNote: {
+    de: 'Die Demo ist ein statischer Klon der WordPress-Seite. Kontaktformular und Online-Terminbuchung sind dort deaktiviert, die Karte ist ein einfaches Google-Maps-Embed.',
+    en: 'The demo is a static clone of the WordPress site. The contact form and online booking are disabled there, and the map is a plain Google Maps embed.',
+  },
+  highlights: {
+    de: [
+      'Eigenes WordPress-Theme mit Tailwind CSS statt Page-Builder',
+      'Ein Token-File für Farben und Schriften in Seite und Block-Editor',
+      'Abschnittsbilder und Beiträge pflegt die Praxis selbst',
+      'Seit 2021 live, 2025 nur ein Upgrade der Build-Tools',
+    ],
+    en: [
+      'Custom WordPress theme with Tailwind CSS instead of a page builder',
+      'One token file for colours and type in the site and the block editor',
+      'The practice updates section images and posts itself',
+      'Live since 2021, with just a build tool upgrade in 2025',
+    ],
+  },
+  caseStudy: {
+    idea: {
+      de: 'Stephanie Buschke führt eine Praxis für Naturheilkunde und ganzheitliche Therapie in Berg am Starnberger See. Ihre Website sollte ruhig und persönlich wirken: große Bilder, wenig Text, eine Seite zum Durchscrollen – und ein schneller Weg zum Termin. Beiträge und Bilder wollte die Praxis selbst in WordPress pflegen, ohne Page-Builder und ohne dass das Design dabei auseinanderfällt.',
+      en: 'Stephanie Buschke runs a practice for naturopathy and holistic therapy in Berg on Lake Starnberg. Her website should feel calm and personal: large images, little text, one page to scroll through – and a quick way to an appointment. The practice wanted to update posts and images in WordPress itself, without a page builder and without the design falling apart.',
+    },
+    role: {
+      de: 'Das Design stammt von Petra Hilke, die das gesamte Erscheinungsbild der Praxis entwickelt hat – vom Logo bis zum Layout der Website. Ich habe ihren Entwurf im Juni und Juli 2021 als eigenes WordPress-Theme umgesetzt: Templates, Styling und Interaktion, die Anbindung von Kontaktformular, Online-Buchung und Karte sowie die Pflege im WordPress-Backend. 2025 habe ich die Build-Tools aktualisiert und die Typografie nachgeschärft.',
+      en: 'The design is by Petra Hilke, who created the practice’s whole visual identity – from the logo to the website layout. In June and July 2021 I built her design as a custom WordPress theme: templates, styling and interaction, the contact form, online booking and map, and the editing experience in the WordPress back end. In 2025 I upgraded the build tools and refined the typography.',
+    },
+    architecture: {
+      de: [
+        'Eigenes WordPress-Theme auf Basis des TailPress-Boilerplates, ohne Page-Builder: klassische PHP-Templates für die One-Page-Startseite, Beiträge und Rechtstexte.',
+        'Tailwind CSS im JIT-Modus, gebaut mit Laravel Mix und PostCSS. Gepurgt wird gegen die PHP-Templates und eine Safelist für die Klassen, die erst der Block-Editor erzeugt.',
+        'Alpine.js statt jQuery für die mobile Navigation, das Slide-over zur Terminbuchung und den Übersetzen-Schalter bei den Bewertungen; Splide für den Leistungs-Slider.',
+        'Contact Form 7 mit reCAPTCHA v3, das Jameda-Widget für die Online-Buchung und die Google Maps JavaScript API mit eigenem Kartenstil.',
+      ],
+      en: [
+        'Custom WordPress theme based on the TailPress boilerplate, without a page builder: classic PHP templates for the one-page home, posts and legal pages.',
+        'Tailwind CSS in JIT mode, built with Laravel Mix and PostCSS. It is purged against the PHP templates and a safelist for the classes only the block editor generates.',
+        'Alpine.js instead of jQuery for the mobile navigation, the booking slide-over and the translate toggle on the reviews; Splide for the services slider.',
+        'Contact Form 7 with reCAPTCHA v3, the Jameda widget for online booking and the Google Maps JavaScript API with a custom map style.',
+      ],
+    },
+    highlights: {
+      de: [
+        'Ein Token-File für Seite und Editor: Farben und Schriftgrößen stehen einmal in tailpress.json. Tailwind, die Farbpalette des Block-Editors und das Editor-Stylesheet lesen daraus – der Editor sieht aus wie die Seite.',
+        'Bilder im Customizer: Die vier großen Abschnittsbilder tauscht die Praxis selbst aus, die Bilder aus dem Theme bleiben als Fallback.',
+        'Formular im Theme-Design: Ein Filter liefert das Markup von Contact Form 7 samt Tailwind-Klassen und Datenschutz-Hinweis mit – ein neu angelegtes Formular passt sofort zum Design.',
+        'Drittanbieter erst bei Bedarf: Das Jameda-Widget lädt erst beim ersten Öffnen der Terminbuchung, die Maps-API lädt asynchron.',
+      ],
+      en: [
+        'One token file for site and editor: colours and font sizes live once in tailpress.json. Tailwind, the block editor’s palette and the editor stylesheet all read from it – the editor looks like the site.',
+        'Images in the Customizer: the practice swaps the four large section images itself, with the theme’s images as a fallback.',
+        'The form in the theme’s design: a filter supplies the Contact Form 7 markup with Tailwind classes and the privacy note – a newly created form matches the design right away.',
+        'Third parties only when needed: the Jameda widget loads the first time the booking opens, and the Maps API loads asynchronously.',
+      ],
+    },
+    outcome: {
+      de: 'Die Seite läuft seit Sommer 2021 mit diesem Theme. Beiträge und Abschnittsbilder pflegt die Praxis ohne Entwickler; 2025 kamen nur ein Upgrade der Build-Tools und ein typografischer Feinschliff dazu.',
+      en: 'The site has run on this theme since summer 2021. The practice updates posts and section images without a developer; 2025 only brought a build tool upgrade and typographic polish.',
+    },
+  },
+  credits: [
+    {
+      name: 'Petra Hilke',
+      role: {
+        de: 'Corporate Design & Webdesign',
+        en: 'Corporate design & web design',
+      },
+    },
+  ],
+};
+
 // In display order: numi leads the client projects, then Immoauk
 export const projects: Project[] = [
   pounce,
@@ -536,6 +645,7 @@ export const projects: Project[] = [
   numi,
   immoauk,
   behnckeGallery,
+  oppermann,
 ];
 
 export function getProjectsByBrand(brand: Brand) {
