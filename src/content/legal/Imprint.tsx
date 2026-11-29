@@ -28,6 +28,18 @@ export function ImprintDe() {
         </Link>
       </p>
 
+      <h2>Rechtswidrige Inhalte melden</h2>
+      <p>
+        Zentrale Kontaktstelle nach Art. 11 und 12 des Digital Services Act, für
+        Behörden wie für Nutzerinnen und Nutzer, ist die E-Mail-Adresse{' '}
+        <EmailLink />, auf Deutsch oder Englisch. Führt ein Kurzlink von zeig.li
+        zu rechtswidrigen Inhalten, etwa zu Phishing oder Schadsoftware,
+        schreiben Sie mir bitte dorthin mit dem Kurzlink, einer Begründung,
+        warum der Inhalt rechtswidrig ist, Ihrem Namen und Ihrer E-Mail-Adresse
+        sowie der Erklärung, dass Ihre Angaben nach bestem Wissen richtig sind
+        (Art. 16 DSA).
+      </p>
+
       <h2>Umsatzsteuer</h2>
       <p>
         Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz:
@@ -41,7 +53,7 @@ export function ImprintDe() {
       <p>
         Dieses Impressum gilt für rufusmai.com und alle Dienste unter Subdomains
         von rufusmai.com, insbesondere demo.rufusmai.com, customer.rufusmai.com
-        und pounce.rufusmai.com.
+        und pounce.rufusmai.com, sowie für den URL-Kürzer zeig.li.
       </p>
 
       <h2>Verbraucherstreitbeilegung</h2>
@@ -97,6 +109,17 @@ export function ImprintEn() {
         </Link>
       </p>
 
+      <h2>Reporting illegal content</h2>
+      <p>
+        The single point of contact under Art. 11 and 12 of the Digital Services
+        Act, for authorities as well as users, is the e-mail address{' '}
+        <EmailLink />, in German or English. If a zeig.li short link leads to
+        illegal content, such as phishing or malware, please write to me there
+        with the short link, an explanation of why the content is illegal, your
+        name and e-mail address, and a statement that your information is
+        accurate to the best of your knowledge (Art. 16 DSA).
+      </p>
+
       <h2>VAT</h2>
       <p>
         VAT identification number according to § 27a of the German VAT Act:
@@ -110,7 +133,7 @@ export function ImprintEn() {
       <p>
         This legal notice applies to rufusmai.com and all services on subdomains
         of rufusmai.com, in particular demo.rufusmai.com, customer.rufusmai.com
-        and pounce.rufusmai.com.
+        and pounce.rufusmai.com, and to the URL shortener zeig.li.
       </p>
 
       <h2>Consumer dispute resolution</h2>

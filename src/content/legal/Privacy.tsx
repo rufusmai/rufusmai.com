@@ -4,7 +4,7 @@ import { profile } from '@/content/profile';
 /*
  * One privacy policy for every rufusmai service. The general part applies to
  * all of them; each service has an anchored section other sites can link to:
- * #rufusmai-com, #demo, #customer-portal and #pounce.
+ * #rufusmai-com, #demo, #customer-portal, #pounce and #zeig-li.
  *
  * Service providers are named by category on purpose (Art. 13 (1) (e) GDPR
  * allows it). Their names go out on request (Art. 15) and to clients in the
@@ -15,13 +15,14 @@ export function PrivacyDe() {
   return (
     <>
       <p>
-        Diese Datenschutzerklärung gilt für rufusmai.com und alle Dienste unter
-        Subdomains von rufusmai.com. Der allgemeine Teil gilt für alle Dienste,
-        darunter folgen die Besonderheiten der einzelnen Dienste:{' '}
-        <a href="#rufusmai-com">rufusmai.com</a>,{' '}
+        Diese Datenschutzerklärung gilt für rufusmai.com, alle Dienste unter
+        Subdomains von rufusmai.com und den URL-Kürzer zeig.li. Der allgemeine
+        Teil gilt für alle Dienste, darunter folgen die Besonderheiten der
+        einzelnen Dienste: <a href="#rufusmai-com">rufusmai.com</a>,{' '}
         <a href="#demo">demo.rufusmai.com</a>,{' '}
-        <a href="#customer-portal">customer.rufusmai.com</a> und{' '}
-        <a href="#pounce">pounce.rufusmai.com</a>.
+        <a href="#customer-portal">customer.rufusmai.com</a>,{' '}
+        <a href="#pounce">pounce.rufusmai.com</a> und{' '}
+        <a href="#zeig-li">zeig.li</a>.
       </p>
 
       <h2>1. Verantwortlicher</h2>
@@ -66,13 +67,14 @@ export function PrivacyDe() {
 
       <h2>3. Hosting und Server-Logfiles</h2>
       <p>
-        Alle Dienste laufen bei einem Hosting-Dienstleister mit Sitz in den USA.
-        Beim Aufruf einer Seite verarbeitet er technisch notwendige Daten:
-        IP-Adresse, Datum und Uhrzeit, aufgerufene Adresse, Referrer sowie
-        Browser und Betriebssystem. Rechtsgrundlage ist mein berechtigtes
-        Interesse an einem sicheren und stabilen Betrieb (Art. 6 Abs. 1 lit. f
-        DSGVO). Die Logfiles werden spätestens nach einem Tag automatisch
-        gelöscht.
+        Die Dienste unter rufusmai.com laufen bei einem Hosting-Dienstleister
+        mit Sitz in den USA. Beim Aufruf einer Seite verarbeitet er technisch
+        notwendige Daten: IP-Adresse, Datum und Uhrzeit, aufgerufene Adresse,
+        Referrer sowie Browser und Betriebssystem. Rechtsgrundlage ist mein
+        berechtigtes Interesse an einem sicheren und stabilen Betrieb (Art. 6
+        Abs. 1 lit. f DSGVO). Die Logfiles werden spätestens nach einem Tag
+        automatisch gelöscht. zeig.li läuft bei einem anderen Anbieter, siehe{' '}
+        <a href="#zeig-li">Abschnitt 9</a>.
       </p>
 
       <h2>4. Kontakt per E-Mail</h2>
@@ -196,16 +198,95 @@ export function PrivacyDe() {
         </li>
       </ul>
 
-      <h2>9. Übermittlung in Drittländer</h2>
+      <h2 id="zeig-li">9. zeig.li</h2>
+      <p>
+        zeig.li ist ein kostenloser URL-Kürzer. Website, Serverfunktionen und
+        Datenbank laufen bei einem Cloud-Anbieter mit Sitz und Rechenzentrum in
+        den USA.
+      </p>
+      <h3>Server-Logfiles</h3>
+      <p>
+        Beim Aufruf der Website und beim Öffnen eines Kurzlinks verarbeitet der
+        Cloud-Anbieter IP-Adresse, Datum und Uhrzeit, aufgerufene Adresse,
+        Referrer sowie Browser und Betriebssystem. Rechtsgrundlage ist mein
+        berechtigtes Interesse an einem sicheren und stabilen Betrieb (Art. 6
+        Abs. 1 lit. f DSGVO). Die Logfiles werden nach 30 Tagen automatisch
+        gelöscht.
+      </p>
+      <h3>Kurzlinks erstellen</h3>
+      <p>
+        Wenn Sie einen Link kürzen, meldet zeig.li Ihren Browser ohne Namen oder
+        E-Mail-Adresse an: Es entsteht eine zufällige Kennung, die in Ihrem
+        Browser gespeichert wird (§ 25 Abs. 2 Nr. 2 TDDDG). Zu jedem Link
+        speichere ich:
+      </p>
+      <ul>
+        <li>die Ziel-Adresse und den Kurzlink</li>
+        <li>
+          Ihre Kennung, damit nur Sie die Aufrufzahlen Ihrer Links sehen können
+        </li>
+        <li>
+          den Zeitpunkt der Erstellung und, falls gewählt, das Ablaufdatum
+        </li>
+        <li>falls gewählt, das Passwort, nur als Hashwert</li>
+        <li>die Zahl der Aufrufe</li>
+      </ul>
+      <p>
+        Über Personen, die einen Kurzlink öffnen, speichere ich außer den
+        Server-Logfiles nichts. Das Passwort eines geschützten Links wird nur
+        geprüft, nicht gespeichert. Rechtsgrundlage ist die Bereitstellung des
+        Dienstes (Art. 6 Abs. 1 lit. b DSGVO). Links mit Ablaufdatum werden
+        danach gelöscht, alle anderen bleiben bestehen, bis Sie mich um die
+        Löschung bitten. Links zu schädlichen oder gesperrten Zielen lösche ich.
+      </p>
+      <h3>Schutz vor Missbrauch</h3>
+      <p>
+        Damit niemand massenhaft Links erzeugt oder über zeig.li Phishing und
+        Schadsoftware verbreitet, setze ich drei Maßnahmen ein:
+      </p>
+      <ul>
+        <li>
+          Bot-Erkennung: Erst wenn Sie eine Adresse in das Eingabefeld eingeben,
+          lädt die Bot-Erkennung des Cloud-Anbieters, beim bloßen Aufruf der
+          Seite nicht. Sie wertet technische Merkmale Ihres Browsers und Ihre
+          Interaktion mit der Seite aus und nutzt dafür Cookies und den
+          Browserspeicher. Jeder neue Link setzt eine bestandene Prüfung voraus.
+        </li>
+        <li>
+          Tageslimit: Aus Ihrer IP-Adresse (bei IPv6 dem /64-Netz) und dem Datum
+          bilde ich einen Hashwert, um zu zählen, wie viele Links von dort an
+          einem Tag entstehen. Die IP-Adresse selbst speichere ich dabei nicht,
+          der Hashwert wird am Folgetag gelöscht.
+        </li>
+        <li>
+          Prüfung des Ziels: Beim Erstellen und vor jeder Weiterleitung gleicht
+          ein Dienst des Cloud-Anbieters die Ziel-Adresse mit Listen bekannter
+          Phishing- und Schadsoftware-Seiten ab. Er erhält nur die Ziel-Adresse.
+        </li>
+      </ul>
+      <p>
+        Rechtsgrundlage ist mein berechtigtes Interesse, den Dienst und seine
+        Nutzerinnen und Nutzer vor Missbrauch zu schützen (Art. 6 Abs. 1 lit. f
+        DSGVO). Der Zugriff der Bot-Erkennung auf Ihren Browser ist dafür
+        unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).
+      </p>
+      <h3>Reichweitenmessung</h3>
+      <p>
+        zeig.li nutzt dieselbe Umami-Instanz wie rufusmai.com, siehe{' '}
+        <a href="#rufusmai-com">Abschnitt 5</a>.
+      </p>
+
+      <h2>10. Übermittlung in Drittländer</h2>
       <p>
         Einige der genannten Dienstleister haben ihren Sitz oder ihre
-        Muttergesellschaft außerhalb der EU: Hosting, E-Mail-Versand und
-        KI-Bewertung in den USA, der E-Mail-Provider in Indien. Daten gehen
-        dorthin nur auf Grundlage des Angemessenheitsbeschlusses zum EU-US Data
-        Privacy Framework, soweit der Anbieter danach zertifiziert ist, und
-        sonst auf Grundlage von Standardvertragsklauseln der EU-Kommission (Art.
-        46 Abs. 2 lit. c DSGVO). Eine Kopie erhalten Sie auf Anfrage. Für das
-        Vereinigte Königreich gilt ein Angemessenheitsbeschluss.
+        Muttergesellschaft außerhalb der EU: Hosting, der Cloud-Anbieter von
+        zeig.li, E-Mail-Versand und KI-Bewertung in den USA, der E-Mail-Provider
+        in Indien. Daten gehen dorthin nur auf Grundlage des
+        Angemessenheitsbeschlusses zum EU-US Data Privacy Framework, soweit der
+        Anbieter danach zertifiziert ist, und sonst auf Grundlage von
+        Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c
+        DSGVO). Eine Kopie erhalten Sie auf Anfrage. Für das Vereinigte
+        Königreich gilt ein Angemessenheitsbeschluss.
       </p>
       <p>
         Wählen Sie bei Pounce Telegram oder WhatsApp als Benachrichtigungskanal,
@@ -222,13 +303,14 @@ export function PrivacyEn() {
   return (
     <>
       <p>
-        This privacy policy applies to rufusmai.com and all services on
-        subdomains of rufusmai.com. The general part applies to all services;
-        the specifics of each service follow below:{' '}
+        This privacy policy applies to rufusmai.com, all services on subdomains
+        of rufusmai.com and the URL shortener zeig.li. The general part applies
+        to all services; the specifics of each service follow below:{' '}
         <a href="#rufusmai-com">rufusmai.com</a>,{' '}
         <a href="#demo">demo.rufusmai.com</a>,{' '}
-        <a href="#customer-portal">customer.rufusmai.com</a> and{' '}
-        <a href="#pounce">pounce.rufusmai.com</a>.
+        <a href="#customer-portal">customer.rufusmai.com</a>,{' '}
+        <a href="#pounce">pounce.rufusmai.com</a> and{' '}
+        <a href="#zeig-li">zeig.li</a>.
       </p>
 
       <h2>1. Controller</h2>
@@ -272,12 +354,13 @@ export function PrivacyEn() {
 
       <h2>3. Hosting and server log files</h2>
       <p>
-        All services run on a hosting provider based in the USA. When you open a
-        page, it processes technically necessary data: IP address, date and
-        time, the requested address, referrer, browser and operating system. The
-        legal basis is my legitimate interest in secure and stable operation
-        (Art. 6 (1) (f) GDPR). The log files are deleted automatically after one
-        day at the latest.
+        The services on rufusmai.com run on a hosting provider based in the USA.
+        When you open a page, it processes technically necessary data: IP
+        address, date and time, the requested address, referrer, browser and
+        operating system. The legal basis is my legitimate interest in secure
+        and stable operation (Art. 6 (1) (f) GDPR). The log files are deleted
+        automatically after one day at the latest. zeig.li runs on a different
+        provider, see <a href="#zeig-li">section 9</a>.
       </p>
 
       <h2>4. Contact by e-mail</h2>
@@ -393,16 +476,91 @@ export function PrivacyEn() {
         </li>
       </ul>
 
-      <h2>9. Transfers to third countries</h2>
+      <h2 id="zeig-li">9. zeig.li</h2>
+      <p>
+        zeig.li is a free URL shortener. Its website, server functions and
+        database run on a cloud provider based in the USA, in a data centre
+        there.
+      </p>
+      <h3>Server log files</h3>
+      <p>
+        When you open the website or a short link, the cloud provider processes
+        your IP address, date and time, the requested address, referrer, browser
+        and operating system. The legal basis is my legitimate interest in
+        secure and stable operation (Art. 6 (1) (f) GDPR). The log files are
+        deleted automatically after 30 days.
+      </p>
+      <h3>Creating short links</h3>
+      <p>
+        When you shorten a link, zeig.li signs your browser in without a name or
+        e-mail address: it gets a random identifier that is stored in your
+        browser (§ 25 (2) no. 2 TDDDG). For each link I store:
+      </p>
+      <ul>
+        <li>the target address and the short link</li>
+        <li>
+          your identifier, so that only you can see how often your links were
+          opened
+        </li>
+        <li>when it was created and, if you chose one, the expiry date</li>
+        <li>if you chose one, the password, only as a hash</li>
+        <li>how often it was opened</li>
+      </ul>
+      <p>
+        Apart from the server log files, I store nothing about the people who
+        open a short link. The password of a protected link is only checked,
+        never stored. The legal basis is providing the service (Art. 6 (1) (b)
+        GDPR). Links with an expiry date are deleted once it has passed, all
+        others remain until you ask me to delete them. I delete links to harmful
+        or blocked targets.
+      </p>
+      <h3>Protection against abuse</h3>
+      <p>
+        To stop anyone from creating links in bulk or spreading phishing and
+        malware through zeig.li, I use three measures:
+      </p>
+      <ul>
+        <li>
+          Bot detection: the cloud provider’s bot detection only loads once you
+          enter an address in the input field, not when you merely open the
+          page. It evaluates technical characteristics of your browser and how
+          you interact with the page, using cookies and browser storage. Every
+          new link requires a passed check.
+        </li>
+        <li>
+          Daily limit: from your IP address (for IPv6 its /64 network) and the
+          date I compute a hash to count how many links are created from there
+          per day. The IP address itself is not stored, and the hash is deleted
+          the following day.
+        </li>
+        <li>
+          Checking the target: when a link is created and before every redirect,
+          a service of the cloud provider compares the target address with lists
+          of known phishing and malware sites. It only receives the target
+          address.
+        </li>
+      </ul>
+      <p>
+        The legal basis is my legitimate interest in protecting the service and
+        its users from abuse (Art. 6 (1) (f) GDPR). The bot detection’s access
+        to your browser is strictly necessary for this (§ 25 (2) no. 2 TDDDG).
+      </p>
+      <h3>Analytics</h3>
+      <p>
+        zeig.li uses the same Umami instance as rufusmai.com, see{' '}
+        <a href="#rufusmai-com">section 5</a>.
+      </p>
+
+      <h2>10. Transfers to third countries</h2>
       <p>
         Some of the providers above are based, or have their parent company,
-        outside the EU: hosting, e-mail delivery and AI rating in the USA, the
-        e-mail provider in India. Data only goes there on the basis of the
-        adequacy decision for the EU-US Data Privacy Framework, where the
-        provider is certified under it, and otherwise on the basis of the
-        European Commission’s standard contractual clauses (Art. 46 (2) (c)
-        GDPR). You can request a copy. An adequacy decision covers the United
-        Kingdom.
+        outside the EU: hosting, the cloud provider of zeig.li, e-mail delivery
+        and AI rating in the USA, the e-mail provider in India. Data only goes
+        there on the basis of the adequacy decision for the EU-US Data Privacy
+        Framework, where the provider is certified under it, and otherwise on
+        the basis of the European Commission’s standard contractual clauses
+        (Art. 46 (2) (c) GDPR). You can request a copy. An adequacy decision
+        covers the United Kingdom.
       </p>
       <p>
         If you choose Telegram or WhatsApp as your Pounce notification channel,
