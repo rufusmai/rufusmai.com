@@ -131,7 +131,7 @@ export const experience: TimelineEntry[] = [
       de: 'Full-Stack-Entwickler (Werkstudent)',
       en: 'Full-stack developer (working student)',
     },
-    period: { de: 'Jan. – Mai 2021', en: 'Jan – May 2021' },
+    period: { de: '2020 – 2021', en: '2020 – 2021' },
     description: {
       de: 'Laravel-Plattform für Immobilienauktionen: Auktionslogik und Frontend.',
       en: 'Laravel platform for real estate auctions: auction logic and front end.',

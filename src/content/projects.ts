@@ -438,11 +438,11 @@ const immoauk: Project = {
     en: 'Platform for online auctions of houses, apartments and plots',
   },
   summary: {
-    de: 'Als Werkstudent und zweiter Entwickler habe ich 2021 an Immoauk mitgebaut, einer Plattform, auf der Immobilien live versteigert wurden: Datenmodell und Suche, die Anbindung an die großen Immobilienportale, den Admin-Bereich, CI/CD und den Umzug des Frontends auf Inertia.js.',
-    en: 'As a working student and the second developer, I helped build Immoauk in 2021, a platform where properties were auctioned live: the data model and search, the link to the big property portals, the admin area, CI/CD and the move of the front end to Inertia.js.',
+    de: 'Als Werkstudent und zweiter Entwickler habe ich 2020 und 2021 an Immoauk mitgebaut, einer Plattform, auf der Immobilien live versteigert wurden: Datenmodell und Suche, die Anbindung an die großen Immobilienportale, den Admin-Bereich, CI/CD und den Umzug des Frontends auf Inertia.js.',
+    en: 'As a working student and the second developer, I helped build Immoauk in 2020 and 2021, a platform where properties were auctioned live: the data model and search, the link to the big property portals, the admin area, CI/CD and the move of the front end to Inertia.js.',
   },
   client: 'Immoauk GmbH',
-  years: '2021',
+  years: '2020–2021',
   role: {
     de: 'Full-Stack-Entwicklung als Werkstudent',
     en: 'Full-stack development as a working student',
@@ -488,8 +488,8 @@ const immoauk: Project = {
       en: 'Immoauk set out to sell property without estate agents: owners and developers listed houses, apartments and plots as online auctions, and approved buyers bid live. Instead of up to 6% agent commission, there was an auction fee of 0.59%. That took real-time auctions, detailed exposés, invoices and payments, an admin area – and listings that also show up on the big property portals.',
     },
     role: {
-      de: 'Von Januar bis Juli 2021 war ich als Werkstudent der zweite Entwickler neben dem Lead-Entwickler und habe rund 190 Commits beigetragen. Ich habe am Datenmodell und an der Suche gearbeitet, die Portalanbindung über EstateSync gebaut, Login, E-Mails und Admin-Bereich überarbeitet, die Deployments automatisiert und das Frontend mit auf Inertia.js umgezogen.',
-      en: 'From January to July 2021 I was the second developer next to the lead developer, as a working student, and contributed around 190 commits. I worked on the data model and the search, built the portal link through EstateSync, reworked sign-in, e-mails and the admin area, automated the deployments and helped move the front end to Inertia.js.',
+      de: 'Von 2020 bis 2021 war ich als Werkstudent der zweite Entwickler neben dem Lead-Entwickler und habe rund 190 Commits beigetragen. Ich habe am Datenmodell und an der Suche gearbeitet, die Portalanbindung über EstateSync gebaut, Login, E-Mails und Admin-Bereich überarbeitet, die Deployments automatisiert und das Frontend mit auf Inertia.js umgezogen.',
+      en: 'From 2020 to 2021 I was the second developer next to the lead developer, as a working student, and contributed around 190 commits. I worked on the data model and the search, built the portal link through EstateSync, reworked sign-in, e-mails and the admin area, automated the deployments and helped move the front end to Inertia.js.',
     },
     architecture: {
       de: [
