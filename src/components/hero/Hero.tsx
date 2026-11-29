@@ -787,6 +787,12 @@ function useSnapOutOfShrink(
  * page freely, so only the momentum after it lifts stops; a dragged
  * scrollbar and the hero's own glides pass too. Without the pin (reduced
  * motion) there is no full hero to stop before.
+ *
+ * At the card the page freezes (no overflow) until the wheel has been quiet
+ * for GESTURE_GAP: only the first wheel event of a gesture can be cancelled,
+ * so a swipe's momentum scrolls on, and putting the page back after every
+ * step made it jump up and down for a second in Safari. Frozen, the
+ * momentum can't move it.
  */
 function useStopAtShrunkCard(
   pin: RefObject<HTMLElement | null>,
@@ -795,6 +801,7 @@ function useStopAtShrunkCard(
   useEffect(() => {
     const element = pin.current;
     if (!element || !pinned) return;
+    const root = document.documentElement;
     const stop = () => pinnedStretch(element).end;
 
     // Whether scrolling up may pass the stop: not once the page has been
@@ -809,11 +816,32 @@ function useStopAtShrunkCard(
     let growing = 0;
     let touching = false;
     let touchEnded = Number.NEGATIVE_INFINITY;
+    let frozen = false;
+    let thawTimer = 0;
 
+    const thaw = () => {
+      window.clearTimeout(thawTimer);
+      if (!frozen) return;
+      frozen = false;
+      root.style.overflow = '';
+      root.style.scrollbarGutter = '';
+    };
+    // Each wheel event while frozen (the momentum running on) holds it longer
+    const thawWhenQuiet = () => {
+      window.clearTimeout(thawTimer);
+      thawTimer = window.setTimeout(thaw, GESTURE_GAP);
+    };
     const holdAtStop = () => {
       window.scrollTo(0, stop());
       lastY = window.scrollY;
       reached = performance.now();
+      if (!frozen) {
+        frozen = true;
+        // The gutter keeps a classic scrollbar's room, so nothing shifts
+        root.style.scrollbarGutter = 'stable';
+        root.style.overflow = 'hidden';
+      }
+      thawWhenQuiet();
     };
     // Only scrolling the user is still driving stops: a wheel, keys or a
     // swipe's momentum, but no finger on the screen
@@ -828,6 +856,13 @@ function useStopAtShrunkCard(
     const onScroll = () => {
       const y = window.scrollY;
       const end = stop();
+      if (frozen && activeGlide) thaw();
+      if (frozen) {
+        // Momentum that slipped through before the freeze took hold
+        if (Math.abs(y - end) > 1) window.scrollTo(0, end);
+        lastY = window.scrollY;
+        return;
+      }
       if (y > end + 1) {
         open = false;
       } else if (!open && y < end - 1 && lastY >= end - 1) {
@@ -853,6 +888,11 @@ function useStopAtShrunkCard(
       const step = wheelPixels(event);
       growing = Math.abs(step) > Math.abs(lastStep) ? growing + 1 : 0;
       lastStep = step;
+      if (frozen) {
+        // Scrolling down goes on at once; anything else waits for quiet
+        if (step > 0 || event.ctrlKey || activeGlide) thaw();
+        else thawWhenQuiet();
+      }
       // The pin may just have switched sides, before any scroll event
       if (window.scrollY > stop() + 1) open = false;
       if (open || step >= 0 || event.ctrlKey || activeGlide) return;
@@ -871,12 +911,15 @@ function useStopAtShrunkCard(
         now - reached > NEW_SWIPE_AFTER && growing >= NEW_SWIPE_STEPS;
       if (gap > GESTURE_GAP || newSwipe) {
         open = true;
+        thaw();
         return;
       }
       event.preventDefault();
     };
 
     const onKeyDown = (event: KeyboardEvent) => {
+      // Any key may scroll or follow a link, which the freeze would undo
+      thaw();
       const distance = keyScroll(event);
       if (!distance || event.defaultPrevented || isEditable(event.target)) {
         return;
@@ -902,6 +945,7 @@ function useStopAtShrunkCard(
 
     const onTouchStart = () => {
       touching = true;
+      thaw();
     };
     const onTouchEnd = () => {
       touching = false;
@@ -914,13 +958,17 @@ function useStopAtShrunkCard(
     window.addEventListener('touchstart', onTouchStart, { passive: true });
     window.addEventListener('touchend', onTouchEnd);
     window.addEventListener('touchcancel', onTouchEnd);
+    // A click may follow a link down the page
+    window.addEventListener('pointerdown', thaw);
     return () => {
+      thaw();
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('wheel', onWheel);
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('touchstart', onTouchStart);
       window.removeEventListener('touchend', onTouchEnd);
       window.removeEventListener('touchcancel', onTouchEnd);
+      window.removeEventListener('pointerdown', thaw);
     };
   }, [pin, pinned]);
 }

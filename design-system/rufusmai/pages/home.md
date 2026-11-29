@@ -123,8 +123,12 @@ Overrides `MASTER.md` for the landing page (`/de`, `/en`).
   hero going up and the card going down. It waits while a finger is on the screen, and a wheel, touch
   or key stops the glide. Coming back up from the page, scrolling stops at the shrunk card (the end of
   the pinned stretch): a spinning wheel, a swipe's momentum or a held key end there, and only a new
-  gesture (a wheel turn or swipe after a 250ms pause, a fresh key press) grows the hero back. A finger
-  on the screen and a dragged scrollbar pass freely. Under reduced
+  gesture (a wheel turn or swipe after a 250ms pause, a fresh key press) grows the hero back. At the
+  card the page freezes (`overflow: hidden`, with a stable scrollbar gutter) until the wheel has been
+  quiet for 250ms: only a gesture's first wheel event can be cancelled, so the momentum scrolls on,
+  and putting the page back after every step made it jump up and down for a second in Safari.
+  Scrolling down, a key, a touch or a click thaws it at once. A finger on the screen and a dragged
+  scrollbar pass freely. Under reduced
   motion there is no pin: the card is shown shrunk and the header on top. The flight path tip follows a line at 60% of the viewport as you
   scroll, eased by a critically damped follower (no jumps, no overshoot). Corners have a 140px radius.
   Under reduced motion the full path and the landed beetle are shown.
