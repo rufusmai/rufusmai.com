@@ -2,6 +2,7 @@
 
 import { ArrowRightIcon, MenuIcon, XIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useEffect, useRef } from 'react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -21,9 +22,30 @@ export function MobileNav() {
   const t = useTranslations('nav');
   const tCommon = useTranslations('common');
   const pathname = usePathname();
+  // A page opened from the menu lands where it puts itself (the top, or the
+  // home hero shrunk), while the menu still slides out and locks the page's
+  // scrolling. Safari on iOS then puts the page back where the last one was,
+  // so once the menu has closed the page goes back to where it landed
+  const openedOn = useRef<string | null>(null);
+  const landing = useRef<{ path: string; y: number } | null>(null);
+  useEffect(() => {
+    if (openedOn.current === null || pathname === openedOn.current) return;
+    // A frame on, once the page has put itself in place (the home hero does
+    // that after the navigation's scroll), before Safari moves it back
+    const frame = requestAnimationFrame(() => {
+      landing.current = { path: pathname, y: window.scrollY };
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pathname]);
 
   return (
-    <Sheet>
+    <Sheet
+      onOpenChange={(open) => {
+        if (!open) return;
+        openedOn.current = pathname;
+        landing.current = null;
+      }}
+    >
       <SheetTrigger asChild>
         <Button
           variant="ghost"
@@ -34,7 +56,21 @@ export function MobileNav() {
           <MenuIcon className="size-5" />
         </Button>
       </SheetTrigger>
-      <SheetContent aria-describedby={undefined}>
+      <SheetContent
+        aria-describedby={undefined}
+        // Closed and unlocked: back to where the new page landed
+        onCloseAutoFocus={() => {
+          const target = landing.current;
+          openedOn.current = null;
+          landing.current = null;
+          if (
+            target?.path === pathname &&
+            Math.abs(window.scrollY - target.y) > 1
+          ) {
+            window.scrollTo(0, target.y);
+          }
+        }}
+      >
         <div className="flex items-center justify-between">
           <SheetTitle className="sr-only">{t('menu')}</SheetTitle>
           <Logo variant="icon" className="size-10" />
