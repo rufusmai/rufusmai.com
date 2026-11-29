@@ -7,7 +7,7 @@
 ---
 
 **Project:** rufusmai
-**Category:** Freelance developer portfolio, consulting and product lab
+**Category:** Developer portfolio: client work (consulting) and a product lab, no client acquisition
 
 ## Source of truth: `@rufusmai/design-system`
 

@@ -1,15 +1,29 @@
+import rufusmaiIconSvg from '@rufusmai/design-system/logos/icon.svg';
+import type { StaticImageData } from 'next/image';
+
+import lmuLogoSvg from '@/assets/education/lmu.svg';
+import uhhLogoSvg from '@/assets/education/uhh.svg';
 import heroBackdrop from '@/assets/hero/hero-backdrop.webp';
 import heroBackdropLg from '@/assets/hero/hero-backdrop-blur-lg.webp';
 import heroBackdropMd from '@/assets/hero/hero-backdrop-blur-md.webp';
 import heroBackdropSm from '@/assets/hero/hero-backdrop-blur-sm.webp';
 import heroBackdropInfo from '@/assets/hero/hero-photo.json';
+import numiMarkSvg from '@/assets/numi/numi-mark.svg';
+import immoaukLogo from '@/assets/organisations/immoauk.png';
+import mcOneLogo from '@/assets/organisations/mc-one.png';
 import portrait from '@/assets/rufus-maiwald.jpg';
 
 import type { Localized, TimelineEntry } from './types';
 
+// Next.js types SVG imports as `any`; they are static image objects.
+const rufusmaiIcon = rufusmaiIconSvg as StaticImageData;
+const lmuLogo = lmuLogoSvg as StaticImageData;
+const uhhLogo = uhhLogoSvg as StaticImageData;
+const numiMark = numiMarkSvg as StaticImageData;
+
 export const profile = {
   name: 'Rufus Maiwald',
-  email: 'mail@rufusmai.com',
+  // The contact address lives in `./email`, in two parts
   portrait,
   location: { de: 'Hamburg', en: 'Hamburg, Germany' } satisfies Localized,
   freelanceSince: 2020,
@@ -44,6 +58,11 @@ export const heroPhoto = {
   placeholder: heroBackdropInfo.placeholder,
   /** Top of the hair, which sits just above the hero headline. */
   headTop: 0.335,
+  /**
+   * Bottom of the chest, where the lapels meet. On phones and portrait
+   * screens the hero text starts here.
+   */
+  chest: 0.63,
   /** The middle of Rufus, which is centred in the space beside the text. */
   personCenter: 0.49,
   /** His left edge (his right arm); the veil fades out just past the gap to it. */
@@ -54,6 +73,7 @@ export const heroPhoto = {
 export const experience: TimelineEntry[] = [
   {
     organisation: 'numi solutions GmbH',
+    logo: numiMark,
     title: {
       de: 'Senior Software Engineer',
       en: 'Senior Software Engineer',
@@ -64,9 +84,11 @@ export const experience: TimelineEntry[] = [
       en: 'I oversee long-term internal software projects and guide and mentor the development team. Part-time alongside my Master’s since October 2026.',
     },
     current: true,
+    caseStudy: 'numi',
   },
   {
     organisation: 'rufusmai',
+    logo: rufusmaiIcon,
     title: {
       de: 'Freelance Full-Stack Engineer',
       en: 'Freelance Full-Stack Engineer',
@@ -80,6 +102,7 @@ export const experience: TimelineEntry[] = [
   },
   {
     organisation: 'numi solutions GmbH',
+    logo: numiMark,
     title: {
       de: 'Freelance Software Engineer',
       en: 'Freelance Software Engineer',
@@ -89,9 +112,11 @@ export const experience: TimelineEntry[] = [
       de: 'Als erster Software Engineer nach den beiden Gründern habe ich die Full-Stack-Infrastruktur von numi von Grund auf entworfen und gebaut: Frontend und Backend, skalierbare Datenbanken und AWS.',
       en: 'As the first software engineer after the two co-founders, I designed and built numi’s full-stack infrastructure from the ground up: front end and back end, scalable databases and AWS.',
     },
+    caseStudy: 'numi',
   },
   {
     organisation: 'Ludwig-Maximilians-Universität München',
+    logo: lmuLogo,
     title: { de: 'Tutor für C', en: 'Tutor for C programming' },
     period: { de: 'Okt. 2022 – Feb. 2023', en: 'Oct 2022 – Feb 2023' },
     description: {
@@ -101,6 +126,7 @@ export const experience: TimelineEntry[] = [
   },
   {
     organisation: 'Immoauk',
+    logo: immoaukLogo,
     title: {
       de: 'Full-Stack-Entwickler (Werkstudent)',
       en: 'Full-stack developer (working student)',
@@ -110,9 +136,11 @@ export const experience: TimelineEntry[] = [
       de: 'Laravel-Plattform für Immobilienauktionen: Auktionslogik und Frontend.',
       en: 'Laravel platform for real estate auctions: auction logic and front end.',
     },
+    caseStudy: 'immoauk',
   },
   {
     organisation: 'MC one',
+    logo: mcOneLogo,
     title: { de: 'Gründer & Maintainer', en: 'Founder & maintainer' },
     period: { de: '2014 – 2021', en: '2014 – 2021' },
     description: {
@@ -125,6 +153,7 @@ export const experience: TimelineEntry[] = [
 export const education: TimelineEntry[] = [
   {
     organisation: 'Universität Hamburg',
+    logo: uhhLogo,
     title: {
       de: 'M.Sc. IT-Management und Consulting',
       en: 'M.Sc. IT Management and Consulting',
@@ -138,11 +167,20 @@ export const education: TimelineEntry[] = [
   },
   {
     organisation: 'Ludwig-Maximilians-Universität München',
+    logo: lmuLogo,
     title: { de: 'B.Sc. Informatik', en: 'B.Sc. Computer Science' },
     period: { de: '2019 – 2026', en: '2019 – 2026' },
+  },
+  {
+    organisation: 'Uniwersytet Warszawski',
+    title: {
+      de: 'Auslandssemester in Warschau',
+      en: 'Semester abroad in Warsaw',
+    },
+    period: { de: '2022/23', en: '2022/23' },
     description: {
-      de: 'Inklusive Erasmus-Semester an der Universität Warschau (2022/23).',
-      en: 'Including an Erasmus semester at the University of Warsaw (2022/23).',
+      de: 'Erasmus-Semester, unter anderem mit Kursen in Financial Technology.',
+      en: 'Erasmus semester with courses in financial technology, among others.',
     },
   },
 ];

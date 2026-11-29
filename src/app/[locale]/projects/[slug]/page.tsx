@@ -9,9 +9,15 @@ import { Reveal } from '@/components/motion/Reveal';
 import { ProjectLinks } from '@/components/projects/ProjectLinks';
 import { ProjectLogo } from '@/components/projects/ProjectLogo';
 import { ProjectPreview } from '@/components/projects/ProjectPreview';
+import { ProjectTags } from '@/components/projects/ProjectTags';
 import { CtaBand } from '@/components/site/CtaBand';
 import { Chip, Eyebrow } from '@/components/site/Section';
-import { getCaseStudies, getProject } from '@/content/projects';
+import {
+  clientOf,
+  getCaseStudies,
+  getProject,
+  yearsOf,
+} from '@/content/projects';
 import { Link, type Locale } from '@/i18n/routing';
 import { getPageMetadata } from '@/lib/metadata';
 
@@ -54,8 +60,8 @@ export default function ProjectPage({ params }: ProjectParams) {
   if (!project || !study) notFound();
 
   const meta = [
-    { label: tCommon('client'), value: project.client },
-    { label: tCommon('years'), value: project.years },
+    { label: tCommon('client'), value: clientOf(project, locale) },
+    { label: tCommon('years'), value: yearsOf(project, locale) },
     { label: tCommon('role'), value: project.role[locale] },
   ].filter((item): item is { label: string; value: string } =>
     Boolean(item.value)
@@ -81,6 +87,7 @@ export default function ProjectPage({ params }: ProjectParams) {
             <p className="max-w-3xl text-lead text-muted-foreground">
               {project.subtitle[locale]}
             </p>
+            <ProjectTags project={project} locale={locale} />
             <dl className="grid gap-6 border-y border-border py-6 sm:grid-cols-3">
               {meta.map(({ label, value }) => (
                 <div key={label} className="flex flex-col gap-1">
@@ -96,7 +103,7 @@ export default function ProjectPage({ params }: ProjectParams) {
           <Reveal delay={0.1}>
             <ProjectPreview
               image={project.image}
-              url={project.liveUrl ?? project.demoUrl}
+              url={project.demoUrl ?? project.liveUrl}
               alt={project.title}
               priority
             />
@@ -172,9 +179,10 @@ export default function ProjectPage({ params }: ProjectParams) {
       </section>
 
       <CtaBand
-        title={t('cta.title')}
-        body={t('cta.body')}
-        button={t('cta.button')}
+        title={tCommon('cta.title')}
+        body={tCommon('cta.body')}
+        // The same words as the header's contact button
+        button={tCommon('getInTouch')}
       />
     </>
   );

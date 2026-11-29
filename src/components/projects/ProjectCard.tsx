@@ -1,11 +1,13 @@
 import { useLocale } from 'next-intl';
 
 import { Chip } from '@/components/site/Section';
+import { clientOf, yearsOf } from '@/content/projects';
 import type { Project } from '@/content/types';
 
 import { ProjectLinks } from './ProjectLinks';
 import { ProjectLogo } from './ProjectLogo';
 import { ProjectPreview } from './ProjectPreview';
+import { ProjectTags } from './ProjectTags';
 
 export function ProjectCard({ project }: { project: Project }) {
   const locale = useLocale();
@@ -15,7 +17,7 @@ export function ProjectCard({ project }: { project: Project }) {
       <ProjectPreview
         image={project.image}
         scrollImage={project.scrollImage}
-        url={project.liveUrl ?? project.demoUrl}
+        url={project.demoUrl ?? project.liveUrl}
         alt={project.title}
         className="shadow-none"
       />
@@ -25,10 +27,13 @@ export function ProjectCard({ project }: { project: Project }) {
           <div className="flex flex-col gap-1">
             <h3 className="text-h3 font-bold">{project.title}</h3>
             <p className="font-caption text-caption text-muted-foreground">
-              {[project.client, project.years].filter(Boolean).join(' · ')}
+              {[clientOf(project, locale), yearsOf(project, locale)]
+                .filter(Boolean)
+                .join(' · ')}
             </p>
           </div>
         </div>
+        <ProjectTags project={project} locale={locale} />
         <p className="text-muted-foreground">{project.summary[locale]}</p>
         <ul className="flex flex-wrap gap-1.5">
           {project.stack.slice(0, 5).map((tech) => (

@@ -1,19 +1,27 @@
 import type { StaticImageData } from 'next/image';
 
+import numiLogoSvg from '@/assets/numi/numi-mark.svg';
+import immoaukLogo from '@/assets/organisations/immoauk.png';
+import mconeLogo from '@/assets/organisations/mc-one.png';
+import behnckeGalleryLogo from '@/assets/projects/behncke-gallery-logo.png';
+import immoaukImage from '@/assets/projects/immoauk.jpg';
 import ludwigSpaceImage from '@/assets/projects/ludwig-space.jpg';
 import ludwigSpaceFullImage from '@/assets/projects/ludwig-space-full.jpg';
-import ludwigSpaceLogo from '@/assets/projects/ludwig-space-logo.png';
+import mconeImage from '@/assets/projects/mcone.jpg';
 import numiImage from '@/assets/projects/numi.jpg';
 import numiFullImage from '@/assets/projects/numi-full.jpg';
-import numiLogoSvg from '@/assets/projects/numi-logo.svg';
 import pounceImage from '@/assets/projects/pounce.jpg';
 import pounceLogoSvg from '@/assets/projects/pounce-logo.svg';
+import zeigLiImage from '@/assets/projects/zeig-li.jpg';
+import zeigLiLogoSvg from '@/assets/projects/zeig-li-logo.svg';
+import type { Locale } from '@/i18n/routing';
 
-import type { Brand, Project } from './types';
+import type { Brand, Localized, Project } from './types';
 
 // Next.js types SVG imports as `any`; they are static image objects.
 const numiLogo = numiLogoSvg as StaticImageData;
 const pounceLogo = pounceLogoSvg as StaticImageData;
+const zeigLiLogo = zeigLiLogoSvg as StaticImageData;
 
 const pounce: Project = {
   slug: 'pounce',
@@ -46,8 +54,11 @@ const pounce: Project = {
   image: pounceImage,
   logo: { src: pounceLogo, alt: 'Pounce' },
   demoUrl: 'https://pounce.demo.rufusmai.com',
-  liveUrl: 'https://pounce.rufusmai.com',
   status: { de: 'Invite-only Beta', en: 'Invite-only beta' },
+  problem: {
+    de: 'Gute Angebote auf Kleinanzeigen sind nach Minuten weg. Den ganzen Tag Suchen zu aktualisieren ist mühsam, und Betrugsversuche oder weite Abholwege kosten Zeit.',
+    en: 'Good deals on Kleinanzeigen are gone within minutes. Refreshing searches all day is tedious, and scams and far-away pickups waste your time.',
+  },
   highlights: {
     de: [
       'Suchaufträge für Kleinanzeigen und eBay, Vinted ist in Planung',
@@ -80,96 +91,231 @@ const pounce: Project = {
   },
 };
 
-const ludwigSpace: Project = {
-  slug: 'ludwig-space',
-  brand: 'consulting',
-  title: 'ludwig space',
+const zeigLi: Project = {
+  slug: 'zeig-li',
+  brand: 'labs',
+  title: 'zeig.li',
   subtitle: {
-    de: 'Website für eine Münchner Galerie für zeitgenössische Kunst',
-    en: 'Website for a Munich gallery of contemporary art',
+    de: 'Ein schlanker URL-Shortener mit Schutz vor schädlichen Links',
+    en: 'A lean URL shortener that keeps harmful links out',
   },
   summary: {
-    de: 'Eine Galerie-Website, die sich wie ein Ausstellungsraum anfühlt – und die das Team seit dem Launch täglich selbst pflegt, ganz ohne Entwickler.',
-    en: 'A gallery website that feels like an exhibition space – and that the team has updated on its own every day since launch, without a developer.',
+    de: 'Kurze Links mit eigenem Kürzel, Passwortschutz und Ablaufzeit – samt Aufrufzähler. Jedes Ziel wird beim Anlegen und beim Weiterleiten mit Google Web Risk geprüft, und ein Notschalter hält die Kosten unter einem Euro im Monat.',
+    en: 'Short links with a custom slug, password protection and an expiry time – plus a visit counter. Every target is checked with Google Web Risk on creation and on redirect, and a kill switch keeps costs under one euro a month.',
   },
-  client: 'ludwig space – Dietlinde Behncke',
-  years: '2022–2025',
+  years: '2021–2026',
   role: {
-    de: 'Design, Konzeption & Entwicklung',
-    en: 'Design, concept & development',
+    de: 'Idee, Design & Entwicklung',
+    en: 'Idea, design & development',
+  },
+  stack: [
+    'Next.js 16',
+    'TypeScript',
+    'Firebase',
+    'Cloud Functions',
+    'Express',
+    'Google Web Risk',
+    'Tailwind CSS',
+    'next-intl',
+  ],
+  image: zeigLiImage,
+  logo: { src: zeigLiLogo, alt: 'zeig.li' },
+  demoUrl: 'https://zeig-li.demo.rufusmai.com',
+  sourceUrl: 'https://github.com/rufusmai/zeig.li',
+  status: { de: 'Live', en: 'Live' },
+  highlights: {
+    de: [
+      'Eigene Kürzel, Passwortschutz und Links, die nach fünf Minuten bis einem Tag ablaufen',
+      'Schutz vor schädlichen Zielen mit Google Web Risk beim Anlegen und Weiterleiten',
+      'Bot-Schutz mit App Check und reCAPTCHA, fünf neue Links pro Tag',
+      'Kostendeckel: Ein Notschalter hält das Projekt unter einem Euro im Monat',
+    ],
+    en: [
+      'Custom slugs, password protection and links that expire after five minutes to a day',
+      'Protection from harmful targets with Google Web Risk on creation and on redirect',
+      'Bot protection with App Check and reCAPTCHA, five new links a day',
+      'A cost cap: a kill switch keeps the project under one euro a month',
+    ],
+  },
+  steps: {
+    de: [
+      'URL einfügen und auf Wunsch ein eigenes Kürzel, ein Passwort und eine Sichtbarkeit von fünf Minuten bis unbegrenzt wählen.',
+      'Vor dem Anlegen prüfen URL-Regeln und Google Web Risk das Ziel; App Check mit reCAPTCHA und ein Tageslimit halten Bots fern.',
+      'Eine Express-API auf Firebase Cloud Functions speichert den Link in der Realtime Database, Passwörter nur als bcrypt-Hash.',
+      'Beim Aufruf prüft zeig.li das Ziel erneut, zählt den Besuch und leitet weiter; abgelaufene Links räumt eine eigene Funktion auf.',
+      'Erreichen die Kosten einen Euro im Monat, trennt ein Budget-Notschalter das Projekt automatisch von der Abrechnung.',
+    ],
+    en: [
+      'Paste a URL and, if you like, pick a custom slug, a password and a visibility from five minutes to forever.',
+      'Before the link is created, URL rules and Google Web Risk check the target; App Check with reCAPTCHA and a daily limit keep bots out.',
+      'An Express API on Firebase Cloud Functions stores the link in the Realtime Database, passwords only as a bcrypt hash.',
+      'On every visit zeig.li checks the target again, counts the visit and redirects; a separate function clears out expired links.',
+      'If costs reach one euro in a month, a budget kill switch automatically unlinks the project from billing.',
+    ],
+  },
+};
+
+const mcone: Project = {
+  slug: 'mcone',
+  brand: 'labs',
+  title: 'MC ONE',
+  subtitle: {
+    de: 'Minecraft-Netzwerk mit selbst entwickelten Server-Systemen',
+    en: 'Minecraft network with self-built server systems',
+  },
+  summary: {
+    de: '2014 gegründet und sechs Jahre geleitet: ein Netzwerk rund um das Spiel Minecraft mit einem selbst programmierten Spieleserver, automatischer Server-Orchestrierung nach Bedarf und einem ehrenamtlichen Team von bis zu 20 Personen aus Entwicklern und Moderatoren. Heute sind alle Systeme Open Source.',
+    en: 'Founded in 2014 and led for six years: a network around the game Minecraft with a self-built game server, automatic server orchestration on demand and a volunteer team of up to 20 people, developers and moderators alike. Today every system is open source.',
+  },
+  years: '2014–2021',
+  role: {
+    de: 'Gründer, Projektleitung & Entwicklung',
+    en: 'Founder, project lead & development',
+  },
+  stack: [
+    'Java',
+    'Bukkit & BungeeCord',
+    'Netty',
+    'MongoDB',
+    'Maven',
+    'Vue.js',
+    'PHP (Lumen)',
+    'Docker',
+    'GitLab CI',
+  ],
+  image: mconeImage,
+  logo: { src: mconeLogo, alt: 'MC ONE' },
+  liveUrl: 'https://www.mcone.eu',
+  status: { de: 'Projekt 2021 beendet', en: 'Project ended in 2021' },
+  ended: true,
+  sourceUrl: 'https://github.com/mconeeu',
+  highlights: {
+    de: [
+      'Mit 14 gegründet und bis 2021 geleitet',
+      'Ehrenamtliches Team aus bis zu 20 Entwicklern und Moderatoren',
+      'Eigene Cloud, die Spielserver dynamisch startet und verwaltet',
+      'Alle Systeme, Plugins und Web-Apps sind heute Open Source',
+    ],
+    en: [
+      'Founded at 14 and led until 2021',
+      'A volunteer team of up to 20 developers and moderators',
+      'Its own cloud that starts and manages game servers on demand',
+      'Every system, plugin and web app is open source today',
+    ],
+  },
+  steps: {
+    de: [
+      'Das Core-System läuft auf jedem Bukkit- und BungeeCord-Server: Befehle, Inventare, Scoreboards, NPCs, Hologramme, Freunde, Party, Reports und Spielerdaten.',
+      'Die eigene Cloud startet und verwaltet Spielserver nach Bedarf – aufgebaut auf dem NetworkManager, der über Netty-Pakete kommuniziert.',
+      'Lobby, Spiele und ein Build-System bauen auf den APIs des Core-Systems auf.',
+      'Spielerdaten, Übersetzungen, Einstellungen und Reports liegen in MongoDB.',
+      'Eine REST-API in PHP und die Vue-Website verbinden das Netzwerk mit dem Web, Teamspeak und Discord.',
+    ],
+    en: [
+      'The core system runs on every Bukkit and BungeeCord server: commands, inventories, scoreboards, NPCs, holograms, friends, parties, reports and player data.',
+      'Its own cloud starts and manages game servers on demand – built on the NetworkManager, which talks over Netty packets.',
+      'The lobby, the games and a build system build on the core system’s APIs.',
+      'Player data, translations, preferences and reports live in MongoDB.',
+      'A REST API in PHP and the Vue website connect the network to the web, Teamspeak and Discord.',
+    ],
+  },
+};
+
+// Shown with the demo of the ludwig space site: the 2025 design of Behncke
+// Gallery is not Rufus's, only its technical build. The URL keeps the old slug.
+const behnckeGallery: Project = {
+  slug: 'ludwig-space',
+  brand: 'consulting',
+  title: 'Behncke Gallery',
+  subtitle: {
+    de: 'Website und CMS für eine Münchner Galerie für zeitgenössische Kunst',
+    en: 'Website and CMS for a Munich gallery of contemporary art',
+  },
+  summary: {
+    de: 'Seit 2022 entwickle und betreibe ich die Website der Galerie – erst als ludwig space mit eigenem Design, seit 2025 als Behncke Gallery. 2026 habe ich sie von TinaCMS auf Payload CMS mit PostgreSQL und AWS umgezogen.',
+    en: 'Since 2022 I have been building and running the gallery’s website – first as ludwig space with my own design, since 2025 as Behncke Gallery. In 2026 I moved it from TinaCMS to Payload CMS with PostgreSQL and AWS.',
+  },
+  formerly: 'ludwig space',
+  client: 'Dietlinde Behncke',
+  years: { de: '2022 bis heute', en: '2022–present' },
+  role: {
+    de: 'Entwicklung & Betrieb, Konzept & Design bis 2025',
+    en: 'Development & operations, concept & design until 2025',
   },
   stack: [
     'Next.js',
-    'React Server Components',
+    'Payload CMS',
+    'PostgreSQL',
+    'AWS',
     'TypeScript',
-    'TinaCMS',
-    'Framer Motion',
     'Tailwind CSS',
+    'Framer Motion',
     'next-intl',
     'Vercel',
   ],
   image: ludwigSpaceImage,
   scrollImage: ludwigSpaceFullImage,
-  logo: { src: ludwigSpaceLogo, alt: 'ludwig space' },
+  logo: { src: behnckeGalleryLogo, alt: 'Behncke Gallery' },
   demoUrl: 'https://ludwig-space.demo.rufusmai.com',
+  liveUrl: 'https://behncke-gallery.com',
   snapshotNote: {
-    de: 'Die Demo zeigt den Stand vor dem Redesign 2025. Formulare und Newsletter sind dort deaktiviert.',
-    en: 'The demo shows the state before the 2025 redesign. Forms and newsletter are disabled there.',
+    de: 'Die Demo zeigt die Seite als ludwig space vor dem Redesign 2025 – mit meinem Design. Das heutige Design der Behncke Gallery stammt nicht von mir, nur die technische Umsetzung. Formulare und Newsletter sind in der Demo deaktiviert.',
+    en: 'The demo shows the site as ludwig space before the 2025 redesign – with my design. Today’s Behncke Gallery design is not mine, only its technical build. Forms and newsletter are disabled in the demo.',
   },
   highlights: {
     de: [
-      'Über 2.800 Commits, die meisten davon Content-Updates des Galerie-Teams',
-      'Git-basiertes CMS mit rund 170 Einträgen in 9 Collections',
-      'Gezielte Cache-Invalidierung per signiertem Webhook',
+      'Über 4.800 Commits seit 2022, rund 4.400 davon Content-Updates des Galerie-Teams',
+      'Umzug von TinaCMS zu Payload CMS mit PostgreSQL, S3 und CloudFront',
+      'Next.js Cache Components, die Payload bei jeder Änderung invalidiert',
       'Import von Werkdaten direkt aus dem Galerie-System Artlogic',
     ],
     en: [
-      'Over 2,800 commits, most of them content updates by the gallery team',
-      'Git-based CMS with around 170 entries in 9 collections',
-      'Targeted cache invalidation through a signed webhook',
+      'Over 4,800 commits since 2022, around 4,400 of them content updates by the gallery team',
+      'Moved from TinaCMS to Payload CMS with PostgreSQL, S3 and CloudFront',
+      'Next.js Cache Components that Payload invalidates on every change',
       'Artwork data imported straight from the gallery system Artlogic',
     ],
   },
   caseStudy: {
     idea: {
-      de: 'ludwig space ist eine Galerie für zeitgenössische Kunst in München. Die Website sollte sich wie ein Ausstellungsraum anfühlen: viel Weißraum, große Bilder, ruhige Bewegungen – und trotzdem täglich vom Galerie-Team ohne Entwickler gepflegt werden können. Künstler:innen, Werke, Ausstellungen, Messen, Gallery Talks und News sind eng miteinander verknüpft.',
-      en: 'ludwig space is a gallery for contemporary art in Munich. The website should feel like an exhibition space: lots of white space, large images, calm motion – while the gallery team updates it daily without a developer. Artists, artworks, exhibitions, fairs, gallery talks and news are all closely linked.',
+      de: 'Die Behncke Gallery, bis 2025 ludwig space, ist eine Galerie für zeitgenössische Kunst und Diskurs im Klenze Palais in München. Die Website zeigt Künstler:innen, Werke, Ausstellungen, Messen, News und Talks bis hin zur Reihe Munich Speech©. Sie soll sich wie ein Ausstellungsraum anfühlen, täglich vom Galerie-Team ohne Entwickler gepflegt werden und ein wachsendes Archiv aus Werken, Ausstellungen und Talks tragen.',
+      en: 'Behncke Gallery, called ludwig space until 2025, is a gallery for contemporary art and discourse in the Klenze Palais in Munich. The website shows artists, artworks, exhibitions, fairs, news and talks, including the Munich Speech© series. It should feel like an exhibition space, be updated daily by the gallery team without a developer, and carry a growing archive of works, exhibitions and talks.',
     },
     role: {
-      de: 'Ich habe die Seite von der ersten Skizze bis zum Betrieb allein verantwortet: Konzept, Design, Entwicklung, Hosting und Support für das Galerie-Team.',
-      en: 'I was solely responsible for the site from the first sketch to day-to-day operation: concept, design, development, hosting and support for the gallery team.',
+      de: 'Ich betreue die Seite seit Ende 2022. Als ludwig space habe ich sie von der ersten Skizze bis zum Betrieb allein verantwortet: Konzept, Design und Entwicklung. Das Design der Behncke Gallery von 2025 stammt nicht von mir – ich habe es technisch umgesetzt und verantworte seitdem Entwicklung, CMS, Infrastruktur und Support für das Galerie-Team.',
+      en: 'I have looked after the site since late 2022. As ludwig space, I was solely responsible for it from the first sketch to day-to-day operation: concept, design and development. The 2025 Behncke Gallery design is not mine – I built it and have been responsible for development, the CMS, infrastructure and support for the gallery team since.',
     },
     architecture: {
       de: [
-        'Next.js App Router mit React Server Components – Inhalte werden auf dem Server geladen und statisch ausgeliefert, nur interaktive Teile laufen im Browser.',
-        'TinaCMS als Git-basiertes CMS – alle Inhalte liegen als YAML im Repository. Das Team bearbeitet sie visuell, jede Änderung ist ein Commit mit voller Historie.',
-        'Zweisprachig (DE/EN) mit next-intl und Spracherkennung per Accept-Language.',
-        'Hosting auf Vercel mit Preview-Deployments für den dev-Branch.',
+        'Next.js 16 mit App Router und Cache Components – Inhalte werden auf dem Server geladen und mit Cache-Life und Cache-Tags zwischengespeichert.',
+        'Payload CMS 3 direkt in der Next.js-App: sieben Collections für Künstler:innen, Werke, Ausstellungen, Messen, Talks, News und Medien sowie drei Globals – Admin und Inhalte auf Deutsch und Englisch.',
+        'PostgreSQL als Datenbank mit strenger TLS-Prüfung; Bilder und Videos liegen in S3 und kommen über CloudFront, Uploads gehen direkt aus dem Browser in den Bucket.',
+        'Zweisprachig (DE/EN) mit next-intl, gehostet auf Vercel, E-Mails aus dem CMS über Amazon SES.',
       ],
       en: [
-        'Next.js App Router with React Server Components – content is loaded on the server and served statically, only interactive parts run in the browser.',
-        'TinaCMS as a Git-based CMS – all content lives as YAML in the repository. The team edits it visually, and every change is a commit with full history.',
-        'Bilingual (DE/EN) with next-intl and language detection via Accept-Language.',
-        'Hosted on Vercel with preview deployments for the dev branch.',
+        'Next.js 16 with the App Router and Cache Components – content is loaded on the server and cached with cache lifetimes and cache tags.',
+        'Payload CMS 3 inside the Next.js app: seven collections for artists, artworks, exhibitions, fairs, talks, news and media plus three globals – admin and content in German and English.',
+        'PostgreSQL as the database with strict TLS verification; images and videos live in S3 and are served through CloudFront, and uploads go straight from the browser to the bucket.',
+        'Bilingual (DE/EN) with next-intl, hosted on Vercel, e-mails from the CMS sent through Amazon SES.',
       ],
     },
     highlights: {
       de: [
-        'Gezielte Cache-Invalidierung: Ein GitHub-Webhook ruft die Revalidierung auf, prüft die HMAC-Signatur und invalidiert nur die betroffenen Cache-Tags – getrennt nach Production und Preview.',
-        'Artlogic-Import: Ein eigener Endpunkt übernimmt Werkdaten aus dem Galerie-System Artlogic, gleicht Künstler:innen ab und legt die Werke direkt als CMS-Einträge an.',
-        'Animationen mit Framer Motion: Seitenübergänge, gestaffelte Einblendungen beim Scrollen und eine Hero-Slideshow – über zentrale Varianten konsistent gehalten.',
-        'Newsletter-Anbindung an MailerLite und Anfrage-E-Mails mit React Email.',
+        'Umzug von TinaCMS zu Payload im März 2026: Import-Skripte haben Künstler:innen, Werke, Ausstellungen, Messen, Talks, News und Bilder aus dem Git-Repository nach PostgreSQL und S3 übertragen.',
+        'Gezielte Cache-Invalidierung: Hooks an allen Collections und Globals invalidieren nach jeder Änderung den Cache der Inhalte – Änderungen erscheinen ohne neuen Build, Besucher bekommen weiter gecachte Seiten.',
+        'Artlogic-Import: Ein eigener Endpunkt übernimmt Werkdaten aus dem Galerie-System Artlogic, gleicht Künstler:innen ab und legt die Werke samt Bildern direkt in Payload an.',
+        'Für das Team gebaut: Live-Vorschau der Startseite im CMS, Ordner für Werke, Datums- und Zeitauswahl für Termine und Uploads bis 25 MB.',
       ],
       en: [
-        'Targeted cache invalidation: a GitHub webhook triggers revalidation, verifies the HMAC signature and only invalidates the affected cache tags – separately for production and preview.',
-        'Artlogic import: a dedicated endpoint pulls artwork data from the gallery system Artlogic, matches artists and creates the artworks directly as CMS entries.',
-        'Animations with Framer Motion: page transitions, staggered reveals on scroll and a hero slideshow – kept consistent through shared variants.',
-        'Newsletter integration with MailerLite and inquiry e-mails built with React Email.',
+        'Moved from TinaCMS to Payload in March 2026: import scripts carried artists, artworks, exhibitions, fairs, talks, news and images from the Git repository into PostgreSQL and S3.',
+        'Targeted cache invalidation: hooks on every collection and global invalidate the content cache after each change – changes go live without a new build, while visitors still get cached pages.',
+        'Artlogic import: a dedicated endpoint pulls artwork data from the gallery system Artlogic, matches artists and creates the artworks with their images directly in Payload.',
+        'Built for the team: a live preview of the home page in the CMS, folders for artworks, date and time pickers for events and uploads of up to 25 MB.',
       ],
     },
     outcome: {
-      de: 'Seit dem Launch Anfang 2023 pflegt die Galerie sämtliche Inhalte selbst. Über 2.800 Commits – der Großteil davon Content-Updates des Teams über das CMS – zeigen, wie intensiv die Seite im Alltag genutzt wurde.',
-      en: 'Since launching in early 2023, the gallery has maintained all of its content on its own. More than 2,800 commits – most of them content updates by the team through the CMS – show how intensively the site is used day to day.',
+      de: 'Seit dem Launch Anfang 2023 pflegt die Galerie sämtliche Inhalte selbst – rund 4.400 Content-Updates bis zum Umzug, seitdem direkt in Payload. Der Wechsel von ludwig space zur Behncke Gallery und das neue Design 2025 liefen auf derselben Codebasis weiter.',
+      en: 'Since launching in early 2023, the gallery has maintained all of its content itself – around 4,400 content updates until the move, directly in Payload since. The change from ludwig space to Behncke Gallery and the new 2025 design carried on in the same codebase.',
     },
   },
 };
@@ -179,29 +325,33 @@ const numi: Project = {
   brand: 'consulting',
   title: 'numi',
   subtitle: {
-    de: 'Landingpage und Plattform für KI-gestützte Supply-Chain-Planung',
-    en: 'Landing page and platform for AI-powered supply chain planning',
+    de: 'Plattform, Infrastruktur und Website für KI-gestützte Supply-Chain-Planung',
+    en: 'Platform, infrastructure and website for AI-powered supply chain planning',
   },
   summary: {
-    de: 'Seit 2021 entwickle ich mit numi die Website und die Plattform dahinter – von der kleinen Startup-Seite zur mehrsprachigen Marketing-Plattform.',
-    en: 'Since 2021 I have been building numi’s website and the platform behind it – from a small startup page to a multilingual marketing platform.',
+    de: 'Als erster Software Entwickler im Unternehmen habe ich die technische Grundlage von numi aufgebaut: Frontend, Backend und Business-Logik, Datenbanken und AWS-Infrastruktur – und die Website. Heute leite ich langfristige Softwareprojekte.',
+    en: 'As the first software engineer after the co-founders, I built numi’s technical foundation: front end, back end and business logic, databases and AWS infrastructure – and the website. Today I lead long-term software projects.',
   },
   client: 'numi solutions GmbH',
-  years: '2021–2026',
+  years: {
+    de: '2021–2025 · Ab 2025 Vollzeit',
+    en: '2021–2025 · Full-time since 2025',
+  },
   role: {
-    de: 'Mitentwicklung, Architektur & technische Leitung der Website',
-    en: 'Co-development, architecture & technical lead of the website',
+    de: 'Full-Stack-Entwicklung, Infrastruktur & Leitung langfristiger Softwareprojekte',
+    en: 'Full-stack development, infrastructure & lead of long-term software projects',
   },
   stack: [
+    'TypeScript',
+    'Python',
+    'AWS',
     'Next.js',
     'React',
-    'TypeScript',
     'next-intl',
     'MDX',
     'Tailwind CSS',
     'shadcn/ui',
     'Lottie',
-    'AWS',
   ],
   image: numiImage,
   scrollImage: numiFullImage,
@@ -214,89 +364,197 @@ const numi: Project = {
   },
   highlights: {
     de: [
-      'Fünf Jahre Partnerschaft – vom ersten Commit bis zur Senior-Rolle',
-      'SEO als Architektur: Sitemap, OpenGraph und JSON-LD für alle Seitentypen',
-      'Migrationen im laufenden Betrieb bis Next.js 16 und Tailwind CSS v4',
-      'Lokalisierte URLs mit Redirects von alten Pfaden',
+      'Erster Software Engineer nach den Gründern, seit 2025 Senior Software Engineer',
+      'Full-Stack-Plattform von Grund auf: Frontend, Backend und Business-Logik',
+      'Skalierbare Datenbankarchitektur und AWS-Infrastruktur für ein robustes Deployment',
+      'Website mit SEO als Architektur und Migrationen bis Next.js 16',
     ],
     en: [
-      'Five years of partnership – from the first commit to a senior role',
-      'SEO as architecture: sitemap, OpenGraph and JSON-LD for every page type',
-      'Live migrations all the way to Next.js 16 and Tailwind CSS v4',
-      'Localised URLs with redirects from legacy paths',
+      'First software engineer after the co-founders, Senior Software Engineer since 2025',
+      'Full-stack platform from the ground up: front end, back end and business logic',
+      'Scalable database architecture and AWS infrastructure for a robust deployment',
+      'Website with SEO as architecture and live migrations up to Next.js 16',
     ],
   },
   caseStudy: {
     idea: {
-      de: 'numi entwickelt eine KI-Plattform für Bedarfsplanung, Bestandsoptimierung und Einkauf. Die Landingpage muss ein erklärungsbedürftiges B2B-Produkt greifbar machen, für Google und KI-Suchen gut auffindbar sein und gleichzeitig schnell genug bleiben, um bei den Core Web Vitals zu bestehen – zweisprachig und mit vielen Produkt-, Lösungs- und Blogseiten.',
-      en: 'numi builds an AI platform for demand planning, inventory optimisation and procurement. The landing page has to make a complex B2B product tangible, rank well on Google and AI search, and stay fast enough to pass the Core Web Vitals – bilingual and with many product, solution and blog pages.',
+      de: 'numi entwickelt eine KI-gestützte Plattform für Bedarfsplanung, Bestandsoptimierung und Einkauf in Industrie, Handel und bei Markenherstellern. Dahinter steckt viel Business-Logik: Forecasts, Bestände und Entscheidungen müssen zuverlässig berechnet, gespeichert und automatisiert werden – auf einer Infrastruktur, die mit den Daten der Kunden mitwächst. Nach außen muss die Website das erklärungsbedürftige Produkt greifbar machen und bei Google und KI-Suchen gefunden werden.',
+      en: 'numi builds an AI-powered platform for demand planning, inventory optimisation and procurement for manufacturers, retailers and brands. Behind it sits a lot of business logic: forecasts, stock levels and decisions have to be calculated, stored and automated reliably – on infrastructure that grows with the customers’ data. On the outside, the website has to make a complex product tangible and be found on Google and AI search.',
     },
     role: {
-      de: 'Ich habe die Seite 2021 aufgesetzt und sie seitdem über mehrere Generationen technisch weiterentwickelt – zusammen mit einem kleinen Team aus Design, Entwicklung und Marketing.',
-      en: 'I set the site up in 2021 and have evolved it technically across several generations since – together with a small team from design, development and marketing.',
+      de: 'Ich bin 2021 als erster Software Engineer nach den beiden Gründern zu numi gekommen und habe die technische Grundlage von Grund auf entworfen und gebaut: Frontend- und Backend-Frameworks, die Datenbankarchitektur und die AWS-Infrastruktur – und dazu die Website. Bis 2025 als Freelancer, seit April 2025 als Senior Software Engineer in Vollzeit: Ich leite langfristige interne Softwareprojekte, berate das Team technisch und begleite und mentore die Entwickler:innen.',
+      en: 'I joined numi in 2021 as the first software engineer after the two co-founders and designed and built its technical foundation from the ground up: front-end and back-end frameworks, the database architecture and the AWS infrastructure – plus the website. Until 2025 as a freelancer, since April 2025 full-time as Senior Software Engineer: I lead long-term internal software projects, advise the team on technical questions and guide and mentor the developers.',
     },
     architecture: {
       de: [
-        'Next.js mit App Router, schrittweise migriert von Pages Router und next-i18next bis Next 16 mit Turbopack.',
-        'Internationalisierung mit next-intl inklusive lokalisierter URLs und Redirects von alten Pfaden.',
-        'MDX-Blog mit Frontmatter, automatisch generierten Meta-Beschreibungen und strukturierten Daten.',
+        'Full-Stack-Plattform: Frontend- und Backend-Frameworks aus einem Guss, mit der Business-Logik der Plattform im Backend.',
+        'Skalierbare Datenbankarchitektur, die mit Kunden und Datenmengen mitwächst.',
+        'AWS-Cloud-Infrastruktur, konfiguriert für ein robustes und effizientes Deployment.',
+        'Website mit Next.js App Router, schrittweise migriert von Pages Router und next-i18next bis Next 16 mit Turbopack; next-intl mit lokalisierten URLs und ein MDX-Blog.',
         'Design-System auf Basis von Tailwind CSS v4 und shadcn/ui, animiert mit Framer Motion und Lottie.',
       ],
       en: [
-        'Next.js with the App Router, migrated step by step from the Pages Router and next-i18next all the way to Next 16 with Turbopack.',
-        'Internationalisation with next-intl including localised URLs and redirects from legacy paths.',
-        'MDX blog with frontmatter, auto-generated meta descriptions and structured data.',
+        'Full-stack platform: front-end and back-end frameworks built as one, with the platform’s business logic in the back end.',
+        'A scalable database architecture that grows with customers and data volumes.',
+        'AWS cloud infrastructure, configured for a robust and efficient deployment.',
+        'Website on the Next.js App Router, migrated step by step from the Pages Router and next-i18next all the way to Next 16 with Turbopack; next-intl with localised URLs and an MDX blog.',
         'Design system based on Tailwind CSS v4 and shadcn/ui, animated with Framer Motion and Lottie.',
       ],
     },
     highlights: {
       de: [
+        'Technische Grundlage von Grund auf: Die Full-Stack-Infrastruktur aus den ersten Jahren trägt numis Produkt bis heute.',
+        'Langfristige Softwareprojekte: Seit 2025 verantworte ich interne Projekte über Monate und Jahre – von der Architektur über Datenbanken bis zur Business-Logik.',
+        'Team: Ich berate das Entwicklungsteam technisch und begleite und mentore die Entwickler:innen im Alltag.',
         'SEO als Architektur: dynamisch generierte Sitemap und robots.txt, OpenGraph-Tags sowie JSON-LD für Organisation, Produkte, Blogposts und Breadcrumbs.',
-        'Performance: Lottie-Animationen laden erst im Viewport, ein reduziertes Framer-Motion-Bundle und ein Cookie-Banner, der das Largest Contentful Paint nicht mehr blockiert.',
         'Migrationen im laufenden Betrieb: Tailwind CSS v4, wiederverwendbare shadcn-Komponenten und aktuelle Next.js- und next-intl-Versionen – ohne die Seite anzuhalten.',
-        'Scroll-Animationen mit Spring-Smoothing für die Produktsektion und interaktive UI-Vorschauen der Plattform.',
       ],
       en: [
+        'A technical foundation from the ground up: the full-stack infrastructure from the early years still carries numi’s product today.',
+        'Long-term software projects: since 2025 I have owned internal projects over months and years – from architecture and databases to business logic.',
+        'Team: I advise the development team on technical questions and guide and mentor the developers day to day.',
         'SEO as architecture: dynamically generated sitemap and robots.txt, OpenGraph tags and JSON-LD for the organisation, products, blog posts and breadcrumbs.',
-        'Performance: Lottie animations only load in the viewport, a reduced Framer Motion bundle and a cookie banner that no longer blocks the Largest Contentful Paint.',
         'Migrations while live: Tailwind CSS v4, reusable shadcn components and current Next.js and next-intl versions – without taking the site down.',
-        'Scroll animations with spring smoothing for the product section and interactive UI previews of the platform.',
       ],
     },
     outcome: {
-      de: 'Die Seite ist über fünf Jahre mit dem Produkt mitgewachsen – von einer kleinen Startup-Seite zu einer mehrsprachigen Marketing-Plattform mit Produktseiten, Branchenlösungen, Kundenstories und Blog.',
-      en: 'The site has grown with the product for five years – from a small startup page to a multilingual marketing platform with product pages, industry solutions, customer stories and a blog.',
-    },
-    beyond: {
-      title: {
-        de: 'Mehr als die Website',
-        en: 'Beyond the website',
-      },
-      body: {
-        de: 'Als erster Software Engineer nach den beiden Gründern habe ich auch die Plattform von numi von Grund auf mit aufgebaut: Frontend und Backend, skalierbare Datenbankarchitektur und die AWS-Infrastruktur. Seit 2025 betreue ich als Senior Software Engineer langfristige Softwareprojekte und begleite das Entwicklungsteam.',
-        en: 'As the first software engineer after the two co-founders, I also helped build the numi platform from the ground up: front end and back end, a scalable database architecture and the AWS infrastructure. Since 2025 I have been leading long-term software projects and mentoring the development team as Senior Software Engineer.',
-      },
+      de: 'Aus der ersten Codebasis von 2021 ist in fünf Jahren die technische Grundlage geworden, auf der numis Produkt heute läuft. Die Website ist mit dem Produkt mitgewachsen – von einer kleinen Startup-Seite zu einer mehrsprachigen Marketing-Plattform mit Produktseiten, Branchenlösungen, Kundenstories und Blog.',
+      en: 'In five years, the first codebase from 2021 has become the technical foundation numi’s product runs on today. The website has grown with the product – from a small startup page to a multilingual marketing platform with product pages, industry solutions, customer stories and a blog.',
     },
   },
-  credits: [
-    {
-      name: 'Moritz Krol',
-      role: { de: 'Design & Entwicklung', en: 'Design & development' },
-    },
-    { name: 'Skender Gashi', role: { de: 'Entwicklung', en: 'Development' } },
-    { name: 'Marvin Hülsmann', role: { de: 'Entwicklung', en: 'Development' } },
-    { name: 'Yulia Fedorova', role: { de: 'Content', en: 'Content' } },
-    {
-      name: 'Stefan Gaubatz',
-      role: { de: 'Content & SEO', en: 'Content & SEO' },
-    },
-  ],
 };
 
-export const projects: Project[] = [pounce, ludwigSpace, numi];
+// The platform is offline: its picture is the home page as the Internet
+// Archive kept it in October 2021, so there is no live or demo link.
+const immoauk: Project = {
+  slug: 'immoauk',
+  brand: 'consulting',
+  title: 'Immoauk',
+  subtitle: {
+    de: 'Plattform für Online-Auktionen von Häusern, Wohnungen und Grundstücken',
+    en: 'Platform for online auctions of houses, apartments and plots',
+  },
+  summary: {
+    de: 'Als Werkstudent und zweiter Entwickler habe ich 2021 an Immoauk mitgebaut, einer Plattform, auf der Immobilien live versteigert wurden: Datenmodell und Suche, die Anbindung an die großen Immobilienportale, den Admin-Bereich, CI/CD und den Umzug des Frontends auf Inertia.js.',
+    en: 'As a working student and the second developer, I helped build Immoauk in 2021, a platform where properties were auctioned live: the data model and search, the link to the big property portals, the admin area, CI/CD and the move of the front end to Inertia.js.',
+  },
+  client: 'Immoauk GmbH',
+  years: '2021',
+  role: {
+    de: 'Full-Stack-Entwicklung als Werkstudent',
+    en: 'Full-stack development as a working student',
+  },
+  stack: [
+    'Laravel',
+    'PHP',
+    'Vue.js',
+    'Inertia.js',
+    'MySQL',
+    'Laravel Vapor',
+    'AWS Lambda',
+    'Algolia',
+    'Pusher',
+    'GitHub Actions',
+  ],
+  image: immoaukImage,
+  logo: { src: immoaukLogo, alt: 'Immoauk' },
+  status: { de: 'Projekt beendet', en: 'Project ended' },
+  ended: true,
+  snapshotNote: {
+    de: 'Es gibt keine, die Plattform ist inzwischen offline. Das Bild zeigt die Startseite im Oktober 2021, wiederhergestellt aus dem Internet Archive.',
+    en: 'There is none, as the platform is offline now. The picture shows its home page in October 2021, restored from the Internet Archive.',
+  },
+  highlights: {
+    de: [
+      'Live-Auktionen für Häuser, Wohnungen und Grundstücke mit 0,59 % Auktionsgebühr',
+      'Ein Datenmodell für alle Auktionen und eine Suche mit Filtern und Endlos-Scroll',
+      'Inserate automatisch auf ImmoScout24, Immowelt und weiteren Portalen',
+      'Serverless auf AWS Lambda mit Laravel Vapor, ausgeliefert über GitHub Actions',
+    ],
+    en: [
+      'Live auctions for houses, apartments and plots with a 0.59% auction fee',
+      'One data model for every auction and a search with filters and endless scrolling',
+      'Listings published automatically on ImmoScout24, Immowelt and other portals',
+      'Serverless on AWS Lambda with Laravel Vapor, shipped through GitHub Actions',
+    ],
+  },
+  caseStudy: {
+    idea: {
+      de: 'Immoauk wollte Immobilien ohne Makler verkaufen: Eigentümer und Bauträger stellten Häuser, Wohnungen und Grundstücke als Online-Auktion ein, freigeschaltete Interessenten boten live mit. Statt bis zu 6 % Maklercourtage fiel eine Auktionsgebühr von 0,59 % an. Dafür brauchte die Plattform Auktionen in Echtzeit, ausführliche Exposés, Rechnungen und Zahlungen, einen Admin-Bereich – und Inserate, die auch auf den großen Immobilienportalen erscheinen.',
+      en: 'Immoauk set out to sell property without estate agents: owners and developers listed houses, apartments and plots as online auctions, and approved buyers bid live. Instead of up to 6% agent commission, there was an auction fee of 0.59%. That took real-time auctions, detailed exposés, invoices and payments, an admin area – and listings that also show up on the big property portals.',
+    },
+    role: {
+      de: 'Von Januar bis Juli 2021 war ich als Werkstudent der zweite Entwickler neben dem Lead-Entwickler und habe rund 190 Commits beigetragen. Ich habe am Datenmodell und an der Suche gearbeitet, die Portalanbindung über EstateSync gebaut, Login, E-Mails und Admin-Bereich überarbeitet, die Deployments automatisiert und das Frontend mit auf Inertia.js umgezogen.',
+      en: 'From January to July 2021 I was the second developer next to the lead developer, as a working student, and contributed around 190 commits. I worked on the data model and the search, built the portal link through EstateSync, reworked sign-in, e-mails and the admin area, automated the deployments and helped move the front end to Inertia.js.',
+    },
+    architecture: {
+      de: [
+        'Laravel 8 auf PHP 8, serverless auf AWS Lambda mit Laravel Vapor – mit eigener Stage- und Produktionsumgebung, MySQL und Dateien in S3.',
+        'Vue-Frontend, 2021 von Blade-Seiten mit einzelnen Vue-Komponenten auf eine Single-Page-App mit Inertia.js umgezogen.',
+        'Live-Auktionen über Pusher und Laravel Echo: Neue Gebote erscheinen sofort bei allen Bietenden, dazu eine E-Mail.',
+        'Externe Dienste in Queue-Jobs mit Wiederholungen und Backoff: EstateSync für die Portale, Google Maps für Adressen, Algolia für die Suche und Mollie für Zahlungen.',
+      ],
+      en: [
+        'Laravel 8 on PHP 8, serverless on AWS Lambda with Laravel Vapor – with separate stage and production environments, MySQL and files in S3.',
+        'A Vue front end, moved in 2021 from Blade pages with single Vue components to a single-page app with Inertia.js.',
+        'Live auctions over Pusher and Laravel Echo: new bids appear for every bidder at once, plus an e-mail.',
+        'External services in queued jobs with retries and backoff: EstateSync for the portals, Google Maps for addresses, Algolia for search and Mollie for payments.',
+      ],
+    },
+    highlights: {
+      de: [
+        'Ein Datenmodell für alle Auktionen: Die getrennten Tabellen für Häuser, Wohnungen und Grundstücke habe ich zu einer Auktionstabelle mit Arten zusammengeführt und die Suche darauf neu aufgebaut – mit Filtern und Endlos-Scroll.',
+        'Portalanbindung über EstateSync: Inserate und Kontakte werden per Scheduler mit den Portalen abgeglichen, Webhooks bringen Anfragen von den Portalen zurück auf die Plattform.',
+        'Automatische Deployments: GitHub Actions testet jeden Push und deployt auf Vapor, mit Sentry-Releases für Backend und Frontend.',
+        'Admin und Datenschutz: Rollen, ein Audit-Log mit altem und neuem Stand jeder Änderung, eine globale Algolia-Suche über Nutzer, Firmen und Immobilien, Datenexport für Nutzer und Abmeldelinks in E-Mails.',
+        'Schneller und robuster: Datenbankindizes und Eager Loading für die langsamen Abfragen, Form Requests statt verstreuter Validierung.',
+      ],
+      en: [
+        'One data model for every auction: I merged the separate tables for houses, apartments and plots into one auction table with kinds and rebuilt the search on top – with filters and endless scrolling.',
+        'Portal link through EstateSync: a scheduler keeps listings and contacts in sync with the portals, and webhooks bring enquiries from the portals back to the platform.',
+        'Automated deployments: GitHub Actions tests every push and deploys to Vapor, with Sentry releases for back end and front end.',
+        'Admin and privacy: roles, an audit log with the old and new state of every change, a global Algolia search across users, companies and properties, a data export for users and unsubscribe links in e-mails.',
+        'Faster and sturdier: database indexes and eager loading for the slow queries, form requests instead of scattered validation.',
+      ],
+    },
+    outcome: {
+      de: 'Immoauk ging unter immoauk.de live und versteigerte Immobilien in Echtzeit. Das Projekt ist inzwischen beendet und die Plattform offline.',
+      en: 'Immoauk went live at immoauk.de and auctioned property in real time. The project has since ended and the platform is offline.',
+    },
+  },
+};
+
+// In display order: numi leads the client projects, then Immoauk
+export const projects: Project[] = [
+  pounce,
+  mcone,
+  zeigLi,
+  numi,
+  immoauk,
+  behnckeGallery,
+];
 
 export function getProjectsByBrand(brand: Brand) {
   return projects.filter((project) => project.brand === brand);
+}
+
+const FORMERLY: Localized = { de: 'vormals', en: 'formerly' };
+
+/** Former name and client, e.g. "formerly ludwig space · Dietlinde Behncke". */
+export function clientOf(project: Project, locale: Locale) {
+  return [
+    project.formerly && `${FORMERLY[locale]} ${project.formerly}`,
+    project.client,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+}
+
+/** The project's years in the given language. */
+export function yearsOf(project: Project, locale: Locale) {
+  return typeof project.years === 'string'
+    ? project.years
+    : project.years[locale];
 }
 
 export function getProject(slug: string) {

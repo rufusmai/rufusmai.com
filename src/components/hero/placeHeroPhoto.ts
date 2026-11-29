@@ -5,14 +5,17 @@
  * client-side navigation or a hot reload no inline script runs, so the photo
  * also calls it when it mounts, with the card.
  *
- * It measures the text and sets, on the photo (`[data-hero-photo]`), in px:
- * `--hero-h` (the hero's height), `--text-right` (the right edge of the text)
- * and `--text-top` (the top of the caption over the name), and keeps them up
- * to date as fonts load and the screen resizes. Offsets ignore the
- * card's transform, so the shrink doesn't move them. Until the sharp image is
- * in, the photo carries `data-sharp="loading"`, so the image can fade in over
- * the blurred cuts. A second call on the same card replaces the first one's
- * observer. Returns a function that stops it.
+ * It measures the hero and sets, in px, `--hero-h` (the card's height) on
+ * the card's sticky wrapper, which pins it once its bottom reaches the bottom
+ * of the screen, and on the photo (`[data-hero-photo]`) `--text-right` (the
+ * right edge of the text) and `--text-top` (the top of the caption over the
+ * name). Where the card runs on below the first screen (`[data-hero-screen]`,
+ * 100svh high) the photo carries `data-tall`. It keeps them up to date as
+ * fonts load and the screen resizes. Offsets ignore the card's transform, so
+ * the shrink doesn't move them. Until the sharp image is in, the photo
+ * carries `data-sharp="loading"`, so the image can fade in over the blurred
+ * cuts. A second call on the same card replaces the first one's observer.
+ * Returns a function that stops it.
  *
  * Called by the inline script, it marks the card with `placedOnPageLoad`,
  * so the hero knows the page was loaded in full (see Hero).
@@ -26,7 +29,8 @@ export function placeHeroPhoto(element?: HTMLElement | null) {
     null;
   const photo = card?.querySelector<HTMLElement>('[data-hero-photo]');
   const text = card?.querySelector<HTMLElement>('[data-hero-text]');
-  if (!card || !photo || !text) return undefined;
+  const screen = card?.querySelector<HTMLElement>('[data-hero-screen]');
+  if (!card || !photo || !text || !screen) return undefined;
   card.stopPlacingHeroPhoto?.();
   // Only the inline script calls it without a card: this is a full page load
   if (!element) card.placedOnPageLoad = true;
@@ -51,7 +55,9 @@ export function placeHeroPhoto(element?: HTMLElement | null) {
         (node) => offset(node).left + node.offsetWidth
       )
     );
-    photo.style.setProperty('--hero-h', `${card.offsetHeight}px`);
+    const height = card.offsetHeight;
+    card.parentElement?.style.setProperty('--hero-h', `${height}px`);
+    photo.toggleAttribute('data-tall', height > screen.offsetHeight + 1);
     photo.style.setProperty('--text-right', `${right}px`);
     photo.style.setProperty('--text-top', `${offset(text).top}px`);
   };

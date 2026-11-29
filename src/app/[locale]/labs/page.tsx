@@ -11,6 +11,8 @@ import { use } from 'react';
 import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal';
 import { ProjectLogo } from '@/components/projects/ProjectLogo';
 import { ProjectPreview } from '@/components/projects/ProjectPreview';
+import { ProjectTags } from '@/components/projects/ProjectTags';
+import { GitHubIcon } from '@/components/site/brandIcons';
 import { Chip, Section, SectionHeader } from '@/components/site/Section';
 import { Button } from '@/components/ui/button';
 import { getProjectsByBrand } from '@/content/projects';
@@ -18,6 +20,7 @@ import type { Project } from '@/content/types';
 import type { LocaleParams } from '@/i18n/request';
 import { Link, type Locale } from '@/i18n/routing';
 import { getPageMetadata } from '@/lib/metadata';
+import { cn } from '@/lib/utils';
 
 export const dynamic = 'force-static';
 
@@ -62,8 +65,14 @@ export default function LabsPage({ params }: LocaleParams) {
         </div>
       </section>
 
-      {getProjectsByBrand('labs').map((project) => (
-        <LabProject key={project.slug} project={project} locale={locale} />
+      {getProjectsByBrand('labs').map((project, index) => (
+        <LabProject
+          key={project.slug}
+          project={project}
+          locale={locale}
+          // Every other project on grey, so neighbours stand apart
+          muted={index % 2 === 0}
+        />
       ))}
 
       <Section>
@@ -87,12 +96,23 @@ export default function LabsPage({ params }: LocaleParams) {
   );
 }
 
-function LabProject({ project, locale }: { project: Project; locale: Locale }) {
+function LabProject({
+  project,
+  locale,
+  muted,
+}: {
+  project: Project;
+  locale: Locale;
+  muted: boolean;
+}) {
   const t = useTranslations('labs.project');
   const tCommon = useTranslations('common');
 
   return (
-    <Section id={project.slug} className="scroll-mt-16 bg-muted/40">
+    <Section
+      id={project.slug}
+      className={cn('scroll-mt-16', muted && 'bg-muted/40')}
+    >
       <div className="grid gap-12 lg:grid-cols-12">
         <Reveal className="flex flex-col gap-6 lg:col-span-5">
           <div className="flex items-center gap-4">
@@ -104,22 +124,22 @@ function LabProject({ project, locale }: { project: Project; locale: Locale }) {
               </p>
             </div>
           </div>
-          {project.status && (
-            <p className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-card px-3 py-1 font-caption text-caption">
-              <span className="size-2 animate-pulse-dot rounded-full bg-primary" />
-              <span className="sr-only">{tCommon('status')}: </span>
-              {project.status[locale]}
-            </p>
-          )}
+          <ProjectTags
+            project={project}
+            locale={locale}
+            tagClassName="bg-card"
+          />
           <p className="text-lead text-muted-foreground">
             {project.summary[locale]}
           </p>
-          <div>
-            <h3 className="mb-2 font-caption text-caption tracking-[0.2em] text-primary uppercase">
-              {t('problemTitle')}
-            </h3>
-            <p>{t('pounceProblem')}</p>
-          </div>
+          {project.problem && (
+            <div>
+              <h3 className="mb-2 font-caption text-caption tracking-[0.2em] text-primary uppercase">
+                {t('problemTitle')}
+              </h3>
+              <p>{project.problem[locale]}</p>
+            </div>
+          )}
           <div className="flex flex-wrap gap-2">
             {project.liveUrl && (
               <Button asChild size="lg" className="group">
@@ -134,9 +154,15 @@ function LabProject({ project, locale }: { project: Project; locale: Locale }) {
                 </a>
               </Button>
             )}
-            {/* The demo shell frames the live app, with insights on its tech */}
+            {/* The demo shell frames the live app, with insights on its tech;
+                without a link to the site itself it is the main action */}
             {project.demoUrl && (
-              <Button asChild size="lg" variant="outline" className="group">
+              <Button
+                asChild
+                size="lg"
+                variant={project.liveUrl ? 'outline' : 'default'}
+                className="group"
+              >
                 <a
                   href={project.demoUrl}
                   target="_blank"
@@ -148,6 +174,19 @@ function LabProject({ project, locale }: { project: Project; locale: Locale }) {
                 </a>
               </Button>
             )}
+            {project.sourceUrl && (
+              <Button asChild size="lg" variant="outline">
+                <a
+                  href={project.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <GitHubIcon />
+                  GitHub
+                  <span className="sr-only">{tCommon('opensInNewTab')}</span>
+                </a>
+              </Button>
+            )}
           </div>
         </Reveal>
 
@@ -155,7 +194,7 @@ function LabProject({ project, locale }: { project: Project; locale: Locale }) {
           <Reveal delay={0.1}>
             <ProjectPreview
               image={project.image}
-              url={project.liveUrl}
+              url={project.demoUrl ?? project.liveUrl}
               alt={project.title}
             />
           </Reveal>

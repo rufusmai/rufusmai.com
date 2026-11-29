@@ -1,17 +1,12 @@
 import {
-  AppWindowIcon,
-  ArrowRightIcon,
-  AwardIcon,
   CheckIcon,
+  CloudIcon,
   CompassIcon,
-  EyeIcon,
-  GlobeIcon,
-  HandshakeIcon,
+  DatabaseIcon,
+  LayersIcon,
   type LucideIcon,
-  MessagesSquareIcon,
-  ServerIcon,
+  PenToolIcon,
   SparklesIcon,
-  ZapIcon,
 } from 'lucide-react';
 import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
@@ -23,57 +18,81 @@ import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal';
 import { ProjectLinks } from '@/components/projects/ProjectLinks';
 import { ProjectLogo } from '@/components/projects/ProjectLogo';
 import { ProjectPreview } from '@/components/projects/ProjectPreview';
+import { ProjectTags } from '@/components/projects/ProjectTags';
 import { CtaBand } from '@/components/site/CtaBand';
 import { Logo } from '@/components/site/Logo';
 import { Chip, Section, SectionHeader } from '@/components/site/Section';
-import { Button } from '@/components/ui/button';
-import { getProjectsByBrand } from '@/content/projects';
+import { profile } from '@/content/profile';
+import { clientOf, getProjectsByBrand, yearsOf } from '@/content/projects';
 import type { LocaleParams } from '@/i18n/request';
-import { Link, type Locale } from '@/i18n/routing';
+import type { Locale } from '@/i18n/routing';
 import { getPageMetadata } from '@/lib/metadata';
 import { cn } from '@/lib/utils';
 
 export const dynamic = 'force-static';
 
-const SERVICES = [
-  { key: 'websites', icon: GlobeIcon, wide: true },
-  { key: 'apps', icon: AppWindowIcon, wide: true },
-  { key: 'backend', icon: ServerIcon, wide: false },
-  { key: 'lead', icon: CompassIcon, wide: false },
-  { key: 'ai', icon: SparklesIcon, wide: false },
-] as const satisfies readonly {
-  key: string;
-  icon: LucideIcon;
-  wide: boolean;
-}[];
-
-const STEPS = ['call', 'offer', 'build', 'care'] as const;
-
-const REASONS = [
-  { key: 'partnerships', icon: HandshakeIcon },
-  { key: 'senior', icon: AwardIcon },
-  { key: 'direct', icon: MessagesSquareIcon },
-  { key: 'transparent', icon: EyeIcon },
-  { key: 'ai', icon: ZapIcon },
+const SKILLS = [
+  { key: 'fullstack', icon: LayersIcon },
+  { key: 'architecture', icon: DatabaseIcon },
+  { key: 'cloud', icon: CloudIcon },
+  { key: 'lead', icon: CompassIcon },
+  { key: 'design', icon: PenToolIcon },
+  { key: 'ai', icon: SparklesIcon },
 ] as const satisfies readonly { key: string; icon: LucideIcon }[];
 
+const PRINCIPLES = ['lasting', 'independent', 'preview', 'evolve'] as const;
+
+// Grouped, each group roughly from the most used to the least
 const STACK = [
-  'TypeScript',
-  'React',
-  'Next.js',
-  'Node.js',
-  'Tailwind CSS',
-  'shadcn/ui',
-  'PostgreSQL',
-  'Drizzle',
-  'Payload CMS',
-  'next-intl',
-  'AWS',
-  'Vercel',
-  'Docker',
-  'Python',
-  'OpenAI & Claude',
-];
+  {
+    key: 'frontend',
+    tools: [
+      'TypeScript',
+      'React',
+      'Next.js',
+      'Tailwind CSS',
+      'shadcn/ui',
+      'Motion',
+      'next-intl',
+      'MDX',
+      'Vue.js',
+    ],
+  },
+  {
+    key: 'backend',
+    tools: [
+      'Node.js',
+      'Python',
+      'PostgreSQL',
+      'Drizzle',
+      'Payload CMS',
+      'Better Auth',
+      'Firebase',
+      'Algolia',
+      'Laravel',
+      'MySQL',
+      'MongoDB',
+      'Java',
+    ],
+  },
+  {
+    key: 'cloud',
+    tools: [
+      'AWS',
+      'Vercel',
+      'Docker',
+      'GitHub Actions',
+      'Google Cloud',
+      'Laravel Vapor',
+      'Sentry',
+      'GitLab CI',
+    ],
+  },
+  {
+    key: 'ai',
+    tools: ['Claude', 'Claude Code', 'OpenAI API'],
+  },
+] as const satisfies readonly { key: string; tools: readonly string[] }[];
 
 export async function generateMetadata({
   params,
@@ -90,10 +109,12 @@ export async function generateMetadata({
   });
 }
 
+/** A portfolio of the client work, not a sales page: Rufus takes no new clients. */
 export default function ConsultingPage({ params }: LocaleParams) {
   const locale = use(params).locale as Locale;
   setRequestLocale(locale);
   const t = useTranslations('consulting');
+  const tCommon = useTranslations('common');
 
   return (
     <>
@@ -114,95 +135,14 @@ export default function ConsultingPage({ params }: LocaleParams) {
               eyebrow={t('hero.eyebrow')}
               title={t('hero.title')}
               titleLower={t('hero.titleLower')}
-              lead={t('hero.lead')}
+              lead={t('hero.lead', { since: profile.freelanceSince })}
               className="max-w-4xl"
-            >
-              <div className="flex flex-wrap gap-3 pt-4">
-                <Button asChild size="lg" className="group">
-                  <Link href="/contact">
-                    {t('hero.cta')}
-                    <ArrowRightIcon className="transition-transform duration-200 group-hover:translate-x-0.5" />
-                  </Link>
-                </Button>
-                <Button asChild size="lg" variant="outline">
-                  <a href="#work">{t('hero.secondary')}</a>
-                </Button>
-              </div>
-            </SectionHeader>
+            />
           </Reveal>
         </div>
       </section>
 
-      <Section className="pt-0 sm:pt-0">
-        <SectionHeader
-          eyebrow={t('services.eyebrow')}
-          title={t('services.title')}
-        />
-        <Stagger className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
-          {SERVICES.map(({ key, icon: Icon, wide }) => (
-            <StaggerItem
-              key={key}
-              className={cn(wide ? 'lg:col-span-3' : 'lg:col-span-2')}
-            >
-              <div className="flex h-full flex-col gap-4 rounded-3xl border border-border bg-card p-6 shadow-card transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lift sm:p-8">
-                <span className="flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                  <Icon className="size-6" />
-                </span>
-                <h3 className="text-h3 font-bold">
-                  {t(`services.items.${key}.title`)}
-                </h3>
-                <p className="text-muted-foreground">
-                  {t(`services.items.${key}.body`)}
-                </p>
-              </div>
-            </StaggerItem>
-          ))}
-        </Stagger>
-      </Section>
-
-      <Section className="bg-muted/40">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-32">
-              <SectionHeader
-                eyebrow={t('process.eyebrow')}
-                title={t('process.title')}
-              />
-            </div>
-          </div>
-          <div className="lg:col-span-7">
-            <ProcessSteps
-              steps={STEPS.map((step) => ({
-                title: t(`process.steps.${step}.title`),
-                body: t(`process.steps.${step}.body`),
-              }))}
-            />
-          </div>
-        </div>
-      </Section>
-
-      <Section>
-        <SectionHeader eyebrow={t('why.eyebrow')} title={t('why.title')} />
-        <Stagger className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-          {REASONS.map(({ key, icon: Icon }) => (
-            <StaggerItem key={key} className="flex gap-4">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <Icon className="size-5" />
-              </span>
-              <div className="flex flex-col gap-1">
-                <h3 className="font-heading text-lg font-semibold">
-                  {t(`why.items.${key}.title`)}
-                </h3>
-                <p className="text-muted-foreground">
-                  {t(`why.items.${key}.body`)}
-                </p>
-              </div>
-            </StaggerItem>
-          ))}
-        </Stagger>
-      </Section>
-
-      <Section id="work" className="scroll-mt-16 bg-muted/40">
+      <Section id="work" className="scroll-mt-16 pt-0 sm:pt-0">
         <SectionHeader
           eyebrow={t('work.eyebrow')}
           title={t('work.title')}
@@ -214,7 +154,7 @@ export default function ConsultingPage({ params }: LocaleParams) {
               <article className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
                 <ProjectPreview
                   image={project.image}
-                  url={project.liveUrl ?? project.demoUrl}
+                  url={project.demoUrl ?? project.liveUrl}
                   alt={project.title}
                   className={cn(index % 2 === 1 && 'lg:order-last')}
                 />
@@ -224,12 +164,13 @@ export default function ConsultingPage({ params }: LocaleParams) {
                     <div>
                       <h3 className="text-h3 font-bold">{project.title}</h3>
                       <p className="font-caption text-caption text-muted-foreground">
-                        {[project.client, project.years]
+                        {[clientOf(project, locale), yearsOf(project, locale)]
                           .filter(Boolean)
                           .join(' · ')}
                       </p>
                     </div>
                   </div>
+                  <ProjectTags project={project} locale={locale} />
                   <p className="text-muted-foreground">
                     {project.summary[locale]}
                   </p>
@@ -249,21 +190,77 @@ export default function ConsultingPage({ params }: LocaleParams) {
         </div>
       </Section>
 
+      <Section className="bg-muted/40">
+        <SectionHeader
+          eyebrow={t('skills.eyebrow')}
+          title={t('skills.title')}
+        />
+        <Stagger className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          {SKILLS.map(({ key, icon: Icon }) => (
+            <StaggerItem key={key} className="flex gap-4">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <Icon className="size-5" />
+              </span>
+              <div className="flex flex-col gap-1">
+                <h3 className="font-heading text-lg font-semibold">
+                  {t(`skills.items.${key}.title`)}
+                </h3>
+                <p className="text-muted-foreground">
+                  {t(`skills.items.${key}.body`)}
+                </p>
+              </div>
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </Section>
+
       <Section>
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-32">
+              <SectionHeader
+                eyebrow={t('principles.eyebrow')}
+                title={t('principles.title')}
+              />
+            </div>
+          </div>
+          <div className="lg:col-span-7">
+            <ProcessSteps
+              steps={PRINCIPLES.map((principle) => ({
+                title: t(`principles.items.${principle}.title`),
+                body: t(`principles.items.${principle}.body`),
+              }))}
+            />
+          </div>
+        </div>
+      </Section>
+
+      <Section className="bg-muted/40">
         <SectionHeader eyebrow={t('stack.eyebrow')} title={t('stack.title')} />
-        <Stagger as="ul" className="mt-10 flex flex-wrap gap-2.5">
-          {STACK.map((tech) => (
-            <StaggerItem as="li" key={tech}>
-              <Chip className="px-4 py-2 text-sm text-foreground">{tech}</Chip>
+        <Stagger className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          {STACK.map(({ key, tools }) => (
+            <StaggerItem key={key} className="flex flex-col gap-3">
+              <h3 className="font-caption text-caption tracking-[0.2em] text-muted-foreground uppercase">
+                {t(`stack.groups.${key}`)}
+              </h3>
+              <ul className="flex flex-wrap gap-2.5">
+                {tools.map((tool) => (
+                  <li key={tool}>
+                    <Chip className="bg-background px-4 py-2 text-sm text-foreground">
+                      {tool}
+                    </Chip>
+                  </li>
+                ))}
+              </ul>
             </StaggerItem>
           ))}
         </Stagger>
       </Section>
 
       <CtaBand
-        title={t('cta.title')}
-        body={t('cta.body')}
-        button={t('cta.button')}
+        title={tCommon('cta.title')}
+        body={tCommon('cta.body')}
+        button={tCommon('getInTouch')}
       />
     </>
   );

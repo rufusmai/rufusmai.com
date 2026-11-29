@@ -42,6 +42,31 @@ const STEPS = {
   sm: { from: 0.25, to: 0.7 },
   sharp: { from: 0, to: 0.45 },
 } as const;
+/**
+ * Where the photo softens downwards into the softest cut, in photo heights
+ * from its top: on phones and portrait screens just above the top of the
+ * text, below the chest; on landscape screens too short for the text
+ * (`data-tall`) just below the jacket, towards the photo's bottom edge at the
+ * bottom of the first screen. Below that edge the softest cut runs on,
+ * mirrored.
+ */
+const SOFTEN_DOWN_FROM = { stacked: heroPhoto.chest - 0.03, wide: 0.8 };
+/**
+ * The steps downwards: each cut is opaque up to `from` and gone at `to`, in
+ * photo heights below SOFTEN_DOWN_FROM.
+ */
+const DOWN_STEPS = {
+  md: { from: 0.1, to: 0.2 },
+  sm: { from: 0.05, to: 0.15 },
+  sharp: { from: 0, to: 0.1 },
+} as const;
+/** On phones and portrait screens the top of the head sits this far down. */
+const STACKED_HEAD_TOP = '3.75rem';
+/**
+ * On phones and portrait screens the text starts just below the chest
+ * (`heroPhoto.chest`), with Rufus's head and chest free above it.
+ */
+export const STACKED_TEXT_TOP = `calc(${STACKED_HEAD_TOP} + (100svh - ${STACKED_HEAD_TOP}) * ${((heroPhoto.chest - heroPhoto.headTop) / (1 - heroPhoto.headTop)).toFixed(4)})`;
 
 /**
  * On landscape screens the top of Rufus's head rises this far above the top
@@ -56,6 +81,12 @@ const PHOTO_LEFT = `calc(var(--person-x) - var(--photo-w) * ${heroPhoto.personCe
  * wide beside the text and wider than the screen when stacked.
  */
 const SHARP_WIDTH = 1 + 2 * heroPhoto.reach.sharp;
+/** The photo with the landscape above it, which fades into the sky. */
+const PANORAMA = {
+  height: `calc(var(--photo-h) * ${1 + heroPhoto.top})`,
+  maskImage:
+    'linear-gradient(to bottom, transparent, black calc(var(--photo-h) * 0.08))',
+} as const;
 const SHARP_SIZES = [
   `(min-width: 1024px) and (orientation: landscape) ${Math.round(55 * SHARP_WIDTH)}vw`,
   `(min-width: 640px) and (orientation: landscape) ${Math.round(100 * SHARP_WIDTH)}vw`,
@@ -65,12 +96,16 @@ const SHARP_SIZES = [
 /**
  * Rufus with the landscape around him, softer the further it is from him,
  * under a veil for the white text. An inline script (`placeHeroPhoto`) sets
- * the measured `--hero-h`, `--text-right` and `--text-top` on it before the
- * first paint; the fallbacks only apply without scripts. The photo is sized
- * so the top of the head rises `HEAD_ABOVE_CAPTION` above the caption, with
- * Rufus centred in the space right of the text. Phones and portrait
- * screens have no room beside the text: there he stands just below the top
- * and the text sits at the bottom.
+ * the measured `--text-right` and `--text-top` and `data-tall` on it before
+ * the first paint; the fallbacks only apply without scripts. The photo ends
+ * at the bottom of the first screen and is sized so the top of the head
+ * rises `HEAD_ABOVE_CAPTION` above the caption, with Rufus centred in the
+ * space right of the text. Phones and portrait screens have no room beside
+ * the text: there he stands just below the top, centred, and the text
+ * starts below his chest, where the photo softens into the softest cut. On
+ * landscape screens too short for the text the hero runs on below the first
+ * screen, and the photo softens towards its bottom edge. Below that edge
+ * the softest cut runs on, mirrored (`SOFTEN_DOWN_FROM`, `DOWN_STEPS`).
  *
  * While the page loads it builds up from what arrives first: a tiny blurred
  * panorama inlined in the page, then the blurred cuts (about 30 KB), and the
@@ -92,36 +127,46 @@ export function HeroPhoto({ alt }: { alt: string }) {
       data-hero-photo
       // The inline script sets the measurements before React hydrates
       suppressHydrationWarning
-      className="absolute inset-0 -z-10 overflow-hidden [--head-top:3.75rem] [--person-x:72%] sm:landscape:[--head-top:var(--head-top-wide)] sm:landscape:[--person-x:var(--person-x-wide)]"
+      // On landscape screens without `data-tall` the downward softening sits
+      // below the photo, out of sight
+      className="absolute inset-0 -z-10 overflow-hidden [--down-at:var(--down-at-stacked)] [--down-shift:0px] [--head-top:var(--head-top-stacked)] [--person-x:50%] sm:landscape:[--down-at:var(--down-at-wide)] sm:landscape:[--down-shift:100svh] sm:landscape:[--head-top:var(--head-top-wide)] sm:landscape:[--person-x:var(--person-x-wide)] sm:landscape:data-tall:[--down-shift:0px]"
       style={
         {
           backgroundColor: heroPhoto.sky,
           // `--head-top` is where the top of Rufus's head sits in the hero
-          '--photo-h': `calc((var(--hero-h, 100svh) - var(--head-top)) / ${1 - heroPhoto.headTop})`,
+          '--photo-h': `calc((100svh - var(--head-top)) / ${1 - heroPhoto.headTop})`,
           '--photo-w': `calc(var(--photo-h) * ${heroPhoto.aspect})`,
+          '--head-top-stacked': STACKED_HEAD_TOP,
           '--head-top-wide': `calc(var(--text-top, 40svh) - ${HEAD_ABOVE_CAPTION})`,
           '--person-x-wide': 'calc((var(--text-right, 55vw) + 100%) / 2)',
+          // From the top of the cuts, which show the landscape above the photo
+          '--down-at-stacked': `calc(var(--photo-h) * ${(heroPhoto.top + SOFTEN_DOWN_FROM.stacked).toFixed(4)})`,
+          '--down-at-wide': `calc(var(--photo-h) * ${(heroPhoto.top + SOFTEN_DOWN_FROM.wide).toFixed(4)})`,
         } as CSSProperties
       }
     >
+      {/* The photo and the landscape above it, which fades into the sky. Its
+          bottom edge is the bottom of the first screen */}
       <div
-        className="absolute inset-x-0 bottom-0"
-        style={{
-          // The photo and the landscape above it, which fades into the sky
-          height: `calc(var(--photo-h) * ${1 + heroPhoto.top})`,
-          maskImage:
-            'linear-gradient(to bottom, transparent, black calc(var(--photo-h) * 0.08))',
-        }}
+        className="absolute inset-x-0"
+        style={{ ...PANORAMA, bottom: 'calc(100% - 100svh)' }}
       >
         <BlurredCut size="lg" placeholder={heroPhoto.placeholder} />
         {(['md', 'sm'] as const).map((size) => (
-          <BlurredCut key={size} size={size} mask={fadeOut(STEPS[size])} />
+          <BlurredCut
+            key={size}
+            size={size}
+            mask={softenAround(STEPS[size], DOWN_STEPS[size])}
+          />
         ))}
         {/* Masked across the whole hero, like the blurred cuts; fades in
             over them once loaded */}
         <div
           className="absolute inset-0 transition-opacity duration-700 ease-out-expo motion-reduce:transition-none [[data-sharp=loading]_&]:opacity-0"
-          style={{ maskImage: fadeOut(STEPS.sharp) }}
+          style={{
+            maskImage: softenAround(STEPS.sharp, DOWN_STEPS.sharp),
+            maskComposite: 'intersect',
+          }}
         >
           <div
             className="absolute inset-y-0"
@@ -138,6 +183,16 @@ export function HeroPhoto({ alt }: { alt: string }) {
           </div>
         </div>
       </div>
+      {/* Below the first screen the softest cut runs on, mirrored at the
+          photo's bottom edge, so the two meet without a seam. It overlaps
+          the photo by 2px: the image edges are drawn half transparent and
+          would leave a light line */}
+      <div
+        className="absolute inset-x-0 -scale-y-100"
+        style={{ ...PANORAMA, top: 'calc(100svh - 2px)' }}
+      >
+        <BlurredCut size="lg" placeholder={heroPhoto.placeholder} />
+      </div>
 
       {/* Over the whole height, as dark as the landscape is soft */}
       <div
@@ -145,12 +200,12 @@ export function HeroPhoto({ alt }: { alt: string }) {
         className="absolute inset-0 hidden sm:landscape:block"
         style={{ backgroundImage: veilFade() }}
       />
-      {/* On phones and portrait screens the text sits at the bottom, over Rufus */}
+      {/* On phones and portrait screens the text follows below his chest */}
       <div
         aria-hidden="true"
         className="absolute inset-0 sm:landscape:hidden"
         style={{
-          backgroundImage: `linear-gradient(to bottom, transparent calc(var(--text-top, 50svh) - 5rem), ${shade(VEIL)} calc(var(--text-top, 50svh) - 0.5rem), ${shade(VEIL + 0.1)})`,
+          backgroundImage: `linear-gradient(to bottom, transparent calc(var(--text-top, ${STACKED_TEXT_TOP}) - 5rem), ${shade(VEIL)} calc(var(--text-top, ${STACKED_TEXT_TOP}) - 0.5rem), ${shade(VEIL + 0.1)})`,
         }}
       />
     </div>
@@ -168,6 +223,7 @@ function BlurredCut({
   placeholder,
 }: {
   size: keyof typeof heroPhoto.blur;
+  /** Mask layers, intersected. */
   mask?: string;
   /** A tiny version of the same cut, shown until it has loaded. */
   placeholder?: string;
@@ -176,7 +232,7 @@ function BlurredCut({
     <div
       aria-hidden="true"
       className="absolute inset-0"
-      style={{ maskImage: mask }}
+      style={{ maskImage: mask, maskComposite: mask && 'intersect' }}
     >
       <div
         className="absolute inset-y-0 bg-size-[100%_100%] bg-no-repeat"
@@ -215,6 +271,26 @@ function fadeOut({ from, to }: { from: number; to: number }) {
     `var(--photo-w) * ${(SHARP_REACH + step * FADE).toFixed(4)}`;
   const right = `${PHOTO_LEFT} + var(--photo-w)`;
   return `linear-gradient(to right, transparent calc(${PHOTO_LEFT} - ${past(to)}), black calc(${PHOTO_LEFT} - ${past(from)}), black calc(${right} + ${past(from)}), transparent calc(${right} + ${past(to)}))`;
+}
+
+/**
+ * A cut's mask downwards: opaque up to `from` and gone at `to`, in photo
+ * heights below `--down-at` (SOFTEN_DOWN_FROM). On landscape screens
+ * without `data-tall`, `--down-shift` moves it below the cut, so it stays
+ * opaque.
+ */
+function fadeDown({ from, to }: { from: number; to: number }) {
+  const below = (step: number) =>
+    `calc(var(--down-at) + var(--photo-h) * ${step} + var(--down-shift))`;
+  return `linear-gradient(to bottom, black ${below(from)}, transparent ${below(to)})`;
+}
+
+/** A cut's masks to the sides and downwards, to be intersected. */
+function softenAround(
+  sides: { from: number; to: number },
+  down: { from: number; to: number }
+) {
+  return `${fadeOut(sides)}, ${fadeDown(down)}`;
 }
 
 /**

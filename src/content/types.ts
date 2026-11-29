@@ -28,8 +28,11 @@ export interface Project {
   title: string;
   subtitle: Localized;
   summary: Localized;
+  /** The project's former name, shown as "formerly …" before the client */
+  formerly?: string;
   client?: string;
-  years: string;
+  /** A plain range, or per language when it carries words (see `yearsOf`) */
+  years: string | Localized;
   role: Localized;
   stack: string[];
   image: StaticImageData;
@@ -45,14 +48,24 @@ export interface Project {
   /** Labs projects: how the product works, step by step */
   steps?: Localized<string[]>;
   status?: Localized;
+  /** Labs projects: the problem the product solves */
+  problem?: Localized;
+  /** The project is over: its status badge shows a still dot, not a live one */
+  ended?: boolean;
+  /** Public source code, linked with the GitHub logo */
+  sourceUrl?: string;
   snapshotNote?: Localized;
   credits?: { name: string; role: Localized }[];
 }
 
 export interface TimelineEntry {
   organisation: string;
+  /** Shown before the organisation; without one, its initials stand in */
+  logo?: StaticImageData;
   title: Localized;
   period: Localized;
-  description: Localized;
+  description?: Localized;
   current?: boolean;
+  /** Slug of the project whose case study tells more about this work */
+  caseStudy?: string;
 }
