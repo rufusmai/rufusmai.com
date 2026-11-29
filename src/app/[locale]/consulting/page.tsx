@@ -13,6 +13,7 @@ import { useTranslations } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { use } from 'react';
 
+import { MoreProjects } from '@/components/consulting/MoreProjects';
 import { ProcessSteps } from '@/components/consulting/ProcessSteps';
 import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal';
 import { ProjectLinks } from '@/components/projects/ProjectLinks';
@@ -23,7 +24,13 @@ import { CtaBand } from '@/components/site/CtaBand';
 import { Logo } from '@/components/site/Logo';
 import { Chip, Section, SectionHeader } from '@/components/site/Section';
 import { profile } from '@/content/profile';
-import { clientOf, getProjectsByBrand, yearsOf } from '@/content/projects';
+import {
+  clientOf,
+  getExtraProjects,
+  getProjectsByBrand,
+  yearsOf,
+} from '@/content/projects';
+import type { Project } from '@/content/types';
 import type { LocaleParams } from '@/i18n/request';
 import type { Locale } from '@/i18n/routing';
 import { getPageMetadata } from '@/lib/metadata';
@@ -115,6 +122,8 @@ export default function ConsultingPage({ params }: LocaleParams) {
   setRequestLocale(locale);
   const t = useTranslations('consulting');
   const tCommon = useTranslations('common');
+  const featured = getProjectsByBrand('consulting');
+  const extras = getExtraProjects('consulting');
 
   return (
     <>
@@ -149,45 +158,32 @@ export default function ConsultingPage({ params }: LocaleParams) {
           lead={t('work.lead')}
         />
         <div className="mt-12 flex flex-col gap-16 lg:gap-24">
-          {getProjectsByBrand('consulting').map((project, index) => (
-            <Reveal key={project.slug}>
-              <article className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-                <ProjectPreview
-                  image={project.image}
-                  url={project.demoUrl ?? project.liveUrl}
-                  alt={project.title}
-                  className={cn(index % 2 === 1 && 'lg:order-last')}
-                />
-                <div className="flex flex-col gap-5">
-                  <div className="flex items-center gap-4">
-                    <ProjectLogo logo={project.logo} />
-                    <div>
-                      <h3 className="text-h3 font-bold">{project.title}</h3>
-                      <p className="font-caption text-caption text-muted-foreground">
-                        {[clientOf(project, locale), yearsOf(project, locale)]
-                          .filter(Boolean)
-                          .join(' · ')}
-                      </p>
-                    </div>
-                  </div>
-                  <ProjectTags project={project} locale={locale} />
-                  <p className="text-muted-foreground">
-                    {project.summary[locale]}
-                  </p>
-                  <ul className="flex flex-col gap-2.5">
-                    {project.highlights[locale].map((highlight) => (
-                      <li key={highlight} className="flex gap-3">
-                        <CheckIcon className="mt-1 size-4 shrink-0 text-primary" />
-                        <span>{highlight}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <ProjectLinks project={project} />
-                </div>
-              </article>
-            </Reveal>
+          {featured.map((project, index) => (
+            <ProjectRow
+              key={project.slug}
+              project={project}
+              index={index}
+              locale={locale}
+            />
           ))}
         </div>
+        {extras.length > 0 && (
+          <MoreProjects
+            show={t('work.more.show')}
+            hide={t('work.more.hide')}
+            className="mt-12 lg:mt-16"
+          >
+            {extras.map((project, index) => (
+              <ProjectRow
+                key={project.slug}
+                project={project}
+                // The rows keep alternating where the featured ones stop
+                index={featured.length + index}
+                locale={locale}
+              />
+            ))}
+          </MoreProjects>
+        )}
       </Section>
 
       <Section className="bg-muted/40">
@@ -263,5 +259,53 @@ export default function ConsultingPage({ params }: LocaleParams) {
         button={tCommon('getInTouch')}
       />
     </>
+  );
+}
+
+/** A case study row: preview and text side by side, alternating sides. */
+function ProjectRow({
+  project,
+  index,
+  locale,
+}: {
+  project: Project;
+  index: number;
+  locale: Locale;
+}) {
+  return (
+    <Reveal>
+      <article className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+        <ProjectPreview
+          image={project.image}
+          url={project.demoUrl ?? project.liveUrl}
+          alt={project.title}
+          className={cn(index % 2 === 1 && 'lg:order-last')}
+        />
+        <div className="flex flex-col gap-5">
+          <div className="flex items-center gap-4">
+            <ProjectLogo logo={project.logo} />
+            <div>
+              <h3 className="text-h3 font-bold">{project.title}</h3>
+              <p className="font-caption text-caption text-muted-foreground">
+                {[clientOf(project, locale), yearsOf(project, locale)]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </p>
+            </div>
+          </div>
+          <ProjectTags project={project} locale={locale} />
+          <p className="text-muted-foreground">{project.summary[locale]}</p>
+          <ul className="flex flex-col gap-2.5">
+            {project.highlights[locale].map((highlight) => (
+              <li key={highlight} className="flex gap-3">
+                <CheckIcon className="mt-1 size-4 shrink-0 text-primary" />
+                <span>{highlight}</span>
+              </li>
+            ))}
+          </ul>
+          <ProjectLinks project={project} />
+        </div>
+      </article>
+    </Reveal>
   );
 }

@@ -52,6 +52,11 @@ export interface Project {
   problem?: Localized;
   /** The project is over: its status badge shows a still dot, not a live one */
   ended?: boolean;
+  /**
+   * A smaller project: left off the home page, and on its brand's page shown
+   * only behind "Show more projects"
+   */
+  extra?: boolean;
   /** Public source code, linked with the GitHub logo */
   sourceUrl?: string;
   snapshotNote?: Localized;

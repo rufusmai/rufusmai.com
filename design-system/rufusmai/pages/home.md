@@ -145,7 +145,8 @@ Overrides `MASTER.md` for the landing page (`/de`, `/en`).
   scroll, eased by a critically damped follower (no jumps, no overshoot). Corners have a 140px radius.
   Under reduced motion the full path and the landed beetle are shown.
 - **Sections:** contact card strip → brand cards (consulting / labs) → labs projects → consulting
-  projects → experience timeline → contact CTA. Each chapter ends with a mini CTA.
+  projects → experience timeline → contact CTA. Each chapter ends with a mini CTA. The consulting
+  projects leave out the extra ones (`extra: true`), which only the consulting page shows.
 - **Project cards:** large framed preview (16:10) in a faux browser chrome, title, client, years,
   stack chips, "Live demo" + "Case study". Consulting cards are live browser frames: a tall full-page
   screenshot (`scrollImage`, 1600px wide) scrolls from the top of the site down while the card moves

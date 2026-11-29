@@ -136,7 +136,11 @@
     "work": {
       "eyebrow": "Case studies",
       "title": "What these projects achieved",
-      "lead": "Two long-term partnerships, each with a live demo of the site as I built it – and a platform for property auctions from my time as a working student."
+      "lead": "Two long-term partnerships, each with a live demo of the site as I built it – and a platform for property auctions from my time as a working student.",
+      "more": {
+        "show": "Show more projects",
+        "hide": "Show fewer projects"
+      }
     },
     "skills": {
       "eyebrow": "Expertise",

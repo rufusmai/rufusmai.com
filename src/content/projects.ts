@@ -536,6 +536,7 @@ const immoauk: Project = {
 const oppermann: Project = {
   slug: 'oppermann',
   brand: 'consulting',
+  extra: true,
   title: 'Naturheilkunde Oppermann',
   subtitle: {
     de: 'WordPress-Website für eine Heilpraxis am Starnberger See',
@@ -648,8 +649,16 @@ export const projects: Project[] = [
   oppermann,
 ];
 
+/** The brand's projects shown up front, without the extra ones */
 export function getProjectsByBrand(brand: Brand) {
-  return projects.filter((project) => project.brand === brand);
+  return projects.filter(
+    (project) => project.brand === brand && !project.extra
+  );
+}
+
+/** The brand's extra projects, shown only behind "Show more projects" */
+export function getExtraProjects(brand: Brand) {
+  return projects.filter((project) => project.brand === brand && project.extra);
 }
 
 const FORMERLY: Localized = { de: 'vormals', en: 'formerly' };

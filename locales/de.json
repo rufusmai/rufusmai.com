@@ -136,7 +136,11 @@
     "work": {
       "eyebrow": "Case Studies",
       "title": "Was diese Projekte erreicht haben",
-      "lead": "Zwei langfristige Partnerschaften mit einer Live-Demo der Seite, wie ich sie gebaut habe – und eine Plattform für Immobilienauktionen aus meiner Zeit als Werkstudent."
+      "lead": "Zwei langfristige Partnerschaften mit einer Live-Demo der Seite, wie ich sie gebaut habe – und eine Plattform für Immobilienauktionen aus meiner Zeit als Werkstudent.",
+      "more": {
+        "show": "Mehr Projekte anzeigen",
+        "hide": "Weniger Projekte anzeigen"
+      }
     },
     "skills": {
       "eyebrow": "Know-how",
