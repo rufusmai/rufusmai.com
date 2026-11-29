@@ -1,4 +1,9 @@
 export default {
+  // outdated-version alert
+  outdated: 'This is an outdated version of my website. It was replaced by a {link}.',
+  newerVersion: 'newer version',
+  close: 'Close',
+
   developer: 'developer',
   home: 'Home',
   student: 'Studying Comp. Science',
@@ -54,11 +59,10 @@ export default {
   name: 'name',
   email: 'email',
   message: 'message',
+  formDisabled: 'This old version can\'t send messages any more. Write me via {link}.',
   validation: {
     required: 'This field is required',
     email: 'Please enter your real e-mail',
-    min: 'This message is to short',
-    captchaUnavailable: 'The captcha could not be loaded',
-    captcha: 'The Captcha is required'
+    min: 'This message is to short'
   }
 }

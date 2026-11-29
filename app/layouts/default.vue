@@ -10,6 +10,7 @@
     </ClientOnly>
 
     <IconBackground />
+    <OutdatedAlert />
 
     <div class="relative z-20 flex flex-col min-h-screen">
       <SiteHeader
@@ -38,6 +39,7 @@
 <script setup>
 import HoverCredits from '../components/layout/HoverCredits.vue'
 import IconBackground from '../components/layout/background/IconBackground.vue'
+import OutdatedAlert from '../components/layout/OutdatedAlert.vue'
 import SiteHeader from '../components/layout/header/Header.vue'
 import SiteMenu from '../components/layout/menu/Menu.vue'
 import SiteFooter from '../components/layout/Footer.vue'

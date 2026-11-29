@@ -9,8 +9,11 @@ Click [here](https://github.com/rufusmai/rufusmai.com/tree/v1) to watch `v1` rep
 ## 💻 Development
 
 This site is built with [Nuxt](https://nuxt.com/). All pages are prerendered to
-static HTML at build time for optimal SEO and performance, and the contact
-endpoint runs as a serverless function.
+static HTML at build time for optimal performance.
+
+> This is an outdated version of the site, live at [v2.rufusmai.com](https://v2.rufusmai.com).
+> It shows a hint pointing to [rufusmai.com](https://rufusmai.com), its contact form is
+> disabled, and it is kept out of search engines (`noindex`).
 
 All the routing after the initial load will happen on the client side like a normal SPA.
 [tailwindcss](https://tailwindcss.com/) is used as CSS framework to create an easy unique design, 
@@ -27,9 +30,6 @@ Just click `Install` on the left navbar. This button appears if your browser thi
 This site is deployed on [Vercel](https://vercel.com). 
 It provides multiple deployments for each branch and commit for free.
 Its integrated with github for deployment info and has many ready to go build templates for nuxt, next, vue, react, ...
-
-The contact form is realized via a Nitro server route (`server/api/contact.post.ts`), which Vercel
-deploys as a serverless function.
 
 Analytics run through Umami. The tracker is served first-party from `/stats/script.js`:
 `nitro.vercel.config` rewrites `/stats/*` to `analytics.rufusmai.com` in production,

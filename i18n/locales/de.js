@@ -1,4 +1,9 @@
 export default {
+  // outdated-version alert
+  outdated: 'Das ist eine veraltete Version meiner Website. Sie wurde durch eine {link} ersetzt.',
+  newerVersion: 'neuere Version',
+  close: 'Schließen',
+
   developer: 'entwickler',
   home: 'Home',
   student: 'Studiert Informatik',
@@ -54,11 +59,10 @@ export default {
   name: 'Name',
   email: 'E-Mail',
   message: 'Nachricht',
+  formDisabled: 'Über diese alte Version können keine Nachrichten mehr verschickt werden. Schreib mir gerne über {link}.',
   validation: {
     required: 'Dieses Feld wird benötigt',
     email: 'Bitte gib deine echte E-Mail Adresse ein',
-    min: 'Diese Nachricht ist zu kurz',
-    captchaUnavailable: 'Das Captcha konnte nicht geladen werden',
-    captcha: 'Das Captcha wird benötigt'
+    min: 'Diese Nachricht ist zu kurz'
   }
 }
