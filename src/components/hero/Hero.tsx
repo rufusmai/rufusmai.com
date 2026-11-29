@@ -94,12 +94,29 @@ const NEW_SWIPE_AFTER = 300;
 const NEW_SWIPE_STEPS = 3;
 /** Wheel or key input this recent (ms) is still scrolling the page. */
 const INPUT_WINDOW = 1000;
-/** A swipe's momentum runs on this long after the finger lifts (ms). */
-const TOUCH_MOMENTUM = 2500;
 /** How far the keys scroll up at most (px); the rest go to the top. */
 const KEY_STEP = 120;
 /** The scroll hint's glide while it runs, so the snap doesn't cut in. */
 let activeGlide: ReturnType<typeof animate> | null = null;
+/**
+ * Where the browser runs scroll-driven animations, the card shrinks in CSS
+ * (`.hero-shrink` in globals.css, which checks the same), in step with the
+ * scroll and off the main thread. From script it only moved as often as the
+ * main thread got the scroll position: on iPhones about 10 times a second
+ * while the toolbar slides in or out. Elsewhere script still does it. On
+ * the server this is false, but the card's style is the same either way
+ * until the page scrolls.
+ */
+/**
+ * iPhones and iPads, where every browser runs on Safari's engine: only its
+ * engine there knows `-webkit-touch-callout`.
+ */
+const IOS =
+  typeof CSS !== 'undefined' && CSS.supports('-webkit-touch-callout', 'none');
+const SCROLL_DRIVEN =
+  typeof CSS !== 'undefined' &&
+  CSS.supports('animation-timeline: view()') &&
+  CSS.supports('timeline-scope: --hero-pin');
 
 /** The degrees under the subtitle, each with its university's square logo. */
 const EDUCATION: { key: 'lmu' | 'uhh'; logo: StaticImageData }[] = [
@@ -169,11 +186,14 @@ export function Hero({ copy }: { copy: HeroCopy }) {
   // the height (fraction) to scale around for that
   const endScale = useMotionValue(0.88);
   const originY = useMotionValue(ORIGIN_Y);
-  // 1 while a card taller than the screen is pinned at the top (see
-  // usePinSide), 0 while it pins at the bottom
+  // 1 while a card taller than the screen with the text beside Rufus is
+  // pinned at the top (see setPinSide), else 0
   const pinTop = useMotionValue(0);
   // Pinned, the card shrinks a screen-high stretch: at its bottom, or at its
-  // top where it pins there; under reduced motion all of it is shown shrunk
+  // top with the text beside Rufus; under reduced motion all of it is shown
+  // shrunk. With the text below his chest it shrinks around the bottom
+  // stretch at either side, so the switch (see usePinSide) changes nothing
+  // once it has shrunk
   const pinnedOrigin = useTransform<number, string>(
     [originY, pinTop],
     ([origin, top]) =>
@@ -185,16 +205,18 @@ export function Hero({ copy }: { copy: HeroCopy }) {
     originY,
     (origin) => `50% ${(origin * 100).toFixed(4)}%`
   );
+  // Only without scroll-driven animations (see SCROLL_DRIVEN); otherwise
+  // they stay put and CSS shrinks the card
   const scale = useTransform<number, number>(
     [scrollYProgress, endScale],
-    ([progress, end]) => 1 - (1 - end) * progress
+    ([progress, end]) => (SCROLL_DRIVEN ? 1 : 1 - (1 - end) * progress)
   );
   // Rounds the corners as the card shrinks. A card taller than the screen
   // shrinks whole, so pinned at the bottom it runs on above the screen
   const clipPath = useTransform<number, string>(
     [scrollYProgress, endScale],
     ([progress, end]) => {
-      if (progress <= 0) return 'none';
+      if (SCROLL_DRIVEN || progress <= 0) return 'none';
       const radius = (Math.min(1, progress / 0.3) * CARD_RADIUS) / end;
       return `inset(0 round ${radius}px)`;
     }
@@ -204,6 +226,7 @@ export function Hero({ copy }: { copy: HeroCopy }) {
   usePinSide(section, pin, card, screen, pinTop, !reduceMotion);
   useSnapOutOfShrink(pin, !reduceMotion);
   useStopAtShrunkCard(pin, !reduceMotion);
+  useStopSwipeAtShrunkCard(section, pin, !reduceMotion);
   useMarkPageUnderHeader(section, pin, !reduceMotion);
   useStartShrunkAfterNavigation(
     section,
@@ -229,32 +252,39 @@ export function Hero({ copy }: { copy: HeroCopy }) {
       const end = 1 - (top + bottom) / height;
       endScale.set(end);
       originY.set(top / (top + bottom));
+      // For the shrink in CSS
+      root.style.setProperty('--hero-end-scale', String(end));
+      root.style.setProperty('--hero-radius', `${CARD_RADIUS / end}px`);
       // The room beside the shrunk card, for the flight path's waypoints
       element.style.setProperty(
         '--card-side',
         `${((1 - end) * root.offsetWidth) / 2}px`
       );
-      // Pinned at the top, a card taller than the screen shrinks by more
-      // than the room below it: the page below moves up by the rest, so the
-      // gap stays `bottom`
+      // Pinned at the top (with the text beside Rufus), a card taller than
+      // the screen shrinks by more than the room below it: the page below
+      // moves up by the rest, so the gap stays `bottom`
       const overflow = root.offsetHeight - firstScreen.offsetHeight;
-      const extra = reduceMotion ? 0 : (1 - end) * Math.max(0, overflow);
+      const extra =
+        reduceMotion || !beside.matches ? 0 : (1 - end) * Math.max(0, overflow);
       element.style.setProperty('--card-extra', `${extra}px`);
     };
+    const beside = window.matchMedia(TEXT_BESIDE);
     const observer = new ResizeObserver(update);
     observer.observe(root);
     observer.observe(firstScreen);
     phone.addEventListener('change', update);
+    beside.addEventListener('change', update);
     return () => {
       observer.disconnect();
       phone.removeEventListener('change', update);
+      beside.removeEventListener('change', update);
     };
   }, [endScale, originY, reduceMotion]);
 
   return (
     <section
       ref={section}
-      className="group/hero relative isolate z-30 data-pin-top:mb-[calc(-1*var(--card-extra,0px))]"
+      className="group/hero hero-timeline-scope hero-snap relative isolate z-30 data-pin-top:mb-[calc(-1*var(--card-extra,0px))]"
     >
       {/* Flight path: it starts under the card and runs on down the middle
           of the right margin (the section sits above the path and the
@@ -288,12 +318,16 @@ export function Hero({ copy }: { copy: HeroCopy }) {
       />
       {/* The pinned stretch: it starts where the bottom of the card reaches
           the bottom of the screen and ends at the end of the section; pinned
-          at the top, it is the first 40svh of scrolling */}
+          at the top, it is the first 40svh of scrolling. The card shrinks
+          while it crosses the top of the screen (`--hero-pin`) */}
       <div
         ref={pin}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-[100svh] h-[40svh] group-data-pin-top/hero:top-0 group-data-pin-top/hero:bottom-auto"
-      />
+        className="hero-pin pointer-events-none absolute inset-x-0 bottom-[100svh] h-[40svh] group-data-pin-top/hero:top-0 group-data-pin-top/hero:bottom-auto"
+      >
+        {/* Where a phone's swipe stops on the way back up (see .hero-stop) */}
+        <div className="hero-stop" />
+      </div>
       {/* Pins the card once its bottom reaches the bottom of the screen, or
           at the top. The card's height (`--hero-h`) is measured by
           placeHeroPhoto */}
@@ -304,7 +338,7 @@ export function Hero({ copy }: { copy: HeroCopy }) {
         <motion.div
           ref={card}
           data-hero-card
-          className="relative isolate flex min-h-svh items-start overflow-hidden text-white sm:landscape:items-center"
+          className="hero-shrink relative isolate flex min-h-svh items-start overflow-hidden text-white sm:landscape:items-center"
           style={
             reduceMotion
               ? {
@@ -600,14 +634,17 @@ function useStartShrunkAfterNavigation(
   }, [section, pin, card, screen, pinTop, pinned]);
 }
 
-/** Pins a card taller than the screen at the top, or back at the bottom. */
+/**
+ * Pins a card taller than the screen at the top, or back at the bottom. Only
+ * with the text beside Rufus does it then shrink around its top (`pinTop`).
+ */
 function setPinSide(
   section: HTMLElement,
   pinTop: MotionValue<number>,
   top: boolean
 ) {
   section.toggleAttribute('data-pin-top', top);
-  pinTop.set(top ? 1 : 0);
+  pinTop.set(top && window.matchMedia(TEXT_BESIDE).matches ? 1 : 0);
 }
 
 /**
@@ -619,13 +656,18 @@ function setPinSide(
  * it pins at the top. With the text beside him (short landscape screens) the
  * text would end up under the header, so it always pins at the top.
  *
- * It switches to the top once the card has shrunk, on the next wheel event
- * or key press, or as a new touch starts: the switch moves the page below up
- * (`--card-extra`) and the scroll with it, which would cut off a touch
- * swipe's momentum. On screen nothing moves: the shrunk card is the same at
- * either side. Back at the top of the page, with the card grown
- * full, it switches back to the bottom, which only changes the page out of
- * view. A card that fits the screen pins the same at either side.
+ * It switches to the top as soon as the card has shrunk on the way down,
+ * whatever moves the page (a finger, momentum, the status bar's scroll to
+ * the top). With the text below his chest the card shrinks around its bottom
+ * stretch at either side and the page below stays put (no `--card-extra`),
+ * so once it has shrunk the switch changes nothing on screen and needs no
+ * scroll: an earlier version moved the page and had to wait for it to rest,
+ * which a flick and a tap on the status bar never gave it, so the card grew
+ * back pinned at the bottom. Pinned at the top it leaves a little more room
+ * above (the room it would leave below), as it comes down. Back at the top
+ * of the page, with the card grown full, it switches back to the bottom,
+ * which only changes the page out of view. A card that fits the screen pins
+ * the same at either side.
  */
 function usePinSide(
   section: RefObject<HTMLElement | null>,
@@ -645,13 +687,14 @@ function usePinSide(
 
     const atTop = () => hero.hasAttribute('data-pin-top');
     const tall = () => root.offsetHeight > firstScreen.offsetHeight + 1;
-    // Keeps what follows the hero in place on screen
+    // Keeps what follows the hero in place on screen, where it moves (with
+    // the text beside Rufus)
     const pinAtTop = (top: boolean) => {
       const next = hero.nextElementSibling;
       const before = next?.getBoundingClientRect().top ?? 0;
       setPinSide(hero, pinTop, top);
       const after = next?.getBoundingClientRect().top ?? 0;
-      window.scrollBy(0, after - before);
+      if (Math.abs(after - before) > 0.5) window.scrollBy(0, after - before);
     };
 
     const fit = () => {
@@ -659,6 +702,9 @@ function usePinSide(
         if (atTop()) pinAtTop(false);
       } else if (textBeside.matches && !atTop()) {
         pinAtTop(true);
+      } else if (atTop()) {
+        // Turned, the text may have moved beside him or below his chest
+        setPinSide(hero, pinTop, true);
       }
     };
     const toTop = () => {
@@ -672,8 +718,9 @@ function usePinSide(
       if (window.scrollY <= top + 1) setPinSide(hero, pinTop, false);
     };
 
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (!isEditable(event.target)) toTop();
+    const onScroll = () => {
+      toBottom();
+      toTop();
     };
 
     fit();
@@ -682,24 +729,11 @@ function usePinSide(
     observer.observe(root);
     observer.observe(firstScreen);
     textBeside.addEventListener('change', fit);
-    // Capturing, so the switch comes before the hero's other handlers
-    // A wheel's or trackpad's momentum comes as wheel events, which go on
-    // after the switch, so any of them may switch; a touch swipe's momentum
-    // would stop, so only a new touch does
-    window.addEventListener('wheel', toTop, { capture: true, passive: true });
-    window.addEventListener('keydown', onKeyDown, { capture: true });
-    window.addEventListener('touchstart', toTop, {
-      capture: true,
-      passive: true,
-    });
-    window.addEventListener('scroll', toBottom, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       observer.disconnect();
       textBeside.removeEventListener('change', fit);
-      window.removeEventListener('wheel', toTop, { capture: true });
-      window.removeEventListener('keydown', onKeyDown, { capture: true });
-      window.removeEventListener('touchstart', toTop, { capture: true });
-      window.removeEventListener('scroll', toBottom);
+      window.removeEventListener('scroll', onScroll);
     };
   }, [section, pin, card, screen, pinTop, pinned]);
 }
@@ -795,17 +829,19 @@ function useSnapOutOfShrink(
  * Coming back up from the page, the scroll stops where the card has just
  * shrunk (the end of the pinned stretch) instead of running on into the
  * full-screen hero. Only a new gesture there opens the hero: a wheel turn or
- * swipe after a pause, a fresh key press. A spinning wheel, a swipe's
- * momentum or a held key end at the card. A finger on the screen moves the
- * page freely, so only the momentum after it lifts stops; a dragged
- * scrollbar and the hero's own glides pass too. Without the pin (reduced
- * motion) there is no full hero to stop before.
+ * trackpad swipe after a pause, a fresh key press. A spinning wheel, a
+ * trackpad swipe's momentum or a held key end at the card. A dragged
+ * scrollbar and the hero's own glides pass, and so does touch scrolling,
+ * the momentum after the finger lifts too: the phone runs that momentum
+ * itself, nothing stops it, and putting the page back after every step
+ * made the hero flicker on iPhones. Without the pin (reduced motion) there
+ * is no full hero to stop before.
  *
  * At the card the page freezes (no overflow) until the wheel has been quiet
  * for GESTURE_GAP: only the first wheel event of a gesture can be cancelled,
- * so a swipe's momentum scrolls on, and putting the page back after every
- * step made it jump up and down for a second in Safari. Frozen, the
- * momentum can't move it.
+ * so a trackpad swipe's momentum (wheel events) scrolls on, and putting the
+ * page back after every step made it jump up and down for a second in
+ * Safari. Frozen, the momentum can't move it.
  */
 function useStopAtShrunkCard(
   pin: RefObject<HTMLElement | null>,
@@ -828,7 +864,6 @@ function useStopAtShrunkCard(
     let lastStep = 0;
     let growing = 0;
     let touching = false;
-    let touchEnded = Number.NEGATIVE_INFINITY;
     let frozen = false;
     let thawTimer = 0;
 
@@ -856,15 +891,10 @@ function useStopAtShrunkCard(
       }
       thawWhenQuiet();
     };
-    // Only scrolling the user is still driving stops: a wheel, keys or a
-    // swipe's momentum, but no finger on the screen
-    const driven = () => {
-      if (activeGlide || touching) return false;
-      const now = performance.now();
-      return (
-        now - lastInput < INPUT_WINDOW || now - touchEnded < TOUCH_MOMENTUM
-      );
-    };
+    // Only scrolling the user is still driving with a wheel, a trackpad or
+    // keys stops, not touch scrolling
+    const driven = () =>
+      !activeGlide && !touching && performance.now() - lastInput < INPUT_WINDOW;
 
     const onScroll = () => {
       const y = window.scrollY;
@@ -962,7 +992,6 @@ function useStopAtShrunkCard(
     };
     const onTouchEnd = () => {
       touching = false;
-      touchEnded = performance.now();
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -1015,6 +1044,56 @@ function isEditable(target: EventTarget | null) {
     (target.isContentEditable ||
       ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
   );
+}
+
+/**
+ * Coming back up on a touch screen, a swipe stops where the card has just
+ * shrunk, as a wheel or trackpad does (see useStopAtShrunkCard), and only a
+ * new swipe grows the hero: a snap point the swipe may not pass
+ * (`hero-snapping` on the root, see globals.css). The phone runs a swipe's
+ * momentum itself, and putting the page back after every step made the hero
+ * flicker. Only while the card pins at the top with the text below Rufus's
+ * chest, so only on the way back up.
+ *
+ * Not on iPhones and iPads (IOS), in any browser there: Safari's engine
+ * ignores `scroll-snap-stop`, and with any snap point it lets every swipe on
+ * the page coast a fifth as far, so there a swipe runs on into the hero and
+ * the snap (useSnapOutOfShrink) opens it. Without the pin (reduced motion)
+ * there is no full hero to stop before.
+ */
+function useStopSwipeAtShrunkCard(
+  section: RefObject<HTMLElement | null>,
+  pin: RefObject<HTMLElement | null>,
+  pinned: boolean
+) {
+  useEffect(() => {
+    const hero = section.current;
+    if (!hero || !pin.current || !pinned || IOS) return;
+    const root = document.documentElement;
+    const touch = window.matchMedia('(pointer: coarse)');
+    const beside = window.matchMedia(TEXT_BESIDE);
+    let snapping = false;
+
+    // The card switches sides as the page scrolls (see usePinSide)
+    const update = () => {
+      const on =
+        touch.matches && !beside.matches && hero.hasAttribute('data-pin-top');
+      if (on === snapping) return;
+      snapping = on;
+      root.classList.toggle('hero-snapping', on);
+    };
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    touch.addEventListener('change', update);
+    beside.addEventListener('change', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      touch.removeEventListener('change', update);
+      beside.removeEventListener('change', update);
+      root.classList.remove('hero-snapping');
+    };
+  }, [section, pin, pinned]);
 }
 
 /**

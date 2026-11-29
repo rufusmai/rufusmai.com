@@ -123,6 +123,94 @@
   @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
 }
 
+/*
+ * The home hero's card shrinks as the page scrolls through the pinned
+ * stretch (`--hero-pin`, see Hero), run by the browser in step with the
+ * scroll: Safari does it off the main thread since 26.4, Chrome on the
+ * compositor. Driven from script, the card only moved when the main thread
+ * got the scroll position, on iPhones about 10 times a second while the
+ * toolbar slides. The scale has an animation of its own, so it stays off the
+ * main thread; the corners (`clip-path`) can't, and round in over the first
+ * 30%. Hero measures the end scale and the radius (`--hero-end-scale`,
+ * `--hero-radius`). Browsers without scroll-driven animations get the same
+ * from script, so this condition must match SCROLL_DRIVEN in Hero.
+ */
+@keyframes hero-shrink {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: var(--hero-end-scale, 0.88);
+  }
+}
+
+@keyframes hero-round {
+  from {
+    clip-path: inset(0 round 0px);
+  }
+  30%,
+  to {
+    clip-path: inset(0 round var(--hero-radius, 32px));
+  }
+}
+
+/*
+ * Coming back up on a touch screen, a swipe stops where the card has just
+ * shrunk (the end of the pinned stretch), as a wheel or trackpad does: a snap
+ * point it may not pass (`scroll-snap-stop`), with the top of the page as the
+ * other one. The phone runs a swipe's momentum itself, and script can only
+ * put the page back after every step, which made the hero flicker. Only while
+ * Hero sets `hero-snapping` on the root (see useStopSwipeAtShrunkCard), and
+ * never on iPhones and iPads: Safari's engine ignores `scroll-snap-stop`
+ * there and lets every swipe coast a fifth as far once the page has a snap
+ * point. `.hero-stop` sits the root's scroll padding (`scroll-pt-24`) below
+ * the end of the stretch, so the page snaps to the end itself.
+ */
+.hero-stop {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + 6rem);
+  height: 1px;
+}
+
+.hero-snapping {
+  scroll-snap-type: y proximity;
+
+  .hero-snap {
+    scroll-snap-align: start;
+  }
+
+  .hero-stop {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
+
+@supports (animation-timeline: view()) and (timeline-scope: --hero-pin) {
+  /* On the hero, so the card (in the sticky wrapper) sees the stretch's timeline */
+  .hero-timeline-scope {
+    timeline-scope: --hero-pin;
+  }
+
+  /* Without the inset it would leave out the root's scroll padding (for the
+     header), and the card would shrink 96px early */
+  .hero-pin {
+    view-timeline: --hero-pin block;
+    view-timeline-inset: 0px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-shrink {
+      animation:
+        hero-shrink linear both,
+        hero-round linear both;
+      animation-duration: auto;
+      animation-timeline: --hero-pin;
+      animation-range: exit-crossing;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

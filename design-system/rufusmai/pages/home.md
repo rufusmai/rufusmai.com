@@ -94,7 +94,12 @@ Overrides `MASTER.md` for the landing page (`/de`, `/en`).
   way; a wheel, touch or key stops it, and under reduced motion it jumps. For the first 40svh of
   scrolling the hero stays pinned at the top and only shrinks into a rounded card (`radius-3xl`),
   leaving 80px above it for the header and 72px below (on phones, below `sm`, 72px above, 16px under
-  the logo, and 16px below, so it shrinks less there); a clip path rounds the corners. A hero
+  the logo, and 16px below, so it shrinks less there); a clip path rounds the corners over the first
+  30%. The browser runs the shrink as a CSS scroll-driven animation (`.hero-shrink` in globals.css,
+  on the pinned stretch's view timeline `--hero-pin`), in step with the scroll and, for the scale,
+  off the main thread (Safari 26.4+, Chrome); driven from script it only moved as often as the main
+  thread got the scroll position, on iPhones about 10 times a second while the toolbar slides.
+  Browsers without scroll-driven animations get the same from script. A hero
   taller than the screen (see Taller than the screen) with the text beside Rufus (short landscape
   screens) always pins at the top, so the text stays below the header: it shrinks over the first
   40svh into a card that runs on below the screen. With the text below his chest (phones, portrait
@@ -103,13 +108,16 @@ Overrides `MASTER.md` for the landing page (`/de`, `/en`).
   bottom of the screen; there it pins and shrinks whole, into a card that runs on above the screen
   (its top under the header, nothing cut off). On the way back up the whole card comes down
   shrunk and only grows back once its top, with Rufus's head, sits below the header: there it pins
-  at the top (`data-pin-top` on the hero) and grows over the first 40svh. A shrunk whole card is
-  shorter than the shrunk stretch leaves room for, so pinned at the top the page below moves up by
-  the rest (`--card-extra`, a negative bottom margin on the hero) and the gap stays the same. The
-  switch to the top waits until the card has shrunk, then comes with the next wheel event or key
-  press, or as a new touch starts (a touch swipe's momentum would stop; a wheel's or trackpad's
-  comes as wheel events and goes on), and moves the scroll with the page, so nothing moves on
-  screen; back at the top of the page it switches back. The header doesn't move: it sits in its place below the
+  at the top (`data-pin-top` on the hero) and grows over the first 40svh. At either side it shrinks
+  around the same point of its bottom stretch, so pinned at the top it leaves a little more room
+  above it (on a 402×714 iPhone 94px instead of 72px, as it comes down) and the page below stays
+  where it is. So once the card has shrunk on the way down the switch to the top changes nothing on
+  screen and comes at once, whatever moves the page: a finger, momentum or a tap on the status bar
+  (an earlier version moved the page below and had to wait for the scroll to rest, which a flick
+  followed by a tap on the status bar never gave it, so the card grew back pinned at the bottom).
+  Back at the top of the page it switches back. With the text beside Rufus, always pinned at the top,
+  a shrunk whole card is shorter than the shrunk stretch leaves room for, so the page below moves up
+  by the rest (`--card-extra`, a negative bottom margin on the hero) and the gap stays the same. The header doesn't move: it sits in its place below the
   hero, which covers it at first and uncovers it as it shrinks. Once the hero has shrunk
   (`data-hero-passed` on the root element) or the header holds the keyboard focus (`:focus-visible`: a header link clicked with the mouse keeps the focus after the navigation and when the browser tab comes back, and must not count), the header is back
   on top and the page scrolls on under it. Until the page actually runs under it (`data-hero-under`,
@@ -125,8 +133,9 @@ Overrides `MASTER.md` for the landing page (`/de`, `/en`).
   the browser's own smooth scroll, which any scrolling stops: driven from script frame by frame, it
   fought the scrolling Safari does on its own thread, and the hero flickered back and forth when
   scrolling slowly. Coming back up from the page, scrolling stops at the shrunk card (the end of
-  the pinned stretch): a spinning wheel, a swipe's momentum or a held key end there, and only a new
-  gesture (a wheel turn or swipe after a 250ms pause, a fresh key press) grows the hero back. At the
+  the pinned stretch): a spinning wheel, a trackpad swipe's momentum or a held key end there, and
+  only a new gesture (a wheel turn or swipe after a 250ms pause, a fresh key press) grows the hero
+  back. On touch screens a snap point does it instead (`hero-snapping` on the root, while the card pins at the top with the text below Rufus's chest, so only on the way back up): the end of the pinned stretch, which a swipe may not pass (`scroll-snap-stop: always`), and the top of the page. The phone runs a swipe's momentum itself, and putting the page back after every step made the hero flicker. Not on iPhones and iPads, in any browser there (detected by `-webkit-touch-callout`): Safari's engine ignores `scroll-snap-stop` and lets every swipe on the page coast a fifth as far once it has a snap point, so there a swipe runs on into the hero, which the snap then opens. At the
   card the page freezes (`overflow: hidden`, with a stable scrollbar gutter) until the wheel has been
   quiet for 250ms: only a gesture's first wheel event can be cancelled, so the momentum scrolls on,
   and putting the page back after every step made it jump up and down for a second in Safari.
