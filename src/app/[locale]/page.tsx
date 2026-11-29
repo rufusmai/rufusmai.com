@@ -114,9 +114,27 @@ export default function HomePage({ params }: LocaleParams) {
             eyebrow: t('hero.eyebrow'),
             name: profile.name,
             title: t('hero.title'),
-            lead: t('hero.lead'),
-            ctaConsulting: t('hero.ctaConsulting'),
-            ctaLabs: t('hero.ctaLabs'),
+            education: {
+              lmu: {
+                degree: t('hero.education.lmu.degree'),
+                year: t('hero.education.lmu.year'),
+                school: t('hero.education.lmu.school'),
+              },
+              uhh: {
+                degree: t('hero.education.uhh.degree'),
+                year: t('hero.education.uhh.year'),
+                school: t('hero.education.uhh.school'),
+              },
+            },
+            experience: {
+              label: t('hero.experience.label'),
+              since: t('hero.experience.since', {
+                since: profile.engineeringSince,
+              }),
+            },
+            photoAlt: t('hero.photoAlt'),
+            ctaProjects: t('hero.ctaProjects'),
+            ctaLogin: t('hero.ctaLogin'),
             ctaContact: t('hero.ctaContact'),
             scroll: t('hero.scroll'),
           }}
@@ -232,7 +250,8 @@ function LabsProjects({ locale }: { locale: Locale }) {
   const tCommon = useTranslations('common');
 
   return (
-    <Section className="bg-muted/40">
+    // The hero's "View projects" glides here
+    <Section id="projects" className="scroll-mt-16 bg-muted/40">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <SectionHeader
           eyebrow={t('eyebrow')}

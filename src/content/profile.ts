@@ -1,3 +1,8 @@
+import heroBackdrop from '@/assets/hero/hero-backdrop.webp';
+import heroBackdropLg from '@/assets/hero/hero-backdrop-blur-lg.webp';
+import heroBackdropMd from '@/assets/hero/hero-backdrop-blur-md.webp';
+import heroBackdropSm from '@/assets/hero/hero-backdrop-blur-sm.webp';
+import heroBackdropInfo from '@/assets/hero/hero-photo.json';
 import portrait from '@/assets/rufus-maiwald.jpg';
 
 import type { Localized, TimelineEntry } from './types';
@@ -8,10 +13,41 @@ export const profile = {
   portrait,
   location: { de: 'Hamburg', en: 'Hamburg, Germany' } satisfies Localized,
   freelanceSince: 2020,
+  /** Writing software since then, before freelancing (the home hero). */
+  engineeringSince: 2016,
   links: {
     linkedin: 'https://www.linkedin.com/in/rufus-maiwald/',
     github: 'https://github.com/rufusmai',
   },
+} as const;
+
+/**
+ * The photo behind the home hero, extended on both sides and above by
+ * `yarn hero:extend`, then cut sharp around Rufus and wider in three blur
+ * steps by `yarn hero:assets`. Fractions are of the photo's height
+ * (`headTop`, `top`) or width (the rest).
+ */
+export const heroPhoto = {
+  /** The photo with the landscape around it, as far as it shows sharp. */
+  src: heroBackdrop,
+  /** Wider cuts of the landscape, softer and softer. */
+  blur: { sm: heroBackdropSm, md: heroBackdropMd, lg: heroBackdropLg },
+  /** How far `src` and each blur cut reach past the photo on both sides. */
+  reach: heroBackdropInfo.reach,
+  /** The landscape above the photo, in all cuts. */
+  top: heroBackdropInfo.top,
+  /** Width over height of the photo itself. */
+  aspect: heroBackdropInfo.aspect,
+  /** Fills the hero above the cuts. */
+  sky: heroBackdropInfo.sky,
+  /** A tiny copy of the softest cut (data URL), shown until the cuts load. */
+  placeholder: heroBackdropInfo.placeholder,
+  /** Top of the hair, which sits just above the hero headline. */
+  headTop: 0.335,
+  /** The middle of Rufus, which is centred in the space beside the text. */
+  personCenter: 0.49,
+  /** His left edge (his right arm); the veil fades out just past the gap to it. */
+  personLeft: 0.3,
 } as const;
 
 /** From LinkedIn, most recent first. */

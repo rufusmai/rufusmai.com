@@ -15,8 +15,6 @@ type Point = { x: number; y: number };
 interface Geometry {
   total: number;
   samples: { length: number; y: number }[];
-  /** Sample index where the hero part of the path ends. */
-  heroEndIndex: number;
 }
 
 const EASE_IN_OUT = [0.65, 0, 0.35, 1] as const;
@@ -28,14 +26,11 @@ const READING_LINE = 0.6;
 const SAMPLE_STEP = 6;
 /** Radius of the rounded corners between margin runs and crossings. */
 const CORNER_RADIUS = 140;
-/** Radius of the arc turning over the apex into the run down. */
-const TURN_RADIUS = 60;
-/** The flattest angle the climb reaches the turn at, in degrees. */
-const MIN_CLIMB = 60;
-/** The climb leaves the runway this far (a fraction of its length) early. */
-const LIFT_OFF = 0.6;
-/** How quickly the climb straightens out towards the turn. */
-const CLIMB_HANDLE = 0.4;
+/**
+ * A sideways step narrower than this is straightened out: rounded with so
+ * little room, it would show as a kink.
+ */
+const MIN_STEP = 48;
 /** The Maikäfer in the icon flies towards its top right. */
 const ICON_HEADING = -45;
 /** Over this distance before the end the beetle turns upright to land. */
@@ -43,8 +38,6 @@ const LANDING_DISTANCE = 160;
 const BEETLE_SIZE = 36;
 /** Rings pulse out from the landing point once the beetle has landed. */
 const PAD_SIZE = 56;
-/** Space the take-off keeps from the hero text. */
-const TEXT_CLEARANCE = 40;
 /** The path needs side margins next to the content, so wide screens only. */
 const MEDIA_QUERY = '(min-width: 1280px)';
 
@@ -55,13 +48,10 @@ const MEDIA_QUERY = '(min-width: 1280px)';
  * Children mark waypoints with `data-flight="x,y;x,y"`: points as fractions of
  * the element's box, connected in document order. Instead of a fraction, `x`
  * can be `L` or `R` for the middle of the left or right margin beside the page
- * content (the first `.container`). The first element is the hero with two
- * points, the take-off and the apex: from the take-off a runway leads below
- * the hero text, then the path sweeps up past the text's right side, steeper
- * and steeper, and turns over in one arc, as high as the apex, into the run
- * down at the apex `x`; that part draws in on load. The text lines are the children of
- * `[data-flight-avoid]`. The rest of the path runs straight from waypoint to
- * waypoint with rounded corners.
+ * content (the first `.container`). The path runs straight from waypoint to
+ * waypoint with rounded corners; on the home page it starts below the hero,
+ * so the line comes out from under the photo. If the reading line is already
+ * past the start on load, the path draws in up to it.
  */
 export function FlightPath({ children }: { children: React.ReactNode }) {
   const maskId = useId();
@@ -72,6 +62,9 @@ export function FlightPath({ children }: { children: React.ReactNode }) {
   const beetle = useRef<HTMLDivElement>(null);
   const pad = useRef<HTMLDivElement>(null);
   const landed = useRef(false);
+  /** The last painted length and the way the beetle faces (1 forwards). */
+  const lastLength = useRef(0);
+  const facing = useRef(1);
   const geometry = useRef<Geometry | null>(null);
   const introState = useRef<'waiting' | 'running' | 'done'>('waiting');
   const reduceMotion = useReducedMotion() ?? false;
@@ -86,6 +79,11 @@ export function FlightPath({ children }: { children: React.ReactNode }) {
     const g = geometry.current;
     if (!g || !trail.current || !reveal.current || !beetle.current) return;
     const at = Math.min(g.total, Math.max(0, length));
+    // Scrolling back up, the beetle turns round and flies back along the path
+    if (Math.abs(at - lastLength.current) > 0.5) {
+      facing.current = at < lastLength.current ? -1 : 1;
+    }
+    lastLength.current = at;
 
     reveal.current.style.strokeDashoffset = String(g.total - at);
 
@@ -94,9 +92,10 @@ export function FlightPath({ children }: { children: React.ReactNode }) {
     let rotation =
       (Math.atan2(tip.y - behind.y, tip.x - behind.x) * 180) / Math.PI -
       ICON_HEADING;
+    if (facing.current < 0) rotation += 180;
     rotation = ((rotation + 540) % 360) - 180;
     const toLanding = g.total - at;
-    if (toLanding < LANDING_DISTANCE) {
+    if (toLanding < LANDING_DISTANCE && facing.current > 0) {
       rotation *= toLanding / LANDING_DISTANCE;
     }
 
@@ -111,7 +110,7 @@ export function FlightPath({ children }: { children: React.ReactNode }) {
     }px) rotate(${rotation}deg)`;
   }, []);
 
-  /** Path length up to the reading line; the hero part is always included. */
+  /** Path length up to the reading line. */
   const lengthAtReadingLine = useCallback(() => {
     const g = geometry.current;
     const root = container.current;
@@ -119,8 +118,8 @@ export function FlightPath({ children }: { children: React.ReactNode }) {
     if (reduceMotion) return g.total;
     const line =
       window.innerHeight * READING_LINE - root.getBoundingClientRect().top;
-    let length = g.samples[g.heroEndIndex].length;
-    for (let i = g.heroEndIndex; i < g.samples.length; i++) {
+    let length = 0;
+    for (let i = 0; i < g.samples.length; i++) {
       if (g.samples[i].y > line) return length;
       length = g.samples[i].length;
     }
@@ -180,15 +179,12 @@ export function FlightPath({ children }: { children: React.ReactNode }) {
         })
       );
     });
-    const [[start, apex] = [], ...rest] = groups;
-    const runs = rest.flat();
-    if (!start || !apex || runs.length === 0) return;
+    const [start, ...runs] = straighten(groups.flat());
+    if (!start || runs.length === 0) return;
 
-    const takeOff = toTakeOff(start, apex, textBoxes(root, box));
-    // The hero part ends once the path has turned down at the apex
-    const heroEnd = takeOff.end;
     const path =
-      takeOff.path + toRoundedRuns([heroEnd, ...runs], CORNER_RADIUS);
+      `M ${start.x} ${start.y}` +
+      toRoundedRuns([start, ...runs], CORNER_RADIUS);
     svg.current.setAttribute('width', String(box.width));
     svg.current.setAttribute('height', String(box.height));
     svg.current.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
@@ -203,20 +199,12 @@ export function FlightPath({ children }: { children: React.ReactNode }) {
 
     const total = trail.current.getTotalLength();
     const samples: Geometry['samples'] = [];
-    let heroEndIndex = 0;
-    let closest = Infinity;
     for (let length = 0; length <= total; length += SAMPLE_STEP) {
-      const point = trail.current.getPointAtLength(length);
-      const distance = Math.hypot(point.x - heroEnd.x, point.y - heroEnd.y);
-      if (distance < closest) {
-        closest = distance;
-        heroEndIndex = samples.length;
-      }
-      samples.push({ length, y: point.y });
+      samples.push({ length, y: trail.current.getPointAtLength(length).y });
     }
 
     reveal.current.style.strokeDasharray = `${total} ${total}`;
-    geometry.current = { total, samples, heroEndIndex };
+    geometry.current = { total, samples };
 
     if (introState.current === 'waiting') {
       startIntro();
@@ -386,169 +374,33 @@ function createFollower(onUpdate: (value: number) => void): Follower {
   };
 }
 
-type Box = { left: number; top: number; right: number; bottom: number };
-
-/** A circular arc. Angles are in radians and grow clockwise on screen. */
-interface Arc {
-  center: Point;
-  radius: number;
-  from: number;
-  to: number;
-}
-
-/**
- * The hero text lines (the children of the first `[data-flight-avoid]`),
- * relative to the box.
- */
-function textBoxes(root: HTMLElement, box: DOMRect): Box[] {
-  const text = root.querySelector('[data-flight-avoid]');
-  return Array.from(text?.children ?? [], (line) => {
-    const rect = line.getBoundingClientRect();
-    return {
-      left: rect.left - box.left,
-      top: rect.top - box.top,
-      right: rect.right - box.left,
-      bottom: rect.bottom - box.top,
-    };
-  });
-}
-
-/**
- * The hero part: a runway from the take-off point below the text, a climb
- * that sweeps up past the right side of the text, steeper and steeper, and an
- * arc turning over the top into the run down at the apex `x`. The climb meets
- * the arc as flat as the room beside the text allows.
- */
-function toTakeOff(start: Point, apex: Point, text: Box[]) {
-  const runwayY = Math.max(
-    start.y,
-    ...text.map((line) => line.bottom + TEXT_CLEARANCE)
-  );
-  // A steeper climb passes further right of the text; without room beside it,
-  // the path climbs straight up
-  let climb = toClimb(start.x, runwayY, apex, 90);
-  for (let angle = MIN_CLIMB; angle < 90; angle += 2) {
-    const candidate = toClimb(start.x, runwayY, apex, angle);
-    if (clearsText(candidate, text)) {
-      climb = candidate;
-      break;
-    }
-  }
-  const [from, ...controls] = climb.sweep;
-  return {
-    path:
-      `M ${start.x} ${runwayY} L ${from.x} ${from.y}` +
-      ` C ${controls.map((point) => `${point.x} ${point.y}`).join(' ')}` +
-      toSvgArc(climb.turn),
-    end: arcPoint(climb.turn, climb.turn.to),
-  };
-}
-
-type Climb = ReturnType<typeof toClimb>;
-
-/**
- * A climb that reaches the turn-over arc at `angle` degrees. The arc turns
- * over a circle whose top is at the apex height and whose right side is on
- * the run down at the apex `x`. The climb is a cubic Bézier curve rounding
- * the corner between the runway and a straight line into the arc: it lifts
- * off the runway gently and straightens out as it meets the arc, so both
- * joins are smooth.
- */
-function toClimb(startX: number, runwayY: number, apex: Point, angle: number) {
-  const heading = (-angle * Math.PI) / 180;
-  const turn: Arc = {
-    center: { x: apex.x - TURN_RADIUS, y: apex.y + TURN_RADIUS },
-    radius: TURN_RADIUS,
-    from: heading - Math.PI / 2,
-    to: 0,
-  };
-  const join = arcPoint(turn, turn.from);
-  const length = (runwayY - join.y) / Math.sin(-heading);
-  const corner = { x: join.x - length * Math.cos(heading), y: runwayY };
-  const sweep = [
-    { x: Math.max(startX, corner.x - LIFT_OFF * length), y: runwayY },
-    corner,
-    {
-      x: corner.x + CLIMB_HANDLE * (join.x - corner.x),
-      y: corner.y + CLIMB_HANDLE * (join.y - corner.y),
-    },
-    join,
-  ];
-  return { sweep, turn };
-}
-
-/** Whether the climb keeps its clearance from every text line. */
-function clearsText(climb: Climb, text: Box[]) {
-  const points = [...bezierPoints(climb.sweep), ...arcPoints(climb.turn)];
-  return points.every((point) =>
-    text.every(
-      (line) =>
-        Math.hypot(
-          Math.max(line.left - point.x, 0, point.x - line.right),
-          Math.max(line.top - point.y, 0, point.y - line.bottom)
-        ) >= TEXT_CLEARANCE
-    )
-  );
-}
-
-/** Points along a cubic Bézier curve, at most `SAMPLE_STEP` apart. */
-function bezierPoints([p0, p1, p2, p3]: Point[]) {
-  // The curve is never longer than its control polygon
-  const polygon =
-    Math.hypot(p1.x - p0.x, p1.y - p0.y) +
-    Math.hypot(p2.x - p1.x, p2.y - p1.y) +
-    Math.hypot(p3.x - p2.x, p3.y - p2.y);
-  const steps = Math.ceil(polygon / SAMPLE_STEP);
-  return Array.from({ length: steps + 1 }, (_, i) => {
-    const t = i / steps;
-    const u = 1 - t;
-    const weights = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
-    return {
-      x:
-        weights[0] * p0.x +
-        weights[1] * p1.x +
-        weights[2] * p2.x +
-        weights[3] * p3.x,
-      y:
-        weights[0] * p0.y +
-        weights[1] * p1.y +
-        weights[2] * p2.y +
-        weights[3] * p3.y,
-    };
-  });
-}
-
-function arcPoint(arc: Arc, angle: number): Point {
-  return {
-    x: arc.center.x + arc.radius * Math.cos(angle),
-    y: arc.center.y + arc.radius * Math.sin(angle),
-  };
-}
-
-function arcPoints(arc: Arc) {
-  const sweep = arc.to - arc.from;
-  const steps = Math.ceil((Math.abs(sweep) * arc.radius) / SAMPLE_STEP);
-  return Array.from({ length: steps + 1 }, (_, i) =>
-    arcPoint(arc, arc.from + (sweep * i) / steps)
-  );
-}
-
-/** A line to the start of the arc, then the arc itself. */
-function toSvgArc(arc: Arc) {
-  const from = arcPoint(arc, arc.from);
-  const to = arcPoint(arc, arc.to);
-  const large = Math.abs(arc.to - arc.from) > Math.PI ? 1 : 0;
-  const clockwise = arc.to > arc.from ? 1 : 0;
-  return (
-    ` L ${from.x} ${from.y}` +
-    ` A ${arc.radius} ${arc.radius} 0 ${large} ${clockwise} ${to.x} ${to.y}`
-  );
-}
-
 /**
  * Straight segments through the points (starting where the path currently
  * is), with every corner rounded by a circular arc of up to `radius`.
  */
+/**
+ * Removes sideways steps narrower than MIN_STEP: the run before such a step
+ * moves over onto the run after it, so the line stays straight. The hero's
+ * start, under the card near its corner, lands on the margin line this way
+ * on screens where the two are only a few pixels apart.
+ */
+function straighten(points: Point[]) {
+  const result = points.map((point) => ({ ...point }));
+  for (let i = 1; i < result.length; i++) {
+    const step = result[i].x - result[i - 1].x;
+    const sideways = Math.abs(result[i].y - result[i - 1].y) < 1;
+    if (!sideways || step === 0 || Math.abs(step) >= MIN_STEP) continue;
+    const from = result[i - 1].x;
+    for (let j = i - 1; j >= 0 && result[j].x === from; j--) {
+      result[j].x = result[i].x;
+    }
+  }
+  return result.filter(
+    (point, i) =>
+      i === 0 || point.x !== result[i - 1].x || point.y !== result[i - 1].y
+  );
+}
+
 function toRoundedRuns(points: Point[], radius: number) {
   let path = '';
   for (let i = 1; i < points.length; i++) {
