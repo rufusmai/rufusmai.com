@@ -197,6 +197,12 @@ export function PrivacyDe() {
           ein E-Mail-Versanddienstleister
         </li>
       </ul>
+      <p>
+        Für anonyme Besuchsstatistiken nutzt Pounce dieselbe Umami-Instanz wie
+        rufusmai.com, siehe <a href="#rufusmai-com">Abschnitt 5</a>.
+        Einladungscodes und Links zum Zurücksetzen des Passworts werden vorher
+        aus den erfassten Adressen entfernt.
+      </p>
 
       <h2 id="zeig-li">9. zeig.li</h2>
       <p>
@@ -475,6 +481,11 @@ export function PrivacyEn() {
           delivery provider
         </li>
       </ul>
+      <p>
+        For anonymous visitor statistics Pounce uses the same Umami instance as
+        rufusmai.com, see <a href="#rufusmai-com">section 5</a>. Invite codes
+        and password reset links are removed from the recorded addresses first.
+      </p>
 
       <h2 id="zeig-li">9. zeig.li</h2>
       <p>
