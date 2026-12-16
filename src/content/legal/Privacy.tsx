@@ -361,16 +361,19 @@ export function PrivacyDe() {
       </p>
       <h3>Teilen in der Galerie</h3>
       <p>
-        In die Galerie kommt ein Sticker nur, wenn Sie angemeldet auf seiner
-        Seite „In der Galerie teilen“ wählen. Gespeichert wird dazu nur der
-        Zeitpunkt; in der Galerie steht nicht, wer einen Sticker geteilt hat.
-        Wie oft und wie kürzlich ein Sticker geteilt wurde, bestimmt seine
-        Position. Auf seiner Seite können Sie ihn jederzeit wieder herausnehmen.
-        Rechtsgrundlage ist auch hier Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO).
-        Ein Sticker kann trotzdem eine Person zeigen. Zeigt er Sie oder
-        widersprechen Sie seiner Veröffentlichung, entferne ich ihn: Wählen Sie
-        ihn in der Galerie aus und tippen Sie auf „Melden“, oder schreiben Sie
-        mir an <EmailLink />.
+        In die Galerie kommt ein Sticker nur, wenn Sie es so entscheiden:
+        angemeldet für einen einzelnen Sticker oder mit der Einstellung „Neue
+        Sticker automatisch in der Galerie teilen“, die Sie beim Verknüpfen
+        wählen und jederzeit ändern können. Gespeichert werden dazu diese
+        Einstellung, wann Sie die Regeln bestätigt haben und wann ein Sticker
+        geteilt wurde; in der Galerie steht nicht, wer einen Sticker geteilt
+        hat. Wie oft und wie kürzlich ein Sticker geteilt wurde, bestimmt seine
+        Position. Unter „Meine Sticker“ können Sie ihn jederzeit wieder
+        herausnehmen. Rechtsgrundlage ist auch hier Ihre Anfrage (Art. 6 Abs. 1
+        lit. b DSGVO). Ein Sticker kann trotzdem eine Person zeigen. Zeigt er
+        Sie oder widersprechen Sie seiner Veröffentlichung, entferne ich ihn:
+        Wählen Sie ihn in der Galerie aus und tippen Sie auf „Melden“, oder
+        schreiben Sie mir an <EmailLink />.
       </p>
       <p>Eingesetzte Dienstleister:</p>
       <ul>
@@ -742,15 +745,18 @@ export function PrivacyEn() {
       </p>
       <h3>Sharing in the gallery</h3>
       <p>
-        A sticker only appears in the gallery if you choose “In der Galerie
-        teilen” (share in the gallery) on its page while signed in. Only the
-        time of that choice is stored; the gallery does not say who shared a
+        A sticker only appears in the gallery if you decide so: for a single
+        sticker while signed in, or with the setting “Neue Sticker automatisch
+        in der Galerie teilen” (share new stickers in the gallery
+        automatically), which you choose when linking and can change at any
+        time. For this I store that setting, when you confirmed the rules and
+        when a sticker was shared; the gallery does not say who shared a
         sticker. How often and how recently a sticker was shared determines its
-        position. You can take it out again on its page at any time. The legal
-        basis is again your request (Art. 6 (1) (b) GDPR). A sticker may still
-        show a person. If it shows you or you object to it being published, I
-        remove it: select it in the gallery and tap “Melden” (report), or write
-        to me at <EmailLink />.
+        position. You can take it out again under “Meine Sticker” at any time.
+        The legal basis is again your request (Art. 6 (1) (b) GDPR). A sticker
+        may still show a person. If it shows you or you object to it being
+        published, I remove it: select it in the gallery and tap “Melden”
+        (report), or write to me at <EmailLink />.
       </p>
       <p>Service providers:</p>
       <ul>
