@@ -468,7 +468,7 @@ export function PrivacyDe() {
           virtuelle Server wie bei Pounce (Rechenzentrum in Frankfurt)
         </li>
         <li>
-          Stichwort-Vorschläge: ein KI-Dienstleister mit Sitz in Irland, der die
+          Stichwort-Vorschläge: ein KI-Dienstleister mit Sitz in der EU, der die
           Daten auch in den USA verarbeitet
         </li>
       </ul>
@@ -927,7 +927,7 @@ export function PrivacyEn() {
           as for Pounce (data centre in Frankfurt)
         </li>
         <li>
-          Label suggestions: an AI provider based in Ireland that also processes
+          Label suggestions: an AI provider based in the EU that also processes
           the data in the USA
         </li>
       </ul>
