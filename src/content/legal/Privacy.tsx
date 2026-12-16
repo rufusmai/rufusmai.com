@@ -402,12 +402,41 @@ export function PrivacyDe() {
         DSGVO).
       </p>
       <p>
-        Die Suche durchsucht nur die Stichwörter geteilter Sticker. Ihre
-        Suchbegriffe stehen in der Adresse der Seite und damit in den
-        Server-Logfiles aus Abschnitt 3. Damit dieselbe Suche schneller geht,
-        speichert der Hosting-Dienstleister Suchbegriffe und Ergebnis bis zu
-        sechs Stunden zwischen, ohne Bezug zu der Person, die gesucht hat (Art.
-        6 Abs. 1 lit. f DSGVO). Darüber hinaus speichere ich Suchbegriffe nicht.
+        Die Suche durchsucht nur die Stichwörter geteilter Sticker und die
+        Vorschläge dazu (siehe unten). Ihre Suchbegriffe stehen in der Adresse
+        der Seite und damit in den Server-Logfiles aus Abschnitt 3. Damit
+        dieselbe Suche schneller geht, speichert der Hosting-Dienstleister
+        Suchbegriffe und Ergebnis bis zu sechs Stunden zwischen, ohne Bezug zu
+        der Person, die gesucht hat (Art. 6 Abs. 1 lit. f DSGVO). Darüber hinaus
+        speichere ich Suchbegriffe nicht.
+      </p>
+      <h3>Stichwort-Vorschläge per KI</h3>
+      <p>
+        Damit sich Sticker in der Galerie finden lassen und Sie ein Stichwort
+        mit einem Tipp übernehmen können, schicke ich jeden neuen Sticker einmal
+        an einen KI-Dienstleister, auch wenn Sie ihn nicht teilen; Sticker, die
+        schon vorher eingegangen sind, kann ich nachträglich schicken. Der
+        Dienstleister erhält nur das Bild, bei animierten Stickern drei
+        Einzelbilder daraus, aber keine Kontodaten, keine TikTok-Kennungen oder
+        Namen und keine Nachrichtentexte. Er antwortet mit einem
+        Stichwort-Vorschlag und ein paar Suchwörtern, die ich beim Sticker in
+        der Datenbank speichere. Den Vorschlag sieht nur, wer den Sticker
+        geschickt hat; sein Stichwort wird er erst, wenn er ihn übernimmt.
+        Vorschlag und Suchwörter zeigt die Galerie nirgends an, ihre Suche
+        findet geteilte Sticker aber auch darüber.
+      </p>
+      <p>
+        Zeigt ein Sticker einen Menschen, soll das Modell nur beschreiben, was
+        zu sehen ist, etwa „Mann lacht“: Es ist angewiesen, niemanden am Gesicht
+        zu erkennen und keine Namen echter Personen zu nennen. Ich nutze es
+        nicht, um Personen zu identifizieren. Nach seinen Bedingungen verwendet
+        der Dienstleister die Bilder nicht zum Training seiner Modelle; er
+        bewahrt die Anfragen bis zu 30 Tage auf, um Missbrauch zu erkennen, und
+        löscht sie dann, soweit er sie nicht gesetzlich länger aufbewahren muss.
+        Rechtsgrundlage ist mein berechtigtes Interesse, die Sticker auffindbar
+        zu machen und Ihnen passende Stichwörter vorzuschlagen (Art. 6 Abs. 1
+        lit. f DSGVO). Vorschlag und Suchwörter gehören zum Sticker, nicht zu
+        Ihrem Konto. Nach einer Meldung oder auf Ihren Wunsch lösche ich sie.
       </p>
       <h3>Eigene Pakete</h3>
       <p>
@@ -438,20 +467,25 @@ export function PrivacyDe() {
           Lesen des Postfachs und Umwandlung der Bilder: derselbe eigene
           virtuelle Server wie bei Pounce (Rechenzentrum in Frankfurt)
         </li>
+        <li>
+          Stichwort-Vorschläge: ein KI-Dienstleister mit Sitz in Irland, der die
+          Daten auch in den USA verarbeitet
+        </li>
       </ul>
 
       <h2>11. Übermittlung in Drittländer</h2>
       <p>
         Einige der genannten Dienstleister haben ihren Sitz oder ihre
-        Muttergesellschaft außerhalb der EU: Hosting, der Cloud-Anbieter von
-        zeig.li, Datenbank und Dateiauslieferung von StickerPulse,
-        E-Mail-Versand und KI-Bewertung in den USA, der E-Mail-Provider in
-        Indien. Daten gehen dorthin nur auf Grundlage des
-        Angemessenheitsbeschlusses zum EU-US Data Privacy Framework, soweit der
-        Anbieter danach zertifiziert ist, und sonst auf Grundlage von
-        Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c
-        DSGVO). Eine Kopie erhalten Sie auf Anfrage. Für das Vereinigte
-        Königreich gilt ein Angemessenheitsbeschluss.
+        Muttergesellschaft außerhalb der EU oder verarbeiten Daten dort:
+        Hosting, der Cloud-Anbieter von zeig.li, Datenbank und Dateiauslieferung
+        von StickerPulse, E-Mail-Versand und KI-Bewertung in den USA, der
+        KI-Dienstleister für die Stichwort-Vorschläge von StickerPulse über
+        verbundene Unternehmen in den USA, der E-Mail-Provider in Indien. Daten
+        gehen dorthin nur auf Grundlage des Angemessenheitsbeschlusses zum EU-US
+        Data Privacy Framework, soweit der Anbieter danach zertifiziert ist, und
+        sonst auf Grundlage von Standardvertragsklauseln der EU-Kommission (Art.
+        46 Abs. 2 lit. c DSGVO). Eine Kopie erhalten Sie auf Anfrage. Für das
+        Vereinigte Königreich gilt ein Angemessenheitsbeschluss.
       </p>
       <p>
         Wählen Sie bei Pounce Telegram oder WhatsApp als Benachrichtigungskanal,
@@ -832,12 +866,37 @@ export function PrivacyEn() {
         GDPR).
       </p>
       <p>
-        The search only looks through the labels of shared stickers. Your search
-        terms are part of the page address and so appear in the server log files
-        from section 3. So that the same search is faster, the hosting provider
-        caches the search terms and the result for up to six hours, with no link
-        to the person who searched (Art. 6 (1) (f) GDPR). Beyond that, I do not
-        store search terms.
+        The search only looks through the labels of shared stickers and their
+        suggestions (see below). Your search terms are part of the page address
+        and so appear in the server log files from section 3. So that the same
+        search is faster, the hosting provider caches the search terms and the
+        result for up to six hours, with no link to the person who searched
+        (Art. 6 (1) (f) GDPR). Beyond that, I do not store search terms.
+      </p>
+      <h3>AI label suggestions</h3>
+      <p>
+        So that stickers can be found in the gallery and you can take over a
+        label with one tap, I send every new sticker once to an AI provider,
+        even if you do not share it; stickers that arrived earlier may be sent
+        later. The provider only receives the image (for animated stickers,
+        three frames from it), but no account data, no TikTok IDs or names and
+        no message texts. It replies with a suggested label and a few search
+        words, which I store with the sticker in the database. Only whoever sent
+        the sticker sees the suggestion; it only becomes their label once they
+        take it over. The gallery never displays suggestions or search words,
+        but its search also finds shared stickers by them.
+      </p>
+      <p>
+        If a sticker shows a person, the model is only meant to describe what
+        can be seen, such as “man laughing”: it is instructed not to recognise
+        anyone by their face and not to name real people. I do not use it to
+        identify people. Under its terms, the provider does not use the images
+        to train its models; it keeps the requests for up to 30 days to detect
+        abuse and then deletes them, unless the law requires it to keep them
+        longer. The legal basis is my legitimate interest in making the stickers
+        findable and suggesting suitable labels to you (Art. 6 (1) (f) GDPR).
+        Suggestions and search words belong to the sticker, not to your account.
+        After a report or at your request, I delete them.
       </p>
       <h3>Saved packs</h3>
       <p>
@@ -867,19 +926,24 @@ export function PrivacyEn() {
           Reading the inbox and converting the images: the same virtual server
           as for Pounce (data centre in Frankfurt)
         </li>
+        <li>
+          Label suggestions: an AI provider based in Ireland that also processes
+          the data in the USA
+        </li>
       </ul>
 
       <h2>11. Transfers to third countries</h2>
       <p>
         Some of the providers above are based, or have their parent company,
-        outside the EU: hosting, the cloud provider of zeig.li, StickerPulse’s
-        database and file delivery, e-mail delivery and AI rating in the USA,
-        the e-mail provider in India. Data only goes there on the basis of the
-        adequacy decision for the EU-US Data Privacy Framework, where the
-        provider is certified under it, and otherwise on the basis of the
-        European Commission’s standard contractual clauses (Art. 46 (2) (c)
-        GDPR). You can request a copy. An adequacy decision covers the United
-        Kingdom.
+        outside the EU, or process data there: hosting, the cloud provider of
+        zeig.li, StickerPulse’s database and file delivery, e-mail delivery and
+        AI rating in the USA, the AI provider for StickerPulse’s label
+        suggestions through affiliates in the USA, the e-mail provider in India.
+        Data only goes there on the basis of the adequacy decision for the EU-US
+        Data Privacy Framework, where the provider is certified under it, and
+        otherwise on the basis of the European Commission’s standard contractual
+        clauses (Art. 46 (2) (c) GDPR). You can request a copy. An adequacy
+        decision covers the United Kingdom.
       </p>
       <p>
         If you choose Telegram or WhatsApp as your Pounce notification channel,
