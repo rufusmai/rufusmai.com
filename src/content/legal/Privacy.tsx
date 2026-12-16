@@ -23,7 +23,7 @@ export function PrivacyDe() {
         <a href="#customer-portal">customer.rufusmai.com</a>,{' '}
         <a href="#pounce">pounce.rufusmai.com</a>,{' '}
         <a href="#zeig-li">zeig.li</a> und{' '}
-        <a href="#stickerpulse">stickerpulse.rufusmai.com</a>.
+        <a href="#stickerpulse">stickerpulse.app</a>.
       </p>
 
       <h2>1. Verantwortlicher</h2>
@@ -283,7 +283,7 @@ export function PrivacyDe() {
         <a href="#rufusmai-com">Abschnitt 5</a>.
       </p>
 
-      <h2 id="stickerpulse">10. stickerpulse.rufusmai.com</h2>
+      <h2 id="stickerpulse">10. stickerpulse.app</h2>
       <p>
         StickerPulse wandelt Sticker, die man dem TikTok-Konto @stickerpulseapp
         per Nachricht schickt, in Dateien für WhatsApp und andere Messenger um.
@@ -429,7 +429,7 @@ export function PrivacyEn() {
         <a href="#customer-portal">customer.rufusmai.com</a>,{' '}
         <a href="#pounce">pounce.rufusmai.com</a>,{' '}
         <a href="#zeig-li">zeig.li</a> and{' '}
-        <a href="#stickerpulse">stickerpulse.rufusmai.com</a>.
+        <a href="#stickerpulse">stickerpulse.app</a>.
       </p>
 
       <h2>1. Controller</h2>
@@ -675,7 +675,7 @@ export function PrivacyEn() {
         <a href="#rufusmai-com">section 5</a>.
       </p>
 
-      <h2 id="stickerpulse">10. stickerpulse.rufusmai.com</h2>
+      <h2 id="stickerpulse">10. stickerpulse.app</h2>
       <p>
         StickerPulse turns stickers that people send to the TikTok account
         @stickerpulseapp by direct message into files for WhatsApp and other
