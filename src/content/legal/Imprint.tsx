@@ -39,6 +39,15 @@ export function ImprintDe() {
         sowie der Erklärung, dass Ihre Angaben nach bestem Wissen richtig sind
         (Art. 16 DSA).
       </p>
+      <p>
+        Zeigt ein Sticker auf stickerpulse.rufusmai.com rechtswidrige Inhalte
+        oder verletzt er Ihre Rechte, etwa am eigenen Bild oder als Urheberin
+        oder Urheber, wählen Sie ihn dort aus und tippen Sie auf „Melden“. Das
+        öffnet eine vorbereitete E-Mail an dieselbe Adresse. Sie können mir auch
+        direkt schreiben, mit einem Link oder Screenshot des Stickers und den
+        oben genannten Angaben. Betroffene Sticker blende ich in der Regel
+        innerhalb von 48 Stunden aus.
+      </p>
 
       <h2>Umsatzsteuer</h2>
       <p>
@@ -52,8 +61,9 @@ export function ImprintDe() {
       <h2>Geltungsbereich</h2>
       <p>
         Dieses Impressum gilt für rufusmai.com und alle Dienste unter Subdomains
-        von rufusmai.com, insbesondere demo.rufusmai.com, customer.rufusmai.com
-        und pounce.rufusmai.com, sowie für den URL-Kürzer zeig.li.
+        von rufusmai.com, insbesondere demo.rufusmai.com, customer.rufusmai.com,
+        pounce.rufusmai.com und stickerpulse.rufusmai.com, sowie für den
+        URL-Kürzer zeig.li.
       </p>
 
       <h2>Verbraucherstreitbeilegung</h2>
@@ -78,6 +88,9 @@ export function ImprintDe() {
         Die Inhalte und Werke auf diesen Seiten, einschließlich des
         rufusmai-Logos, unterliegen dem deutschen Urheberrecht. Marken und
         Inhalte der gezeigten Kundenprojekte gehören den jeweiligen Inhabern.
+        Die Sticker in der Galerie von stickerpulse.rufusmai.com haben
+        Nutzerinnen und Nutzer geteilt; die Rechte daran liegen bei ihren
+        Urheberinnen und Urhebern.
       </p>
     </>
   );
@@ -119,6 +132,14 @@ export function ImprintEn() {
         name and e-mail address, and a statement that your information is
         accurate to the best of your knowledge (Art. 16 DSA).
       </p>
+      <p>
+        If a sticker on stickerpulse.rufusmai.com shows illegal content or
+        infringes your rights, for example to your own image or as its author,
+        select it there and tap “Melden” (report). This opens a prepared e-mail
+        to the same address. You can also write to me directly with a link to or
+        screenshot of the sticker and the information listed above. I usually
+        hide affected stickers within 48 hours.
+      </p>
 
       <h2>VAT</h2>
       <p>
@@ -132,8 +153,9 @@ export function ImprintEn() {
       <h2>Scope</h2>
       <p>
         This legal notice applies to rufusmai.com and all services on subdomains
-        of rufusmai.com, in particular demo.rufusmai.com, customer.rufusmai.com
-        and pounce.rufusmai.com, and to the URL shortener zeig.li.
+        of rufusmai.com, in particular demo.rufusmai.com, customer.rufusmai.com,
+        pounce.rufusmai.com and stickerpulse.rufusmai.com, and to the URL
+        shortener zeig.li.
       </p>
 
       <h2>Consumer dispute resolution</h2>
@@ -155,7 +177,9 @@ export function ImprintEn() {
       <p>
         The content and works on these pages, including the rufusmai logo, are
         subject to German copyright law. Brands and content of the client
-        projects shown here belong to their respective owners.
+        projects shown here belong to their respective owners. The stickers in
+        the gallery on stickerpulse.rufusmai.com were shared by its users; the
+        rights to them belong to their authors.
       </p>
     </>
   );

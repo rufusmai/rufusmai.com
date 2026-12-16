@@ -4,7 +4,7 @@ import { profile } from '@/content/profile';
 /*
  * One privacy policy for every rufusmai service. The general part applies to
  * all of them; each service has an anchored section other sites can link to:
- * #rufusmai-com, #demo, #customer-portal, #pounce and #zeig-li.
+ * #rufusmai-com, #demo, #customer-portal, #pounce, #zeig-li and #stickerpulse.
  *
  * Service providers are named by category on purpose (Art. 13 (1) (e) GDPR
  * allows it). Their names go out on request (Art. 15) and to clients in the
@@ -21,8 +21,9 @@ export function PrivacyDe() {
         einzelnen Dienste: <a href="#rufusmai-com">rufusmai.com</a>,{' '}
         <a href="#demo">demo.rufusmai.com</a>,{' '}
         <a href="#customer-portal">customer.rufusmai.com</a>,{' '}
-        <a href="#pounce">pounce.rufusmai.com</a> und{' '}
-        <a href="#zeig-li">zeig.li</a>.
+        <a href="#pounce">pounce.rufusmai.com</a>,{' '}
+        <a href="#zeig-li">zeig.li</a> und{' '}
+        <a href="#stickerpulse">stickerpulse.rufusmai.com</a>.
       </p>
 
       <h2>1. Verantwortlicher</h2>
@@ -282,12 +283,120 @@ export function PrivacyDe() {
         <a href="#rufusmai-com">Abschnitt 5</a>.
       </p>
 
-      <h2>10. Übermittlung in Drittländer</h2>
+      <h2 id="stickerpulse">10. stickerpulse.rufusmai.com</h2>
+      <p>
+        StickerPulse wandelt Sticker, die man dem TikTok-Konto @stickerpulseapp
+        per Nachricht schickt, in Dateien für WhatsApp und andere Messenger um.
+        Wer möchte, teilt seinen Sticker anschließend in einer öffentlichen
+        Galerie, aus der andere ihn herunterladen können. Für die Website gelten
+        die Angaben zu Hosting und Server-Logfiles in Abschnitt 3.
+      </p>
+      <h3>Besuch der Website</h3>
+      <p>
+        StickerPulse nutzt keine Reichweitenmessung. Cookies setzt es nur, wenn
+        Sie sich anmelden (siehe unten). Welche Sticker Sie auswählen, speichert
+        nur Ihr Browser in seinem lokalen Speicher, damit die Auswahl beim
+        Neuladen erhalten bleibt (§ 25 Abs. 2 Nr. 2 TDDDG). Sie wird nicht
+        übertragen, und auch die Download-Pakete entstehen in Ihrem Browser. Die
+        Sticker-Dateien liefert der Speicher- und Auslieferungsdienst eines
+        Cloud-Anbieters mit Sitz in den USA aus (Speicherort Frankfurt,
+        Auslieferung über ein weltweites Servernetz). Er verarbeitet dabei Ihre
+        IP-Adresse und die technischen Angaben aus Abschnitt 3,
+        Zugriffsprotokolle sind dort abgeschaltet. Rechtsgrundlage ist mein
+        berechtigtes Interesse an einer schnellen Auslieferung (Art. 6 Abs. 1
+        lit. f DSGVO).
+      </p>
+      <h3>Sticker per Nachricht</h3>
+      <p>
+        Wenn Sie @stickerpulseapp auf TikTok einen Sticker schicken oder einen
+        Kommentar mit Sticker teilen, liest ein automatisierter Dienst das
+        Postfach des Kontos in einem angemeldeten Browser auf meinem Server. Aus
+        geteilten Stickern und Kommentaren übernehme ich die Bilddatei, die
+        Kennungen von Sticker, Video und Kommentar und die Zahl der Likes. Damit
+        dieselbe Nachricht nur einmal verarbeitet wird und ich Ihre Sticker
+        Ihrem Konto zuordnen kann, speichere ich außerdem einen mit einem
+        geheimen Schlüssel gebildeten Hashwert der Unterhaltung. Ihren Namen,
+        Ihre Nutzerkennung, Nachrichten- und Kommentartexte sowie andere
+        Nachrichten speichere ich nicht; Nachrichtentexte durchsucht der Dienst
+        nur nach einem Verknüpfungscode (siehe unten). Der fertige Sticker liegt
+        unter einer zufälligen Adresse, die nirgends verlinkt ist und von
+        Suchmaschinen nicht aufgenommen wird. Rechtsgrundlage ist die
+        Bereitstellung des von Ihnen angefragten Dienstes (Art. 6 Abs. 1 lit. b
+        DSGVO). Unter „Meine Sticker“ können Sie alles selbst löschen, auf
+        Wunsch lösche ich es auch. Die Nachrichten selbst verarbeitet TikTok in
+        eigener Verantwortung.
+      </p>
+      <h3>Konto</h3>
+      <p>
+        Um Ihre Sticker unter „Meine Sticker“ zu sehen und in der Galerie zu
+        teilen, legen Sie ein Konto mit E-Mail-Adresse und Passwort an. Ich
+        speichere die E-Mail-Adresse, ob sie bestätigt ist, das Passwort nur als
+        Hashwert sowie die Zeitpunkte, zu denen das Konto angelegt und geändert
+        wurde. An die Adresse schicke ich nur einen Link zum Bestätigen und,
+        wenn Sie es anfordern, einen Link für ein neues Passwort; dafür nutze
+        ich den E-Mail-Versanddienst des genannten Cloud-Anbieters
+        (Rechenzentrum in Frankfurt). Angemeldet hält Sie ein technisch
+        notwendiges Cookie für bis zu 90 Tage (§ 25 Abs. 2 Nr. 2 TDDDG); zur
+        Sitzung speichere ich weder IP-Adresse noch Browserkennung.
+        Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Damit niemand Passwörter
+        durchprobiert, zähle ich Anmeldeversuche je IP-Adresse, aber nur als mit
+        einem geheimen Schlüssel gebildeten Hashwert, den ich nach einem Tag
+        lösche (Art. 6 Abs. 1 lit. f DSGVO, mein berechtigtes Interesse an
+        sicheren Konten).
+      </p>
+      <h3>TikTok-Konto verknüpfen</h3>
+      <p>
+        Damit Ihre Sticker in Ihrem Konto erscheinen, verknüpfen Sie es einmal
+        mit Ihrem TikTok-Konto: Die Website zeigt Ihnen einen Code, den Sie
+        @stickerpulseapp auf TikTok schicken. Der Dienst aus dem Abschnitt
+        „Sticker per Nachricht“ erkennt den Code in Ihrer Nachricht und meldet
+        der Website nur den Code und die Unterhaltung, den übrigen Text
+        speichere ich nicht. Zu Ihrem Konto speichere ich dann den Hashwert der
+        Unterhaltung und den Zeitpunkt der Verknüpfung, über Ihr TikTok-Konto
+        sonst nichts. Benutzte Codes bewahre ich 30 Tage auf, damit eine alte
+        Nachricht keinen neuen Code trifft. Rechtsgrundlage ist Art. 6 Abs. 1
+        lit. b DSGVO. Unter „Meine Sticker“ können Sie sich abmelden oder Ihr
+        Konto löschen. Dabei lösche ich auch die Verknüpfung und alle Sticker
+        aus Ihrer Unterhaltung und nehme sie aus der Galerie.
+      </p>
+      <h3>Teilen in der Galerie</h3>
+      <p>
+        In die Galerie kommt ein Sticker nur, wenn Sie angemeldet auf seiner
+        Seite „In der Galerie teilen“ wählen. Gespeichert wird dazu nur der
+        Zeitpunkt; in der Galerie steht nicht, wer einen Sticker geteilt hat.
+        Wie oft und wie kürzlich ein Sticker geteilt wurde, bestimmt seine
+        Position. Auf seiner Seite können Sie ihn jederzeit wieder herausnehmen.
+        Rechtsgrundlage ist auch hier Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO).
+        Ein Sticker kann trotzdem eine Person zeigen. Zeigt er Sie oder
+        widersprechen Sie seiner Veröffentlichung, entferne ich ihn: Wählen Sie
+        ihn in der Galerie aus und tippen Sie auf „Melden“, oder schreiben Sie
+        mir an <EmailLink />.
+      </p>
+      <p>Eingesetzte Dienstleister:</p>
+      <ul>
+        <li>Website: der oben genannte Hosting-Dienstleister</li>
+        <li>
+          Datenbank: ein Datenbank-Anbieter mit Sitz in den USA (Rechenzentrum
+          in Frankfurt)
+        </li>
+        <li>Sticker-Dateien: der genannte Speicher- und Auslieferungsdienst</li>
+        <li>
+          E-Mails zum Konto: der E-Mail-Versanddienst desselben Cloud-Anbieters
+          (Rechenzentrum in Frankfurt)
+        </li>
+        <li>
+          Lesen des Postfachs und Umwandlung der Bilder: derselbe eigene
+          virtuelle Server wie bei Pounce (Rechenzentrum in Frankfurt)
+        </li>
+      </ul>
+
+      <h2>11. Übermittlung in Drittländer</h2>
       <p>
         Einige der genannten Dienstleister haben ihren Sitz oder ihre
         Muttergesellschaft außerhalb der EU: Hosting, der Cloud-Anbieter von
-        zeig.li, E-Mail-Versand und KI-Bewertung in den USA, der E-Mail-Provider
-        in Indien. Daten gehen dorthin nur auf Grundlage des
+        zeig.li, Datenbank und Dateiauslieferung von StickerPulse,
+        E-Mail-Versand und KI-Bewertung in den USA, der E-Mail-Provider in
+        Indien. Daten gehen dorthin nur auf Grundlage des
         Angemessenheitsbeschlusses zum EU-US Data Privacy Framework, soweit der
         Anbieter danach zertifiziert ist, und sonst auf Grundlage von
         Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c
@@ -315,8 +424,9 @@ export function PrivacyEn() {
         <a href="#rufusmai-com">rufusmai.com</a>,{' '}
         <a href="#demo">demo.rufusmai.com</a>,{' '}
         <a href="#customer-portal">customer.rufusmai.com</a>,{' '}
-        <a href="#pounce">pounce.rufusmai.com</a> and{' '}
-        <a href="#zeig-li">zeig.li</a>.
+        <a href="#pounce">pounce.rufusmai.com</a>,{' '}
+        <a href="#zeig-li">zeig.li</a> and{' '}
+        <a href="#stickerpulse">stickerpulse.rufusmai.com</a>.
       </p>
 
       <h2>1. Controller</h2>
@@ -562,16 +672,115 @@ export function PrivacyEn() {
         <a href="#rufusmai-com">section 5</a>.
       </p>
 
-      <h2>10. Transfers to third countries</h2>
+      <h2 id="stickerpulse">10. stickerpulse.rufusmai.com</h2>
+      <p>
+        StickerPulse turns stickers that people send to the TikTok account
+        @stickerpulseapp by direct message into files for WhatsApp and other
+        messengers. If they like, senders can then share their sticker in a
+        public gallery, where others can download it. For the website, the
+        information on hosting and server log files in section 3 applies.
+      </p>
+      <h3>Visiting the website</h3>
+      <p>
+        StickerPulse uses no analytics. It only sets cookies when you sign in
+        (see below). The stickers you select are stored only in your browser’s
+        local storage, so the selection survives a reload (§ 25 (2) no. 2
+        TDDDG). It is not transmitted, and the download packs are built in your
+        browser too. The sticker files are delivered by the storage and delivery
+        service of a cloud provider based in the USA (stored in Frankfurt,
+        delivered through a worldwide server network). It processes your IP
+        address and the technical data listed in section 3; access logging is
+        switched off there. The legal basis is my legitimate interest in fast
+        delivery (Art. 6 (1) (f) GDPR).
+      </p>
+      <h3>Stickers by direct message</h3>
+      <p>
+        If you send @stickerpulseapp a sticker on TikTok or share a comment with
+        a sticker, an automated service reads the account’s inbox in a signed-in
+        browser on my server. From shared stickers and comments I take the image
+        file, the IDs of the sticker, video and comment, and the number of
+        likes. So that the same message is processed only once and I can assign
+        your stickers to your account, I also store a hash of the conversation,
+        created with a secret key. I do not store your name, your user ID, the
+        text of messages or comments, or any other messages; the service only
+        searches message texts for a linking code (see below). The finished
+        sticker is placed at a random address that is not linked anywhere and
+        not indexed by search engines. The legal basis is providing the service
+        you requested (Art. 6 (1) (b) GDPR). You can delete everything yourself
+        under “Meine Sticker” (my stickers), or I delete it at your request.
+        TikTok processes the messages themselves under its own responsibility.
+      </p>
+      <h3>Account</h3>
+      <p>
+        To see your stickers under “Meine Sticker” and share them in the
+        gallery, you create an account with an e-mail address and a password. I
+        store the e-mail address, whether it is confirmed, the password only as
+        a hash, and the times the account was created and changed. I only send a
+        link to confirm the address and, if you ask for it, a link to set a new
+        password; for this I use the e-mail service of the cloud provider named
+        above (data centre in Frankfurt). A strictly necessary cookie keeps you
+        signed in for up to 90 days (§ 25 (2) no. 2 TDDDG); I store neither your
+        IP address nor your browser’s user agent with the session. The legal
+        basis is Art. 6 (1) (b) GDPR. To stop anyone from trying out passwords,
+        I count sign-in attempts per IP address, but only as a hash created with
+        a secret key, which I delete after a day (Art. 6 (1) (f) GDPR, my
+        legitimate interest in secure accounts).
+      </p>
+      <h3>Linking your TikTok account</h3>
+      <p>
+        For your stickers to appear in your account, you link it once to your
+        TikTok account: the website shows you a code, which you send to
+        @stickerpulseapp on TikTok. The service from the section “Stickers by
+        direct message” finds the code in your message and reports only the code
+        and the conversation to the website; I do not store the rest of the
+        text. With your account I then store the hash of the conversation and
+        the time of linking, and nothing else about your TikTok account. Used
+        codes are kept for 30 days, so that an old message never matches a new
+        code. The legal basis is Art. 6 (1) (b) GDPR. Under “Meine Sticker” you
+        can sign out or delete your account. This also deletes the link and all
+        stickers from your conversation and takes them out of the gallery.
+      </p>
+      <h3>Sharing in the gallery</h3>
+      <p>
+        A sticker only appears in the gallery if you choose “In der Galerie
+        teilen” (share in the gallery) on its page while signed in. Only the
+        time of that choice is stored; the gallery does not say who shared a
+        sticker. How often and how recently a sticker was shared determines its
+        position. You can take it out again on its page at any time. The legal
+        basis is again your request (Art. 6 (1) (b) GDPR). A sticker may still
+        show a person. If it shows you or you object to it being published, I
+        remove it: select it in the gallery and tap “Melden” (report), or write
+        to me at <EmailLink />.
+      </p>
+      <p>Service providers:</p>
+      <ul>
+        <li>Website: the hosting provider named above</li>
+        <li>
+          Database: a database provider based in the USA (data centre in
+          Frankfurt)
+        </li>
+        <li>Sticker files: the storage and delivery service named above</li>
+        <li>
+          Account e-mails: the e-mail service of the same cloud provider (data
+          centre in Frankfurt)
+        </li>
+        <li>
+          Reading the inbox and converting the images: the same virtual server
+          as for Pounce (data centre in Frankfurt)
+        </li>
+      </ul>
+
+      <h2>11. Transfers to third countries</h2>
       <p>
         Some of the providers above are based, or have their parent company,
-        outside the EU: hosting, the cloud provider of zeig.li, e-mail delivery
-        and AI rating in the USA, the e-mail provider in India. Data only goes
-        there on the basis of the adequacy decision for the EU-US Data Privacy
-        Framework, where the provider is certified under it, and otherwise on
-        the basis of the European Commission’s standard contractual clauses
-        (Art. 46 (2) (c) GDPR). You can request a copy. An adequacy decision
-        covers the United Kingdom.
+        outside the EU: hosting, the cloud provider of zeig.li, StickerPulse’s
+        database and file delivery, e-mail delivery and AI rating in the USA,
+        the e-mail provider in India. Data only goes there on the basis of the
+        adequacy decision for the EU-US Data Privacy Framework, where the
+        provider is certified under it, and otherwise on the basis of the
+        European Commission’s standard contractual clauses (Art. 46 (2) (c)
+        GDPR). You can request a copy. An adequacy decision covers the United
+        Kingdom.
       </p>
       <p>
         If you choose Telegram or WhatsApp as your Pounce notification channel,
