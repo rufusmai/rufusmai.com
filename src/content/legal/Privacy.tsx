@@ -375,6 +375,29 @@ export function PrivacyDe() {
         Wählen Sie ihn in der Galerie aus und tippen Sie auf „Melden“, oder
         schreiben Sie mir an <EmailLink />.
       </p>
+      <h3>Stichwörter und Suche</h3>
+      <p>
+        Angemeldet können Sie Ihren Stickern ein kurzes Stichwort geben
+        (höchstens 40 Zeichen). Ich speichere es mit dem Sticker in der
+        Datenbank. Solange Sie den Sticker nicht teilen, sehen nur Sie es.
+        Teilen Sie ihn, steht das Stichwort in der Galerie beim Sticker und
+        lässt sich über die Suche der Galerie finden; dass es von Ihnen stammt,
+        steht dort nicht. Nehmen Sie den Sticker aus der Galerie, ist auch das
+        Stichwort nicht mehr öffentlich. Löschen Sie Ihr Konto, lösche ich es
+        mit den Stickern. Nach den Regeln von StickerPulse nennen Stichwörter
+        keine Privatpersonen und enthalten keine @-Konten, Kontaktdaten oder
+        Links; verstößt eines dagegen, lösche ich es nach einer Meldung.
+        Rechtsgrundlage ist wie beim Teilen Ihre Anfrage (Art. 6 Abs. 1 lit. b
+        DSGVO).
+      </p>
+      <p>
+        Die Suche durchsucht nur die Stichwörter geteilter Sticker. Ihre
+        Suchbegriffe stehen in der Adresse der Seite und damit in den
+        Server-Logfiles aus Abschnitt 3. Damit dieselbe Suche schneller geht,
+        speichert der Hosting-Dienstleister Suchbegriffe und Ergebnis bis zu
+        sechs Stunden zwischen, ohne Bezug zu der Person, die gesucht hat (Art.
+        6 Abs. 1 lit. f DSGVO). Darüber hinaus speichere ich Suchbegriffe nicht.
+      </p>
       <p>Eingesetzte Dienstleister:</p>
       <ul>
         <li>Website: der oben genannte Hosting-Dienstleister</li>
@@ -757,6 +780,29 @@ export function PrivacyEn() {
         may still show a person. If it shows you or you object to it being
         published, I remove it: select it in the gallery and tap “Melden”
         (report), or write to me at <EmailLink />.
+      </p>
+      <h3>Labels and search</h3>
+      <p>
+        While signed in, you can give your stickers a short label
+        (“Stichwörter”, at most 40 characters). I store it with the sticker in
+        the database. As long as you do not share the sticker, only you can see
+        it. Once you share it, the label appears next to the sticker in the
+        gallery and can be found through the gallery search; the gallery does
+        not say that it came from you. If you take the sticker out of the
+        gallery, the label is no longer public either. If you delete your
+        account, I delete it along with the stickers. Under StickerPulse’s
+        rules, labels do not name private persons and contain no @ accounts,
+        contact details or links; if one breaks these rules, I delete it after a
+        report. As with sharing, the legal basis is your request (Art. 6 (1) (b)
+        GDPR).
+      </p>
+      <p>
+        The search only looks through the labels of shared stickers. Your search
+        terms are part of the page address and so appear in the server log files
+        from section 3. So that the same search is faster, the hosting provider
+        caches the search terms and the result for up to six hours, with no link
+        to the person who searched (Art. 6 (1) (f) GDPR). Beyond that, I do not
+        store search terms.
       </p>
       <p>Service providers:</p>
       <ul>
