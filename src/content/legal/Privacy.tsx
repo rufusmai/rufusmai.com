@@ -342,7 +342,17 @@ export function PrivacyDe() {
         durchprobiert, zähle ich Anmeldeversuche je IP-Adresse, aber nur als mit
         einem geheimen Schlüssel gebildeten Hashwert, den ich nach einem Tag
         lösche (Art. 6 Abs. 1 lit. f DSGVO, mein berechtigtes Interesse an
-        sicheren Konten).
+        sicheren Konten). Beim Registrieren, Anmelden und Anfordern eines Links
+        prüft außerdem der Bot-Schutz des Hosting-Dienstleisters aus Abschnitt
+        3, ob die Anfrage aus einem echten Browser kommt: Ein Skript auf der
+        Seite wertet technische Merkmale Ihres Browsers und Geräts aus und
+        schickt das Ergebnis mit der Anfrage mit, der Dienstleister bewertet es.
+        Ich erfahre nur, ob die Anfrage als automatisiert gilt, und speichere
+        das nicht. Rechtsgrundlage ist mein berechtigtes Interesse, das
+        massenhafte Anlegen von Konten und den Missbrauch des Mailversands zu
+        verhindern (Art. 6 Abs. 1 lit. f DSGVO); das Auslesen der
+        Browsermerkmale ist dafür unbedingt erforderlich (§ 25 Abs. 2 Nr. 2
+        TDDDG).
       </p>
       <h3>TikTok-Konto verknüpfen</h3>
       <p>
@@ -750,7 +760,16 @@ export function PrivacyEn() {
         basis is Art. 6 (1) (b) GDPR. To stop anyone from trying out passwords,
         I count sign-in attempts per IP address, but only as a hash created with
         a secret key, which I delete after a day (Art. 6 (1) (f) GDPR, my
-        legitimate interest in secure accounts).
+        legitimate interest in secure accounts). When you sign up, sign in or
+        request a link, the bot protection of the hosting provider from section
+        3 also checks that the request comes from a real browser: a script on
+        the page evaluates technical features of your browser and device and
+        sends the result along with the request, and the provider assesses it.
+        I only learn whether the request counts as automated, and I do not
+        store that. The legal basis is my legitimate interest in preventing
+        accounts from being created in bulk and the e-mail sending from being
+        misused (Art. 6 (1) (f) GDPR); reading the browser features is strictly
+        necessary for this (§ 25 (2) no. 2 TDDDG).
       </p>
       <h3>Linking your TikTok account</h3>
       <p>
