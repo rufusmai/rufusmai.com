@@ -806,9 +806,17 @@ export function PrivacyEn() {
         so that you get it only once. The finished sticker is placed at a random
         address that is not linked anywhere and not indexed by search engines.
         The legal basis is providing the service you requested (Art. 6 (1) (b)
-        GDPR). You can delete everything yourself under “Meine Sticker” (my
-        stickers), or I delete it at your request. TikTok processes the messages
-        themselves under its own responsibility.
+        GDPR). Under “Meine Sticker” (my stickers) you can delete single
+        stickers or your whole account yourself, or I do it at your request. The
+        message stays in your conversation with @stickerpulseapp, and the
+        service reads it again on its next check. So that a deleted sticker does
+        not come back, I keep, for each deleted sticker, a hash made from the
+        hash of the conversation and the ID of the sticker or comment, from
+        which neither the sticker nor your TikTok account can be read; if you
+        send the same sticker again, I do not process it. The legal basis is my
+        legitimate interest in making your deletion permanent (Art. 6 (1) (f)
+        GDPR). TikTok processes the messages themselves under its own
+        responsibility.
       </p>
       <h3>Account</h3>
       <p>
