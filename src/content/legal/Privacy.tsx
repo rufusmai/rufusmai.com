@@ -327,8 +327,17 @@ export function PrivacyDe() {
         verlinkt ist und von Suchmaschinen nicht aufgenommen wird.
         Rechtsgrundlage ist die Bereitstellung des von Ihnen angefragten
         Dienstes (Art. 6 Abs. 1 lit. b DSGVO). Unter „Meine Sticker“ können Sie
-        alles selbst löschen, auf Wunsch lösche ich es auch. Die Nachrichten
-        selbst verarbeitet TikTok in eigener Verantwortung.
+        einzelne Sticker oder Ihr ganzes Konto selbst löschen, auf Wunsch
+        übernehme ich das. Die Nachricht bleibt dabei in Ihrer Unterhaltung mit
+        @stickerpulseapp, und der Dienst liest sie beim nächsten Abruf wieder.
+        Damit ein gelöschter Sticker nicht zurückkommt, behalte ich deshalb von
+        jedem gelöschten Sticker einen Hashwert aus dem Hashwert der
+        Unterhaltung und der Kennung des Stickers oder Kommentars, aus dem sich
+        weder der Sticker noch Ihr TikTok-Konto ablesen lässt; schicken Sie
+        denselben Sticker noch einmal, verarbeite ich ihn nicht. Rechtsgrundlage
+        ist mein berechtigtes Interesse, Ihre Löschung dauerhaft umzusetzen
+        (Art. 6 Abs. 1 lit. f DSGVO). Die Nachrichten selbst verarbeitet TikTok
+        in eigener Verantwortung.
       </p>
       <h3>Konto</h3>
       <p>
