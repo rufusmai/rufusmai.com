@@ -319,13 +319,16 @@ export function PrivacyDe() {
         geheimen Schlüssel gebildeten Hashwert der Unterhaltung. Ihren Namen,
         Ihre Nutzerkennung, Nachrichten- und Kommentartexte sowie andere
         Nachrichten speichere ich nicht; Nachrichtentexte durchsucht der Dienst
-        nur nach einem Verknüpfungscode (siehe unten). Der fertige Sticker liegt
-        unter einer zufälligen Adresse, die nirgends verlinkt ist und von
-        Suchmaschinen nicht aufgenommen wird. Rechtsgrundlage ist die
-        Bereitstellung des von Ihnen angefragten Dienstes (Art. 6 Abs. 1 lit. b
-        DSGVO). Unter „Meine Sticker“ können Sie alles selbst löschen, auf
-        Wunsch lösche ich es auch. Die Nachrichten selbst verarbeitet TikTok in
-        eigener Verantwortung.
+        nur nach einem Verknüpfungscode (siehe unten). Ist mit der Unterhaltung
+        noch kein Konto verknüpft, schickt Ihnen der Dienst einmal eine kurze
+        Nachricht, wie Sie an Ihre Sticker kommen; dass er sie geschickt hat,
+        speichere ich zum selben Hashwert, damit Sie sie nur einmal bekommen.
+        Der fertige Sticker liegt unter einer zufälligen Adresse, die nirgends
+        verlinkt ist und von Suchmaschinen nicht aufgenommen wird.
+        Rechtsgrundlage ist die Bereitstellung des von Ihnen angefragten
+        Dienstes (Art. 6 Abs. 1 lit. b DSGVO). Unter „Meine Sticker“ können Sie
+        alles selbst löschen, auf Wunsch lösche ich es auch. Die Nachrichten
+        selbst verarbeitet TikTok in eigener Verantwortung.
       </p>
       <h3>Konto</h3>
       <p>
@@ -788,12 +791,15 @@ export function PrivacyEn() {
         your stickers to your account, I also store a hash of the conversation,
         created with a secret key. I do not store your name, your user ID, the
         text of messages or comments, or any other messages; the service only
-        searches message texts for a linking code (see below). The finished
-        sticker is placed at a random address that is not linked anywhere and
-        not indexed by search engines. The legal basis is providing the service
-        you requested (Art. 6 (1) (b) GDPR). You can delete everything yourself
-        under “Meine Sticker” (my stickers), or I delete it at your request.
-        TikTok processes the messages themselves under its own responsibility.
+        searches message texts for a linking code (see below). If no account is
+        linked to the conversation yet, the service sends you one short message
+        on how to get your stickers; I store that it did so with the same hash,
+        so that you get it only once. The finished sticker is placed at a random
+        address that is not linked anywhere and not indexed by search engines.
+        The legal basis is providing the service you requested (Art. 6 (1) (b)
+        GDPR). You can delete everything yourself under “Meine Sticker” (my
+        stickers), or I delete it at your request. TikTok processes the messages
+        themselves under its own responsibility.
       </p>
       <h3>Account</h3>
       <p>
