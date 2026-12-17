@@ -294,18 +294,19 @@ export function PrivacyDe() {
       <h3>Besuch der Website</h3>
       <p>
         StickerPulse nutzt keine Reichweitenmessung. Cookies setzt es nur, wenn
-        Sie sich anmelden (siehe unten). Welche Sticker Sie auswählen, speichert
-        nur Ihr Browser in seinem lokalen Speicher, damit die Auswahl beim
-        Neuladen erhalten bleibt (§ 25 Abs. 2 Nr. 2 TDDDG). Übertragen wird sie
-        nur, wenn Sie sie als Paket speichern (siehe „Eigene Pakete“); die
-        Dateien zum Herunterladen entstehen in Ihrem Browser. Die
-        Sticker-Dateien liefert der Speicher- und Auslieferungsdienst eines
-        Cloud-Anbieters mit Sitz in den USA aus (Speicherort Frankfurt,
-        Auslieferung über ein weltweites Servernetz). Er verarbeitet dabei Ihre
-        IP-Adresse und die technischen Angaben aus Abschnitt 3,
-        Zugriffsprotokolle sind dort abgeschaltet. Rechtsgrundlage ist mein
-        berechtigtes Interesse an einer schnellen Auslieferung (Art. 6 Abs. 1
-        lit. f DSGVO).
+        Sie sich anmelden (siehe unten) oder die Sprache wechseln: Dann wird
+        Ihre Wahl im Cookie <code>NEXT_LOCALE</code> gespeichert (§ 25 Abs. 2
+        Nr. 2 TDDDG). Welche Sticker Sie auswählen, speichert nur Ihr Browser in
+        seinem lokalen Speicher, damit die Auswahl beim Neuladen erhalten bleibt
+        (§ 25 Abs. 2 Nr. 2 TDDDG). Übertragen wird sie nur, wenn Sie sie als
+        Paket speichern (siehe „Eigene Pakete“); die Dateien zum Herunterladen
+        entstehen in Ihrem Browser. Die Sticker-Dateien liefert der Speicher-
+        und Auslieferungsdienst eines Cloud-Anbieters mit Sitz in den USA aus
+        (Speicherort Frankfurt, Auslieferung über ein weltweites Servernetz). Er
+        verarbeitet dabei Ihre IP-Adresse und die technischen Angaben aus
+        Abschnitt 3, Zugriffsprotokolle sind dort abgeschaltet. Rechtsgrundlage
+        ist mein berechtigtes Interesse an einer schnellen Auslieferung (Art. 6
+        Abs. 1 lit. f DSGVO).
       </p>
       <h3>Sticker per Nachricht</h3>
       <p>
@@ -414,13 +415,24 @@ export function PrivacyDe() {
         DSGVO).
       </p>
       <p>
-        Die Suche durchsucht nur die Stichwörter geteilter Sticker und die
-        Vorschläge dazu (siehe unten). Ihre Suchbegriffe stehen in der Adresse
-        der Seite und damit in den Server-Logfiles aus Abschnitt 3. Damit
-        dieselbe Suche schneller geht, speichert der Hosting-Dienstleister
-        Suchbegriffe und Ergebnis bis zu sechs Stunden zwischen, ohne Bezug zu
-        der Person, die gesucht hat (Art. 6 Abs. 1 lit. f DSGVO). Darüber hinaus
-        speichere ich Suchbegriffe nicht.
+        StickerPulse gibt es auf Deutsch und auf Englisch, und die Galerie zeigt
+        Stichwörter in der Sprache der Seite. Deshalb schicke ich ein Stichwort,
+        das Sie eingeben, an den KI-Dienstleister aus dem Abschnitt
+        „Stichwort-Vorschläge per KI“, der es in die jeweils andere Sprache
+        übersetzt. Er erhält nur den Text des Stichworts, nicht, von wem es
+        stammt. Die Übersetzung speichere ich mit dem Stichwort, öffentlich wird
+        sie wie das Stichwort erst, wenn Sie den Sticker teilen, und ich lösche
+        sie mit ihm. Rechtsgrundlage ist mein berechtigtes Interesse, die
+        Galerie in beiden Sprachen anzubieten (Art. 6 Abs. 1 lit. f DSGVO).
+      </p>
+      <p>
+        Die Suche durchsucht nur die Stichwörter geteilter Sticker in beiden
+        Sprachen und die Vorschläge dazu (siehe unten). Ihre Suchbegriffe stehen
+        in der Adresse der Seite und damit in den Server-Logfiles aus Abschnitt
+        3. Damit dieselbe Suche schneller geht, speichert der
+        Hosting-Dienstleister Suchbegriffe und Ergebnis bis zu sechs Stunden
+        zwischen, ohne Bezug zu der Person, die gesucht hat (Art. 6 Abs. 1 lit.
+        f DSGVO). Darüber hinaus speichere ich Suchbegriffe nicht.
       </p>
       <h3>Stichwort-Vorschläge per KI</h3>
       <p>
@@ -431,24 +443,26 @@ export function PrivacyDe() {
         Dienstleister erhält nur das Bild, bei animierten Stickern drei
         Einzelbilder daraus, aber keine Kontodaten, keine TikTok-Kennungen oder
         Namen und keine Nachrichtentexte. Er antwortet mit einem
-        Stichwort-Vorschlag und ein paar Suchwörtern, die ich beim Sticker in
-        der Datenbank speichere. Den Vorschlag sieht nur, wer den Sticker
-        geschickt hat; sein Stichwort wird er erst, wenn er ihn übernimmt.
-        Vorschlag und Suchwörter zeigt die Galerie nirgends an, ihre Suche
-        findet geteilte Sticker aber auch darüber.
+        Stichwort-Vorschlag auf Deutsch und auf Englisch und ein paar
+        Suchwörtern, die ich beim Sticker in der Datenbank speichere. Den
+        Vorschlag sieht nur, wer den Sticker geschickt hat; sein Stichwort wird
+        er erst, wenn er ihn übernimmt. Vorschlag und Suchwörter zeigt die
+        Galerie nirgends an, ihre Suche findet geteilte Sticker aber auch
+        darüber.
       </p>
       <p>
         Zeigt ein Sticker einen Menschen, soll das Modell nur beschreiben, was
         zu sehen ist, etwa „Mann lacht“: Es ist angewiesen, niemanden am Gesicht
         zu erkennen und keine Namen echter Personen zu nennen. Ich nutze es
         nicht, um Personen zu identifizieren. Nach seinen Bedingungen verwendet
-        der Dienstleister die Bilder nicht zum Training seiner Modelle; er
-        bewahrt die Anfragen bis zu 30 Tage auf, um Missbrauch zu erkennen, und
-        löscht sie dann, soweit er sie nicht gesetzlich länger aufbewahren muss.
-        Rechtsgrundlage ist mein berechtigtes Interesse, die Sticker auffindbar
-        zu machen und Ihnen passende Stichwörter vorzuschlagen (Art. 6 Abs. 1
-        lit. f DSGVO). Vorschlag und Suchwörter gehören zum Sticker, nicht zu
-        Ihrem Konto. Nach einer Meldung oder auf Ihren Wunsch lösche ich sie.
+        der Dienstleister die Bilder und Stichwörter nicht zum Training seiner
+        Modelle; er bewahrt die Anfragen bis zu 30 Tage auf, um Missbrauch zu
+        erkennen, und löscht sie dann, soweit er sie nicht gesetzlich länger
+        aufbewahren muss. Rechtsgrundlage ist mein berechtigtes Interesse, die
+        Sticker auffindbar zu machen und Ihnen passende Stichwörter
+        vorzuschlagen (Art. 6 Abs. 1 lit. f DSGVO). Vorschlag und Suchwörter
+        gehören zum Sticker, nicht zu Ihrem Konto. Nach einer Meldung oder auf
+        Ihren Wunsch lösche ich sie.
       </p>
       <h3>Eigene Pakete</h3>
       <p>
@@ -480,8 +494,8 @@ export function PrivacyDe() {
           virtuelle Server wie bei Pounce (Rechenzentrum in Frankfurt)
         </li>
         <li>
-          Stichwort-Vorschläge: ein KI-Dienstleister mit Sitz in der EU, der die
-          Daten auch in den USA verarbeitet
+          Stichwort-Vorschläge und Übersetzungen: ein KI-Dienstleister mit Sitz
+          in der EU, der die Daten auch in den USA verarbeitet
         </li>
       </ul>
 
@@ -491,13 +505,14 @@ export function PrivacyDe() {
         Muttergesellschaft außerhalb der EU oder verarbeiten Daten dort:
         Hosting, der Cloud-Anbieter von zeig.li, Datenbank und Dateiauslieferung
         von StickerPulse, E-Mail-Versand und KI-Bewertung in den USA, der
-        KI-Dienstleister für die Stichwort-Vorschläge von StickerPulse über
-        verbundene Unternehmen in den USA, der E-Mail-Provider in Indien. Daten
-        gehen dorthin nur auf Grundlage des Angemessenheitsbeschlusses zum EU-US
-        Data Privacy Framework, soweit der Anbieter danach zertifiziert ist, und
-        sonst auf Grundlage von Standardvertragsklauseln der EU-Kommission (Art.
-        46 Abs. 2 lit. c DSGVO). Eine Kopie erhalten Sie auf Anfrage. Für das
-        Vereinigte Königreich gilt ein Angemessenheitsbeschluss.
+        KI-Dienstleister für die Stichwort-Vorschläge und Übersetzungen von
+        StickerPulse über verbundene Unternehmen in den USA, der E-Mail-Provider
+        in Indien. Daten gehen dorthin nur auf Grundlage des
+        Angemessenheitsbeschlusses zum EU-US Data Privacy Framework, soweit der
+        Anbieter danach zertifiziert ist, und sonst auf Grundlage von
+        Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c
+        DSGVO). Eine Kopie erhalten Sie auf Anfrage. Für das Vereinigte
+        Königreich gilt ein Angemessenheitsbeschluss.
       </p>
       <p>
         Wählen Sie bei Pounce Telegram oder WhatsApp als Benachrichtigungskanal,
@@ -779,16 +794,17 @@ export function PrivacyEn() {
       <h3>Visiting the website</h3>
       <p>
         StickerPulse uses no analytics. It only sets cookies when you sign in
-        (see below). The stickers you select are stored only in your browser’s
-        local storage, so the selection survives a reload (§ 25 (2) no. 2
-        TDDDG). It is only transmitted if you save it as a pack (see “Saved
-        packs”); the files to download are built in your browser. The sticker
-        files are delivered by the storage and delivery service of a cloud
-        provider based in the USA (stored in Frankfurt, delivered through a
-        worldwide server network). It processes your IP address and the
-        technical data listed in section 3; access logging is switched off
-        there. The legal basis is my legitimate interest in fast delivery (Art.
-        6 (1) (f) GDPR).
+        (see below) or switch the language: then your choice is stored in the{' '}
+        <code>NEXT_LOCALE</code> cookie (§ 25 (2) no. 2 TDDDG). The stickers you
+        select are stored only in your browser’s local storage, so the selection
+        survives a reload (§ 25 (2) no. 2 TDDDG). It is only transmitted if you
+        save it as a pack (see “Saved packs”); the files to download are built
+        in your browser. The sticker files are delivered by the storage and
+        delivery service of a cloud provider based in the USA (stored in
+        Frankfurt, delivered through a worldwide server network). It processes
+        your IP address and the technical data listed in section 3; access
+        logging is switched off there. The legal basis is my legitimate interest
+        in fast delivery (Art. 6 (1) (f) GDPR).
       </p>
       <h3>Stickers by direct message</h3>
       <p>
@@ -889,12 +905,23 @@ export function PrivacyEn() {
         GDPR).
       </p>
       <p>
-        The search only looks through the labels of shared stickers and their
-        suggestions (see below). Your search terms are part of the page address
-        and so appear in the server log files from section 3. So that the same
-        search is faster, the hosting provider caches the search terms and the
-        result for up to six hours, with no link to the person who searched
-        (Art. 6 (1) (f) GDPR). Beyond that, I do not store search terms.
+        StickerPulse is available in German and English, and the gallery shows
+        labels in the page’s language. So I send a label you enter to the AI
+        provider from the section “AI label suggestions”, which translates it
+        into the other language. It only receives the text of the label, not who
+        wrote it. I store the translation with the label; like the label, it
+        only becomes public once you share the sticker, and I delete it together
+        with the label. The legal basis is my legitimate interest in offering
+        the gallery in both languages (Art. 6 (1) (f) GDPR).
+      </p>
+      <p>
+        The search only looks through the labels of shared stickers in both
+        languages and their suggestions (see below). Your search terms are part
+        of the page address and so appear in the server log files from section
+        3. So that the same search is faster, the hosting provider caches the
+        search terms and the result for up to six hours, with no link to the
+        person who searched (Art. 6 (1) (f) GDPR). Beyond that, I do not store
+        search terms.
       </p>
       <h3>AI label suggestions</h3>
       <p>
@@ -903,23 +930,24 @@ export function PrivacyEn() {
         even if you do not share it; stickers that arrived earlier may be sent
         later. The provider only receives the image (for animated stickers,
         three frames from it), but no account data, no TikTok IDs or names and
-        no message texts. It replies with a suggested label and a few search
-        words, which I store with the sticker in the database. Only whoever sent
-        the sticker sees the suggestion; it only becomes their label once they
-        take it over. The gallery never displays suggestions or search words,
-        but its search also finds shared stickers by them.
+        no message texts. It replies with a suggested label in German and
+        English and a few search words, which I store with the sticker in the
+        database. Only whoever sent the sticker sees the suggestion; it only
+        becomes their label once they take it over. The gallery never displays
+        suggestions or search words, but its search also finds shared stickers
+        by them.
       </p>
       <p>
         If a sticker shows a person, the model is only meant to describe what
         can be seen, such as “man laughing”: it is instructed not to recognise
         anyone by their face and not to name real people. I do not use it to
         identify people. Under its terms, the provider does not use the images
-        to train its models; it keeps the requests for up to 30 days to detect
-        abuse and then deletes them, unless the law requires it to keep them
-        longer. The legal basis is my legitimate interest in making the stickers
-        findable and suggesting suitable labels to you (Art. 6 (1) (f) GDPR).
-        Suggestions and search words belong to the sticker, not to your account.
-        After a report or at your request, I delete them.
+        and labels to train its models; it keeps the requests for up to 30 days
+        to detect abuse and then deletes them, unless the law requires it to
+        keep them longer. The legal basis is my legitimate interest in making
+        the stickers findable and suggesting suitable labels to you (Art. 6 (1)
+        (f) GDPR). Suggestions and search words belong to the sticker, not to
+        your account. After a report or at your request, I delete them.
       </p>
       <h3>Saved packs</h3>
       <p>
@@ -950,8 +978,8 @@ export function PrivacyEn() {
           as for Pounce (data centre in Frankfurt)
         </li>
         <li>
-          Label suggestions: an AI provider based in the EU that also processes
-          the data in the USA
+          Label suggestions and translations: an AI provider based in the EU
+          that also processes the data in the USA
         </li>
       </ul>
 
@@ -961,12 +989,12 @@ export function PrivacyEn() {
         outside the EU, or process data there: hosting, the cloud provider of
         zeig.li, StickerPulse’s database and file delivery, e-mail delivery and
         AI rating in the USA, the AI provider for StickerPulse’s label
-        suggestions through affiliates in the USA, the e-mail provider in India.
-        Data only goes there on the basis of the adequacy decision for the EU-US
-        Data Privacy Framework, where the provider is certified under it, and
-        otherwise on the basis of the European Commission’s standard contractual
-        clauses (Art. 46 (2) (c) GDPR). You can request a copy. An adequacy
-        decision covers the United Kingdom.
+        suggestions and translations through affiliates in the USA, the e-mail
+        provider in India. Data only goes there on the basis of the adequacy
+        decision for the EU-US Data Privacy Framework, where the provider is
+        certified under it, and otherwise on the basis of the European
+        Commission’s standard contractual clauses (Art. 46 (2) (c) GDPR). You
+        can request a copy. An adequacy decision covers the United Kingdom.
       </p>
       <p>
         If you choose Telegram or WhatsApp as your Pounce notification channel,
