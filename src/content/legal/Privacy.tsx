@@ -496,18 +496,18 @@ export function PrivacyDe() {
       <p>
         Ein eigenes Paket wird öffentlich nur, wenn Sie es so entscheiden und
         bestätigen. Dazu speichere ich, seit wann es öffentlich ist. Andere
-        sehen es dann unter „Sticker-Pakete“ und auf seiner eigenen Seite mit
-        seinem Namen, der Zahl der Sticker und der Markierungen mit „Gefällt
-        mir“ und können es herunterladen. Sie sehen darin nur Sticker, die in
-        der Galerie geteilt sind, mit deren Stichwörtern aus der Galerie;
-        Sticker, die Sie nicht geteilt haben, und Ihre privaten Stichwörter
-        bleiben verborgen. Dass das Paket von Ihnen stammt, steht nirgends. Die
-        Liste „Sticker-Pakete“ können Suchmaschinen aufnehmen, die Seiten
-        einzelner Pakete nicht. Nach den Regeln von StickerPulse nennt der Name
-        eines öffentlichen Pakets keine Privatpersonen und enthält keine
-        @-Konten, Kontaktdaten oder Links. Verstößt ein Paket dagegen, blende
-        ich es nach einer Meldung aus („Paket melden“ auf seiner Seite oder an{' '}
-        <EmailLink />
+        sehen es dann unter „Pakete“ und auf seiner eigenen Seite mit seinem
+        Namen, der Zahl der Sticker und der Markierungen mit „Gefällt mir“ und
+        können es herunterladen. Sie sehen darin nur Sticker, die in der Galerie
+        geteilt sind, mit deren Stichwörtern aus der Galerie; Sticker, die Sie
+        nicht geteilt haben, und Ihre privaten Stichwörter bleiben verborgen.
+        Dass das Paket von Ihnen stammt, steht nirgends. Die Liste der
+        öffentlichen Pakete unter „Pakete“ können Suchmaschinen aufnehmen, die
+        Seiten einzelner Pakete nicht. Nach den Regeln von StickerPulse nennt
+        der Name eines öffentlichen Pakets keine Privatpersonen und enthält
+        keine @-Konten, Kontaktdaten oder Links. Verstößt ein Paket dagegen,
+        blende ich es nach einer Meldung aus („Paket melden“ auf seiner Seite
+        oder an <EmailLink />
         ): Es ist dann nicht mehr öffentlich, bleibt aber in Ihrem Konto. Unter
         „Meine Pakete“ können Sie ein Paket jederzeit wieder privat machen.
         Rechtsgrundlage ist Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO).
@@ -1024,12 +1024,12 @@ export function PrivacyEn() {
       <p>
         One of your packs only becomes public if you decide so and confirm it.
         For this I store since when it has been public. Others then see it under
-        “Sticker-Pakete” (sticker packs) and on its own page with its name, the
-        number of stickers and the number of likes, and can download it. They
-        only see stickers in it that are shared in the gallery, with their
-        labels from the gallery; stickers you have not shared and your private
-        labels stay hidden. Nowhere does it say that the pack comes from you.
-        Search engines may include the “Sticker-Pakete” list, but not the pages
+        “Pakete” (packs) and on its own page with its name, the number of
+        stickers and the number of likes, and can download it. They only see
+        stickers in it that are shared in the gallery, with their labels from
+        the gallery; stickers you have not shared and your private labels stay
+        hidden. Nowhere does it say that the pack comes from you. Search engines
+        may include the list of public packs under “Pakete”, but not the pages
         of individual packs. Under StickerPulse’s rules, the name of a public
         pack does not name private individuals and contains no @ accounts,
         contact details or links. If a pack breaks these rules, I hide it after
