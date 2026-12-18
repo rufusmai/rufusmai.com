@@ -477,6 +477,17 @@ export function PrivacyDe() {
         Pakete jederzeit löschen; löschen Sie Ihr Konto, lösche ich alle Ihre
         Pakete. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.
       </p>
+      <h3>„Gefällt mir“</h3>
+      <p>
+        Angemeldet können Sie Sticker in der Galerie mit „Gefällt mir“
+        markieren. Zu Ihrem Konto speichere ich, welche Sticker Sie markiert
+        haben und wann. Andere sehen nur, wie oft ein Sticker insgesamt markiert
+        wurde, nicht von wem; an der Reihenfolge der Galerie ändert das nichts.
+        Sie können eine Markierung jederzeit zurücknehmen. Löschen Sie Ihr
+        Konto, lösche ich alle Ihre Markierungen; wird ein Sticker gelöscht,
+        auch die Markierungen dafür. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b
+        DSGVO.
+      </p>
       <p>Eingesetzte Dienstleister:</p>
       <ul>
         <li>Website: der oben genannte Hosting-Dienstleister</li>
@@ -960,6 +971,15 @@ export function PrivacyEn() {
         Under “Meine Pakete” (my packs) you can take stickers out of a pack and
         delete packs at any time; if you delete your account, I delete all your
         packs. The legal basis is Art. 6 (1) (b) GDPR.
+      </p>
+      <h3>Likes</h3>
+      <p>
+        While signed in, you can like stickers in the gallery. With your account
+        I store which stickers you liked and when. Others only see how many
+        likes a sticker has in total, not who liked it; likes do not change the
+        order of the gallery. You can take a like back at any time. If you
+        delete your account, I delete all your likes; if a sticker is deleted,
+        its likes go with it. The legal basis is Art. 6 (1) (b) GDPR.
       </p>
       <p>Service providers:</p>
       <ul>
