@@ -343,21 +343,24 @@ export function PrivacyDe() {
       <h3>Konto</h3>
       <p>
         Um Ihre Sticker unter „Meine Sticker“ zu sehen, sie in der Galerie zu
-        teilen oder Sticker als Pakete zu speichern, legen Sie ein Konto mit
-        E-Mail-Adresse und Passwort an. Ich speichere die E-Mail-Adresse, ob sie
-        bestätigt ist, das Passwort nur als Hashwert sowie die Zeitpunkte, zu
-        denen das Konto angelegt und geändert wurde. An die Adresse schicke ich
-        nur einen Link zum Bestätigen und, wenn Sie es anfordern, einen Link für
-        ein neues Passwort; dafür nutze ich den E-Mail-Versanddienst des
-        genannten Cloud-Anbieters (Rechenzentrum in Frankfurt). Angemeldet hält
-        Sie ein technisch notwendiges Cookie für bis zu 90 Tage (§ 25 Abs. 2 Nr.
-        2 TDDDG); zur Sitzung speichere ich weder IP-Adresse noch
-        Browserkennung. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Damit
-        niemand Passwörter durchprobiert, zähle ich Anmeldeversuche je
-        IP-Adresse, aber nur als mit einem geheimen Schlüssel gebildeten
+        teilen oder Sticker als Pakete zu speichern, legen Sie ein Konto an: mit
+        Ihrem TikTok-Konto (siehe unten) oder mit E-Mail-Adresse und Passwort;
+        E-Mail-Adresse und Passwort können Sie auch später hinzufügen. Ich
+        speichere die E-Mail-Adresse, wenn Sie eine angeben, ob sie bestätigt
+        ist, das Passwort nur als Hashwert sowie die Zeitpunkte, zu denen das
+        Konto angelegt und geändert wurde. An die Adresse schicke ich nur einen
+        Link zum Bestätigen (auch wenn Sie sie später hinzufügen) und, wenn Sie
+        es anfordern, einen Link für ein neues Passwort; dafür nutze ich den
+        E-Mail-Versanddienst des genannten Cloud-Anbieters (Rechenzentrum in
+        Frankfurt). Angemeldet hält Sie ein technisch notwendiges Cookie für bis
+        zu 90 Tage (§ 25 Abs. 2 Nr. 2 TDDDG); zur Sitzung speichere ich weder
+        IP-Adresse noch Browserkennung. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b
+        DSGVO. Damit niemand Passwörter durchprobiert, zähle ich Anmeldeversuche
+        je IP-Adresse, aber nur als mit einem geheimen Schlüssel gebildeten
         Hashwert, den ich nach einem Tag lösche (Art. 6 Abs. 1 lit. f DSGVO,
         mein berechtigtes Interesse an sicheren Konten). Beim Registrieren,
-        Anmelden und Anfordern eines Links prüft außerdem der Bot-Schutz des
+        Anmelden, Anzeigen eines Anmelde-Codes, Anfordern eines Links und
+        Hinzufügen einer E-Mail-Adresse prüft außerdem der Bot-Schutz des
         Hosting-Dienstleisters aus Abschnitt 3, ob die Anfrage aus einem echten
         Browser kommt: Ein Skript auf der Seite wertet technische Merkmale Ihres
         Browsers und Geräts aus und schickt das Ergebnis mit der Anfrage mit,
@@ -368,7 +371,7 @@ export function PrivacyDe() {
         das Auslesen der Browsermerkmale ist dafür unbedingt erforderlich (§ 25
         Abs. 2 Nr. 2 TDDDG).
       </p>
-      <h3>TikTok-Konto verknüpfen</h3>
+      <h3>TikTok-Konto verknüpfen und mit TikTok anmelden</h3>
       <p>
         Damit Ihre Sticker in Ihrem Konto erscheinen, verknüpfen Sie es einmal
         mit Ihrem TikTok-Konto: Die Website zeigt Ihnen einen Code, den Sie
@@ -378,26 +381,37 @@ export function PrivacyDe() {
         speichere ich nicht. Zu Ihrem Konto speichere ich dann den Hashwert der
         Unterhaltung und den Zeitpunkt der Verknüpfung, über Ihr TikTok-Konto
         sonst nichts. Benutzte Codes bewahre ich 30 Tage auf, damit eine alte
-        Nachricht keinen neuen Code trifft. Rechtsgrundlage ist Art. 6 Abs. 1
-        lit. b DSGVO. Unter „Meine Sticker“ können Sie sich abmelden oder Ihr
-        Konto löschen. Dabei lösche ich auch Ihre Pakete, die Verknüpfung und
-        alle Sticker aus Ihrer Unterhaltung und nehme sie aus der Galerie.
+        Nachricht keinen neuen Code trifft. Sie können sich auch direkt mit
+        TikTok anmelden: Die Anmeldeseite zeigt Ihnen einen Code, den Sie
+        @stickerpulseapp schicken. Damit dieser Code nur den Browser anmeldet,
+        der ihn angezeigt hat, speichert Ihr Browser dafür eine Zufallszahl für
+        bis zu eine Stunde in einem technisch notwendigen Cookie (§ 25 Abs. 2
+        Nr. 2 TDDDG); ich speichere davon nur einen Hashwert, zusammen mit dem
+        Code und dem Zeitpunkt, zu dem die Seite zuletzt nachgefragt hat. Kommt
+        der Code an, sind Sie angemeldet. Gehört die Unterhaltung noch zu keinem
+        Konto, lege ich eines ohne E-Mail-Adresse an, das nur aus der
+        Verknüpfung besteht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.
+        Unter „Meine Sticker“ können Sie sich abmelden oder Ihr Konto löschen.
+        Dabei lösche ich auch Ihre Pakete, die Verknüpfung und alle Sticker aus
+        Ihrer Unterhaltung und nehme sie aus der Galerie.
       </p>
       <h3>Teilen in der Galerie</h3>
       <p>
         In die Galerie kommt ein Sticker nur, wenn Sie es so entscheiden:
         angemeldet für einen einzelnen Sticker oder mit der Einstellung „Neue
-        Sticker automatisch in der Galerie teilen“, die Sie beim Verknüpfen
-        wählen und jederzeit ändern können. Gespeichert werden dazu diese
-        Einstellung, wann Sie die Regeln bestätigt haben und wann ein Sticker
-        geteilt wurde; in der Galerie steht nicht, wer einen Sticker geteilt
-        hat. Wie oft und wie kürzlich ein Sticker geteilt wurde, bestimmt seine
-        Position. Unter „Meine Sticker“ können Sie ihn jederzeit wieder
-        herausnehmen. Rechtsgrundlage ist auch hier Ihre Anfrage (Art. 6 Abs. 1
-        lit. b DSGVO). Ein Sticker kann trotzdem eine Person zeigen. Zeigt er
-        Sie oder widersprechen Sie seiner Veröffentlichung, entferne ich ihn:
-        Wählen Sie ihn in der Galerie aus und tippen Sie auf „Melden“, oder
-        schreiben Sie mir an <EmailLink />.
+        Sticker automatisch in der Galerie teilen“, die Sie beim Verknüpfen oder
+        nach dem ersten Anmelden mit TikTok wählen und jederzeit ändern können.
+        Gespeichert werden dazu diese Einstellung, wann Sie die Regeln bestätigt
+        haben und wann ein Sticker geteilt wurde; in der Galerie steht nicht,
+        wer einen Sticker geteilt hat. Seine Position unter „Beliebt“ bestimmt
+        zuerst die Zahl der Markierungen mit „Gefällt mir“ (siehe unten), bei
+        gleich vielen, wie oft und wie kürzlich er geteilt wurde. Unter „Meine
+        Sticker“ können Sie ihn jederzeit wieder herausnehmen. Rechtsgrundlage
+        ist auch hier Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO). Ein Sticker
+        kann trotzdem eine Person zeigen. Zeigt er Sie oder widersprechen Sie
+        seiner Veröffentlichung, entferne ich ihn: Wählen Sie ihn in der Galerie
+        aus und tippen Sie auf „Melden“, oder schreiben Sie mir an <EmailLink />
+        .
       </p>
       <h3>Stichwörter und Suche</h3>
       <p>
@@ -470,23 +484,45 @@ export function PrivacyDe() {
         später wieder herunterzuladen. Zu Ihrem Konto speichere ich den Namen,
         den Sie dem Paket geben (höchstens 60 Zeichen), welche Sticker in
         welcher Reihenfolge darin liegen und wann Sie das Paket angelegt und
-        geändert haben. Ihre Pakete sehen nur Sie; sie veröffentlichen nichts
-        und ändern nichts an der Galerie. Ein Sticker erscheint in Ihrem Paket
-        nur, solange er in der Galerie geteilt ist oder von Ihnen selbst stammt.
-        Unter „Meine Pakete“ können Sie Sticker aus einem Paket nehmen und
-        Pakete jederzeit löschen; löschen Sie Ihr Konto, lösche ich alle Ihre
-        Pakete. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.
+        geändert haben. Ihre Pakete sehen nur Sie, bis Sie eines öffentlich
+        machen (siehe unten); an der Galerie ändern sie nichts. Ein Sticker
+        erscheint in Ihrem Paket nur, solange er in der Galerie geteilt ist oder
+        von Ihnen selbst stammt. Unter „Meine Pakete“ können Sie Sticker aus
+        einem Paket nehmen und Pakete jederzeit löschen; löschen Sie Ihr Konto,
+        lösche ich alle Ihre Pakete. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b
+        DSGVO.
+      </p>
+      <h3>Öffentliche Pakete</h3>
+      <p>
+        Ein eigenes Paket wird öffentlich nur, wenn Sie es so entscheiden und
+        bestätigen. Dazu speichere ich, seit wann es öffentlich ist. Andere
+        sehen es dann unter „Sticker-Pakete“ und auf seiner eigenen Seite mit
+        seinem Namen, der Zahl der Sticker und der Markierungen mit „Gefällt
+        mir“ und können es herunterladen. Sie sehen darin nur Sticker, die in
+        der Galerie geteilt sind, mit deren Stichwörtern aus der Galerie;
+        Sticker, die Sie nicht geteilt haben, und Ihre privaten Stichwörter
+        bleiben verborgen. Dass das Paket von Ihnen stammt, steht nirgends. Die
+        Liste „Sticker-Pakete“ können Suchmaschinen aufnehmen, die Seiten
+        einzelner Pakete nicht. Nach den Regeln von StickerPulse nennt der Name
+        eines öffentlichen Pakets keine Privatpersonen und enthält keine
+        @-Konten, Kontaktdaten oder Links. Verstößt ein Paket dagegen, blende
+        ich es nach einer Meldung aus („Paket melden“ auf seiner Seite oder an{' '}
+        <EmailLink />
+        ): Es ist dann nicht mehr öffentlich, bleibt aber in Ihrem Konto. Unter
+        „Meine Pakete“ können Sie ein Paket jederzeit wieder privat machen.
+        Rechtsgrundlage ist Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO).
       </p>
       <h3>„Gefällt mir“</h3>
       <p>
-        Angemeldet können Sie Sticker in der Galerie mit „Gefällt mir“
-        markieren. Zu Ihrem Konto speichere ich, welche Sticker Sie markiert
-        haben und wann. Andere sehen nur, wie oft ein Sticker insgesamt markiert
-        wurde, nicht von wem; an der Reihenfolge der Galerie ändert das nichts.
-        Sie können eine Markierung jederzeit zurücknehmen. Löschen Sie Ihr
-        Konto, lösche ich alle Ihre Markierungen; wird ein Sticker gelöscht,
-        auch die Markierungen dafür. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b
-        DSGVO.
+        Angemeldet können Sie Sticker in der Galerie und öffentliche Pakete mit
+        „Gefällt mir“ markieren. Zu Ihrem Konto speichere ich, welche Sticker
+        und Pakete Sie markiert haben und wann. Andere sehen nur, wie oft ein
+        Sticker oder Paket insgesamt markiert wurde, nicht von wem; das gilt
+        auch für den Besitzer eines Pakets. Unter „Beliebt“ stehen Sticker und
+        Pakete mit den meisten Markierungen vorn. Sie können eine Markierung
+        jederzeit zurücknehmen. Löschen Sie Ihr Konto, lösche ich alle Ihre
+        Markierungen; wird ein Sticker oder Paket gelöscht, auch die
+        Markierungen dafür. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.
       </p>
       <p>Eingesetzte Dienstleister:</p>
       <ul>
@@ -848,29 +884,32 @@ export function PrivacyEn() {
       <h3>Account</h3>
       <p>
         To see your stickers under “Meine Sticker”, share them in the gallery or
-        save stickers as packs, you create an account with an e-mail address and
-        a password. I store the e-mail address, whether it is confirmed, the
-        password only as a hash, and the times the account was created and
-        changed. I only send a link to confirm the address and, if you ask for
-        it, a link to set a new password; for this I use the e-mail service of
-        the cloud provider named above (data centre in Frankfurt). A strictly
+        save stickers as packs, you create an account: with your TikTok account
+        (see below) or with an e-mail address and a password; you can also add
+        an e-mail address and a password later. I store the e-mail address if
+        you provide one, whether it is confirmed, the password only as a hash,
+        and the times the account was created and changed. I only send a link to
+        confirm the address (also when you add it later) and, if you ask for it,
+        a link to set a new password; for this I use the e-mail service of the
+        cloud provider named above (data centre in Frankfurt). A strictly
         necessary cookie keeps you signed in for up to 90 days (§ 25 (2) no. 2
         TDDDG); I store neither your IP address nor your browser’s user agent
         with the session. The legal basis is Art. 6 (1) (b) GDPR. To stop anyone
         from trying out passwords, I count sign-in attempts per IP address, but
         only as a hash created with a secret key, which I delete after a day
         (Art. 6 (1) (f) GDPR, my legitimate interest in secure accounts). When
-        you sign up, sign in or request a link, the bot protection of the
-        hosting provider from section 3 also checks that the request comes from
-        a real browser: a script on the page evaluates technical features of
-        your browser and device and sends the result along with the request, and
-        the provider assesses it. I only learn whether the request counts as
-        automated, and I do not store that. The legal basis is my legitimate
-        interest in preventing accounts from being created in bulk and the
-        e-mail sending from being misused (Art. 6 (1) (f) GDPR); reading the
-        browser features is strictly necessary for this (§ 25 (2) no. 2 TDDDG).
+        you sign up, sign in, display a sign-in code, request a link or add an
+        e-mail address, the bot protection of the hosting provider from section
+        3 also checks that the request comes from a real browser: a script on
+        the page evaluates technical features of your browser and device and
+        sends the result along with the request, and the provider assesses it. I
+        only learn whether the request counts as automated, and I do not store
+        that. The legal basis is my legitimate interest in preventing accounts
+        from being created in bulk and the e-mail sending from being misused
+        (Art. 6 (1) (f) GDPR); reading the browser features is strictly
+        necessary for this (§ 25 (2) no. 2 TDDDG).
       </p>
-      <h3>Linking your TikTok account</h3>
+      <h3>Linking your TikTok account and signing in with TikTok</h3>
       <p>
         For your stickers to appear in your account, you link it once to your
         TikTok account: the website shows you a code, which you send to
@@ -880,25 +919,34 @@ export function PrivacyEn() {
         text. With your account I then store the hash of the conversation and
         the time of linking, and nothing else about your TikTok account. Used
         codes are kept for 30 days, so that an old message never matches a new
-        code. The legal basis is Art. 6 (1) (b) GDPR. Under “Meine Sticker” you
-        can sign out or delete your account. This also deletes your packs, the
-        link and all stickers from your conversation and takes them out of the
-        gallery.
+        code. You can also sign in directly with TikTok: the sign-in page shows
+        you a code, which you send to @stickerpulseapp. So that this code only
+        signs in the browser that displayed it, your browser stores a random
+        number for up to one hour in a strictly necessary cookie (§ 25 (2) no. 2
+        TDDDG); I only store a hash of it, together with the code and the time
+        the page last checked. Once the code arrives, you are signed in. If the
+        conversation does not belong to an account yet, I create one without an
+        e-mail address that consists only of the link. The legal basis is Art. 6
+        (1) (b) GDPR. Under “Meine Sticker” you can sign out or delete your
+        account. This also deletes your packs, the link and all stickers from
+        your conversation and takes them out of the gallery.
       </p>
       <h3>Sharing in the gallery</h3>
       <p>
         A sticker only appears in the gallery if you decide so: for a single
         sticker while signed in, or with the setting “Neue Sticker automatisch
         in der Galerie teilen” (share new stickers in the gallery
-        automatically), which you choose when linking and can change at any
-        time. For this I store that setting, when you confirmed the rules and
-        when a sticker was shared; the gallery does not say who shared a
-        sticker. How often and how recently a sticker was shared determines its
-        position. You can take it out again under “Meine Sticker” at any time.
-        The legal basis is again your request (Art. 6 (1) (b) GDPR). A sticker
-        may still show a person. If it shows you or you object to it being
-        published, I remove it: select it in the gallery and tap “Melden”
-        (report), or write to me at <EmailLink />.
+        automatically), which you choose when linking or after first signing in
+        with TikTok and can change at any time. For this I store that setting,
+        when you confirmed the rules and when a sticker was shared; the gallery
+        does not say who shared a sticker. Its position under “Beliebt”
+        (popular) is determined first by its number of likes (see below) and,
+        where those are equal, by how often and how recently it was shared. You
+        can take it out again under “Meine Sticker” at any time. The legal basis
+        is again your request (Art. 6 (1) (b) GDPR). A sticker may still show a
+        person. If it shows you or you object to it being published, I remove
+        it: select it in the gallery and tap “Melden” (report), or write to me
+        at <EmailLink />.
       </p>
       <h3>Labels and search</h3>
       <p>
@@ -965,21 +1013,41 @@ export function PrivacyEn() {
         While signed in, you can save selected stickers as a pack to download
         them again later. With your account I store the name you give the pack
         (at most 60 characters), which stickers it holds in which order, and
-        when you created and changed it. Only you can see your packs; they
-        publish nothing and change nothing in the gallery. A sticker only
-        appears in your pack while it is shared in the gallery or came from you.
-        Under “Meine Pakete” (my packs) you can take stickers out of a pack and
-        delete packs at any time; if you delete your account, I delete all your
-        packs. The legal basis is Art. 6 (1) (b) GDPR.
+        when you created and changed it. Only you can see your packs until you
+        make one public (see below); they change nothing in the gallery. A
+        sticker only appears in your pack while it is shared in the gallery or
+        came from you. Under “Meine Pakete” (my packs) you can take stickers out
+        of a pack and delete packs at any time; if you delete your account, I
+        delete all your packs. The legal basis is Art. 6 (1) (b) GDPR.
+      </p>
+      <h3>Public packs</h3>
+      <p>
+        One of your packs only becomes public if you decide so and confirm it.
+        For this I store since when it has been public. Others then see it under
+        “Sticker-Pakete” (sticker packs) and on its own page with its name, the
+        number of stickers and the number of likes, and can download it. They
+        only see stickers in it that are shared in the gallery, with their
+        labels from the gallery; stickers you have not shared and your private
+        labels stay hidden. Nowhere does it say that the pack comes from you.
+        Search engines may include the “Sticker-Pakete” list, but not the pages
+        of individual packs. Under StickerPulse’s rules, the name of a public
+        pack does not name private individuals and contains no @ accounts,
+        contact details or links. If a pack breaks these rules, I hide it after
+        a report (“Paket melden”, report pack, on its page, or to <EmailLink />
+        ): it is then no longer public but stays in your account. Under “Meine
+        Pakete” you can make a pack private again at any time. The legal basis
+        is your request (Art. 6 (1) (b) GDPR).
       </p>
       <h3>Likes</h3>
       <p>
-        While signed in, you can like stickers in the gallery. With your account
-        I store which stickers you liked and when. Others only see how many
-        likes a sticker has in total, not who liked it; likes do not change the
-        order of the gallery. You can take a like back at any time. If you
-        delete your account, I delete all your likes; if a sticker is deleted,
-        its likes go with it. The legal basis is Art. 6 (1) (b) GDPR.
+        While signed in, you can like stickers in the gallery and public packs.
+        With your account I store which stickers and packs you liked and when.
+        Others only see how many likes a sticker or pack has in total, not who
+        liked it; this also applies to the owner of a pack. Under “Beliebt”
+        (popular), the stickers and packs with the most likes come first. You
+        can take a like back at any time. If you delete your account, I delete
+        all your likes; if a sticker or pack is deleted, its likes go with it.
+        The legal basis is Art. 6 (1) (b) GDPR.
       </p>
       <p>Service providers:</p>
       <ul>
