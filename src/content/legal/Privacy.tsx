@@ -399,19 +399,21 @@ export function PrivacyDe() {
       <p>
         In die Galerie kommt ein Sticker nur, wenn Sie es so entscheiden:
         angemeldet für einen einzelnen Sticker oder mit der Einstellung „Neue
-        Sticker automatisch in der Galerie teilen“, die Sie beim Verknüpfen oder
-        nach dem ersten Anmelden mit TikTok wählen und jederzeit ändern können.
-        Gespeichert werden dazu diese Einstellung, wann Sie die Regeln bestätigt
-        haben und wann ein Sticker geteilt wurde; in der Galerie steht nicht,
-        wer einen Sticker geteilt hat. Seine Position unter „Beliebt“ bestimmt
-        zuerst die Zahl der Markierungen mit „Gefällt mir“ (siehe unten), bei
-        gleich vielen, wie oft und wie kürzlich er geteilt wurde. Unter „Meine
-        Sticker“ können Sie ihn jederzeit wieder herausnehmen. Rechtsgrundlage
-        ist auch hier Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO). Ein Sticker
-        kann trotzdem eine Person zeigen. Zeigt er Sie oder widersprechen Sie
-        seiner Veröffentlichung, entferne ich ihn: Wählen Sie ihn in der Galerie
-        aus und tippen Sie auf „Melden“, oder schreiben Sie mir an <EmailLink />
-        .
+        Sticker automatisch in der Galerie teilen“. Sie ist voreingestellt und
+        gilt zusammen mit den Regeln von StickerPulse, sobald Sie den Code
+        schicken, der Ihr Konto anlegt oder Ihr TikTok-Konto verknüpft (darauf
+        weist die Seite direkt am Code hin); unter „Meine Sticker“ können Sie
+        sie jederzeit abschalten. Gespeichert werden dazu diese Einstellung,
+        wann Sie die Regeln bestätigt haben und wann ein Sticker geteilt wurde;
+        in der Galerie steht nicht, wer einen Sticker geteilt hat. Seine
+        Position unter „Beliebt“ bestimmt zuerst die Zahl der Markierungen mit
+        „Gefällt mir“ (siehe unten), bei gleich vielen, wie oft und wie kürzlich
+        er geteilt wurde. Unter „Meine Sticker“ können Sie ihn jederzeit wieder
+        herausnehmen. Rechtsgrundlage ist auch hier Ihre Anfrage (Art. 6 Abs. 1
+        lit. b DSGVO). Ein Sticker kann trotzdem eine Person zeigen. Zeigt er
+        Sie oder widersprechen Sie seiner Veröffentlichung, entferne ich ihn:
+        Wählen Sie ihn in der Galerie aus und tippen Sie auf „Melden“, oder
+        schreiben Sie mir an <EmailLink />.
       </p>
       <h3>Stichwörter und Suche</h3>
       <p>
@@ -936,17 +938,19 @@ export function PrivacyEn() {
         A sticker only appears in the gallery if you decide so: for a single
         sticker while signed in, or with the setting “Neue Sticker automatisch
         in der Galerie teilen” (share new stickers in the gallery
-        automatically), which you choose when linking or after first signing in
-        with TikTok and can change at any time. For this I store that setting,
-        when you confirmed the rules and when a sticker was shared; the gallery
-        does not say who shared a sticker. Its position under “Beliebt”
-        (popular) is determined first by its number of likes (see below) and,
-        where those are equal, by how often and how recently it was shared. You
-        can take it out again under “Meine Sticker” at any time. The legal basis
-        is again your request (Art. 6 (1) (b) GDPR). A sticker may still show a
-        person. If it shows you or you object to it being published, I remove
-        it: select it in the gallery and tap “Melden” (report), or write to me
-        at <EmailLink />.
+        automatically). It is on by default and applies, together with
+        StickerPulse’s rules, as soon as you send the code that creates your
+        account or links your TikTok account (the page says so right next to the
+        code); you can turn it off under “Meine Sticker” at any time. For this I
+        store that setting, when you confirmed the rules and when a sticker was
+        shared; the gallery does not say who shared a sticker. Its position
+        under “Beliebt” (popular) is determined first by its number of likes
+        (see below) and, where those are equal, by how often and how recently it
+        was shared. You can take it out again under “Meine Sticker” at any time.
+        The legal basis is again your request (Art. 6 (1) (b) GDPR). A sticker
+        may still show a person. If it shows you or you object to it being
+        published, I remove it: select it in the gallery and tap “Melden”
+        (report), or write to me at <EmailLink />.
       </p>
       <h3>Labels and search</h3>
       <p>
