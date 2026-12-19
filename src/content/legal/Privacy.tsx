@@ -343,57 +343,58 @@ export function PrivacyDe() {
       <h3>Konto</h3>
       <p>
         Um Ihre Sticker unter „Meine Sticker“ zu sehen, sie in der Galerie zu
-        teilen oder Sticker als Pakete zu speichern, legen Sie ein Konto an: mit
-        Ihrem TikTok-Konto (siehe unten) oder mit E-Mail-Adresse und Passwort;
-        E-Mail-Adresse und Passwort können Sie auch später hinzufügen. Ich
-        speichere die E-Mail-Adresse, wenn Sie eine angeben, ob sie bestätigt
-        ist, das Passwort nur als Hashwert sowie die Zeitpunkte, zu denen das
-        Konto angelegt und geändert wurde. An die Adresse schicke ich nur einen
-        Link zum Bestätigen (auch wenn Sie sie später hinzufügen) und, wenn Sie
-        es anfordern, einen Link für ein neues Passwort; dafür nutze ich den
-        E-Mail-Versanddienst des genannten Cloud-Anbieters (Rechenzentrum in
-        Frankfurt). Angemeldet hält Sie ein technisch notwendiges Cookie für bis
-        zu 90 Tage (§ 25 Abs. 2 Nr. 2 TDDDG); zur Sitzung speichere ich weder
-        IP-Adresse noch Browserkennung. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b
-        DSGVO. Damit niemand Passwörter durchprobiert, zähle ich Anmeldeversuche
-        je IP-Adresse, aber nur als mit einem geheimen Schlüssel gebildeten
-        Hashwert, den ich nach einem Tag lösche (Art. 6 Abs. 1 lit. f DSGVO,
-        mein berechtigtes Interesse an sicheren Konten). Beim Registrieren,
-        Anmelden, Anzeigen eines Anmelde-Codes, Anfordern eines Links und
-        Hinzufügen einer E-Mail-Adresse prüft außerdem der Bot-Schutz des
-        Hosting-Dienstleisters aus Abschnitt 3, ob die Anfrage aus einem echten
-        Browser kommt: Ein Skript auf der Seite wertet technische Merkmale Ihres
-        Browsers und Geräts aus und schickt das Ergebnis mit der Anfrage mit,
-        der Dienstleister bewertet es. Ich erfahre nur, ob die Anfrage als
-        automatisiert gilt, und speichere das nicht. Rechtsgrundlage ist mein
-        berechtigtes Interesse, das massenhafte Anlegen von Konten und den
-        Missbrauch des Mailversands zu verhindern (Art. 6 Abs. 1 lit. f DSGVO);
-        das Auslesen der Browsermerkmale ist dafür unbedingt erforderlich (§ 25
-        Abs. 2 Nr. 2 TDDDG).
+        teilen oder Sticker als Pakete zu speichern, brauchen Sie ein Konto. Es
+        entsteht mit Ihrem TikTok-Konto (siehe unten); E-Mail-Adresse und
+        Passwort können Sie danach hinzufügen, um sich auch ohne TikTok
+        anzumelden. Ältere Konten wurden zum Teil mit E-Mail-Adresse und
+        Passwort angelegt. Ich speichere die E-Mail-Adresse, wenn Sie eine
+        angeben, ob sie bestätigt ist, das Passwort nur als Hashwert sowie die
+        Zeitpunkte, zu denen das Konto angelegt und geändert wurde. An die
+        Adresse schicke ich nur einen Link zum Bestätigen (auch wenn Sie sie
+        später hinzufügen) und, wenn Sie es anfordern, einen Link für ein neues
+        Passwort; dafür nutze ich den E-Mail-Versanddienst des genannten
+        Cloud-Anbieters (Rechenzentrum in Frankfurt). Angemeldet hält Sie ein
+        technisch notwendiges Cookie für bis zu 90 Tage (§ 25 Abs. 2 Nr. 2
+        TDDDG); zur Sitzung speichere ich weder IP-Adresse noch Browserkennung.
+        Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Damit niemand Passwörter
+        durchprobiert, zähle ich Anmeldeversuche je IP-Adresse, aber nur als mit
+        einem geheimen Schlüssel gebildeten Hashwert, den ich nach einem Tag
+        lösche (Art. 6 Abs. 1 lit. f DSGVO, mein berechtigtes Interesse an
+        sicheren Konten). Beim Anmelden, Anzeigen eines Anmelde-Codes, Anfordern
+        eines Links und Hinzufügen einer E-Mail-Adresse prüft außerdem der
+        Bot-Schutz des Hosting-Dienstleisters aus Abschnitt 3, ob die Anfrage
+        aus einem echten Browser kommt: Ein Skript auf der Seite wertet
+        technische Merkmale Ihres Browsers und Geräts aus und schickt das
+        Ergebnis mit der Anfrage mit, der Dienstleister bewertet es. Ich erfahre
+        nur, ob die Anfrage als automatisiert gilt, und speichere das nicht.
+        Rechtsgrundlage ist mein berechtigtes Interesse, das massenhafte Anlegen
+        von Konten und den Missbrauch des Mailversands zu verhindern (Art. 6
+        Abs. 1 lit. f DSGVO); das Auslesen der Browsermerkmale ist dafür
+        unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).
       </p>
-      <h3>TikTok-Konto verknüpfen und mit TikTok anmelden</h3>
+      <h3>Mit TikTok anmelden und TikTok-Konto verknüpfen</h3>
       <p>
-        Damit Ihre Sticker in Ihrem Konto erscheinen, verknüpfen Sie es einmal
-        mit Ihrem TikTok-Konto: Die Website zeigt Ihnen einen Code, den Sie
-        @stickerpulseapp auf TikTok schicken. Der Dienst aus dem Abschnitt
+        Angemeldet wird mit TikTok: Die Anmeldeseite zeigt Ihnen einen Code, den
+        Sie @stickerpulseapp auf TikTok schicken. Der Dienst aus dem Abschnitt
         „Sticker per Nachricht“ erkennt den Code in Ihrer Nachricht und meldet
         der Website nur den Code und die Unterhaltung, den übrigen Text
         speichere ich nicht. Zu Ihrem Konto speichere ich dann den Hashwert der
         Unterhaltung und den Zeitpunkt der Verknüpfung, über Ihr TikTok-Konto
-        sonst nichts. Benutzte Codes bewahre ich 30 Tage auf, damit eine alte
-        Nachricht keinen neuen Code trifft. Sie können sich auch direkt mit
-        TikTok anmelden: Die Anmeldeseite zeigt Ihnen einen Code, den Sie
-        @stickerpulseapp schicken. Damit dieser Code nur den Browser anmeldet,
-        der ihn angezeigt hat, speichert Ihr Browser dafür eine Zufallszahl für
-        bis zu eine Stunde in einem technisch notwendigen Cookie (§ 25 Abs. 2
-        Nr. 2 TDDDG); ich speichere davon nur einen Hashwert, zusammen mit dem
-        Code und dem Zeitpunkt, zu dem die Seite zuletzt nachgefragt hat. Kommt
-        der Code an, sind Sie angemeldet. Gehört die Unterhaltung noch zu keinem
+        sonst nichts; so erscheinen Ihre Sticker in Ihrem Konto. Benutzte Codes
+        bewahre ich 30 Tage auf, damit eine alte Nachricht keinen neuen Code
+        trifft. Damit ein Anmelde-Code nur den Browser anmeldet, der ihn
+        angezeigt hat, speichert Ihr Browser dafür eine Zufallszahl für bis zu
+        eine Stunde in einem technisch notwendigen Cookie (§ 25 Abs. 2 Nr. 2
+        TDDDG); ich speichere davon nur einen Hashwert, zusammen mit dem Code
+        und dem Zeitpunkt, zu dem die Seite zuletzt nachgefragt hat. Kommt der
+        Code an, sind Sie angemeldet. Gehört die Unterhaltung noch zu keinem
         Konto, lege ich eines ohne E-Mail-Adresse an, das nur aus der
-        Verknüpfung besteht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.
-        Unter „Meine Sticker“ können Sie sich abmelden oder Ihr Konto löschen.
-        Dabei lösche ich auch Ihre Pakete, die Verknüpfung und alle Sticker aus
-        Ihrer Unterhaltung und nehme sie aus der Galerie.
+        Verknüpfung besteht. Ältere Konten mit E-Mail-Adresse verknüpfen ihr
+        TikTok-Konto einmal auf dieselbe Weise mit einem Code. Rechtsgrundlage
+        ist Art. 6 Abs. 1 lit. b DSGVO. Unter „Meine Sticker“ können Sie sich
+        abmelden oder Ihr Konto löschen. Dabei lösche ich auch Ihre Pakete, die
+        Verknüpfung und alle Sticker aus Ihrer Unterhaltung und nehme sie aus
+        der Galerie.
       </p>
       <h3>Teilen in der Galerie</h3>
       <p>
@@ -886,52 +887,53 @@ export function PrivacyEn() {
       <h3>Account</h3>
       <p>
         To see your stickers under “Meine Sticker”, share them in the gallery or
-        save stickers as packs, you create an account: with your TikTok account
-        (see below) or with an e-mail address and a password; you can also add
-        an e-mail address and a password later. I store the e-mail address if
-        you provide one, whether it is confirmed, the password only as a hash,
-        and the times the account was created and changed. I only send a link to
-        confirm the address (also when you add it later) and, if you ask for it,
-        a link to set a new password; for this I use the e-mail service of the
-        cloud provider named above (data centre in Frankfurt). A strictly
-        necessary cookie keeps you signed in for up to 90 days (§ 25 (2) no. 2
-        TDDDG); I store neither your IP address nor your browser’s user agent
-        with the session. The legal basis is Art. 6 (1) (b) GDPR. To stop anyone
-        from trying out passwords, I count sign-in attempts per IP address, but
-        only as a hash created with a secret key, which I delete after a day
-        (Art. 6 (1) (f) GDPR, my legitimate interest in secure accounts). When
-        you sign up, sign in, display a sign-in code, request a link or add an
-        e-mail address, the bot protection of the hosting provider from section
-        3 also checks that the request comes from a real browser: a script on
-        the page evaluates technical features of your browser and device and
-        sends the result along with the request, and the provider assesses it. I
-        only learn whether the request counts as automated, and I do not store
-        that. The legal basis is my legitimate interest in preventing accounts
-        from being created in bulk and the e-mail sending from being misused
-        (Art. 6 (1) (f) GDPR); reading the browser features is strictly
-        necessary for this (§ 25 (2) no. 2 TDDDG).
+        save stickers as packs, you need an account. It is created with your
+        TikTok account (see below); you can add an e-mail address and a password
+        afterwards to sign in without TikTok as well. Some older accounts were
+        created with an e-mail address and a password. I store the e-mail
+        address if you provide one, whether it is confirmed, the password only
+        as a hash, and the times the account was created and changed. I only
+        send a link to confirm the address (also when you add it later) and, if
+        you ask for it, a link to set a new password; for this I use the e-mail
+        service of the cloud provider named above (data centre in Frankfurt). A
+        strictly necessary cookie keeps you signed in for up to 90 days (§ 25
+        (2) no. 2 TDDDG); I store neither your IP address nor your browser’s
+        user agent with the session. The legal basis is Art. 6 (1) (b) GDPR. To
+        stop anyone from trying out passwords, I count sign-in attempts per IP
+        address, but only as a hash created with a secret key, which I delete
+        after a day (Art. 6 (1) (f) GDPR, my legitimate interest in secure
+        accounts). When you sign in, display a sign-in code, request a link or
+        add an e-mail address, the bot protection of the hosting provider from
+        section 3 also checks that the request comes from a real browser: a
+        script on the page evaluates technical features of your browser and
+        device and sends the result along with the request, and the provider
+        assesses it. I only learn whether the request counts as automated, and I
+        do not store that. The legal basis is my legitimate interest in
+        preventing accounts from being created in bulk and the e-mail sending
+        from being misused (Art. 6 (1) (f) GDPR); reading the browser features
+        is strictly necessary for this (§ 25 (2) no. 2 TDDDG).
       </p>
-      <h3>Linking your TikTok account and signing in with TikTok</h3>
+      <h3>Signing in with TikTok and linking your TikTok account</h3>
       <p>
-        For your stickers to appear in your account, you link it once to your
-        TikTok account: the website shows you a code, which you send to
-        @stickerpulseapp on TikTok. The service from the section “Stickers by
-        direct message” finds the code in your message and reports only the code
-        and the conversation to the website; I do not store the rest of the
-        text. With your account I then store the hash of the conversation and
-        the time of linking, and nothing else about your TikTok account. Used
-        codes are kept for 30 days, so that an old message never matches a new
-        code. You can also sign in directly with TikTok: the sign-in page shows
-        you a code, which you send to @stickerpulseapp. So that this code only
-        signs in the browser that displayed it, your browser stores a random
-        number for up to one hour in a strictly necessary cookie (§ 25 (2) no. 2
-        TDDDG); I only store a hash of it, together with the code and the time
-        the page last checked. Once the code arrives, you are signed in. If the
-        conversation does not belong to an account yet, I create one without an
-        e-mail address that consists only of the link. The legal basis is Art. 6
-        (1) (b) GDPR. Under “Meine Sticker” you can sign out or delete your
-        account. This also deletes your packs, the link and all stickers from
-        your conversation and takes them out of the gallery.
+        You sign in with TikTok: the sign-in page shows you a code, which you
+        send to @stickerpulseapp on TikTok. The service from the section
+        “Stickers by direct message” finds the code in your message and reports
+        only the code and the conversation to the website; I do not store the
+        rest of the text. With your account I then store the hash of the
+        conversation and the time of linking, and nothing else about your TikTok
+        account; this is how your stickers appear in your account. Used codes
+        are kept for 30 days, so that an old message never matches a new code.
+        So that a sign-in code only signs in the browser that displayed it, your
+        browser stores a random number for up to one hour in a strictly
+        necessary cookie (§ 25 (2) no. 2 TDDDG); I only store a hash of it,
+        together with the code and the time the page last checked. Once the code
+        arrives, you are signed in. If the conversation does not belong to an
+        account yet, I create one without an e-mail address that consists only
+        of the link. Older accounts with an e-mail address link their TikTok
+        account once in the same way, with a code. The legal basis is Art. 6 (1)
+        (b) GDPR. Under “Meine Sticker” you can sign out or delete your account.
+        This also deletes your packs, the link and all stickers from your
+        conversation and takes them out of the gallery.
       </p>
       <h3>Sharing in the gallery</h3>
       <p>
