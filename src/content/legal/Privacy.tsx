@@ -509,8 +509,8 @@ export function PrivacyDe() {
         Seiten einzelner Pakete nicht. Nach den Regeln von StickerPulse nennt
         der Name eines öffentlichen Pakets keine Privatpersonen und enthält
         keine @-Konten, Kontaktdaten oder Links. Verstößt ein Paket dagegen,
-        blende ich es nach einer Meldung aus („Paket melden“ auf seiner Seite
-        oder an <EmailLink />
+        blende ich es nach einer Meldung aus („Melden“ in seinem Menü unter
+        „Pakete“, „Paket melden“ auf seiner Seite oder an <EmailLink />
         ): Es ist dann nicht mehr öffentlich, bleibt aber in Ihrem Konto. Unter
         „Meine Pakete“ können Sie ein Paket jederzeit wieder privat machen.
         Rechtsgrundlage ist Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO).
@@ -1039,7 +1039,8 @@ export function PrivacyEn() {
         of individual packs. Under StickerPulse’s rules, the name of a public
         pack does not name private individuals and contains no @ accounts,
         contact details or links. If a pack breaks these rules, I hide it after
-        a report (“Paket melden”, report pack, on its page, or to <EmailLink />
+        a report (“Melden” in its menu under “Pakete” or “Paket melden” on its
+        page, both meaning report, or to <EmailLink />
         ): it is then no longer public but stays in your account. Under “Meine
         Pakete” you can make a pack private again at any time. The legal basis
         is your request (Art. 6 (1) (b) GDPR).
