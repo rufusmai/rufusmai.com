@@ -412,8 +412,8 @@ export function PrivacyDe() {
         herausnehmen. Rechtsgrundlage ist auch hier Ihre Anfrage (Art. 6 Abs. 1
         lit. b DSGVO). Ein Sticker kann trotzdem eine Person zeigen. Zeigt er
         Sie oder widersprechen Sie seiner Veröffentlichung, entferne ich ihn:
-        Wählen Sie ihn in der Galerie aus und tippen Sie auf „Melden“, oder
-        schreiben Sie mir an <EmailLink />.
+        Halten Sie ihn in der Galerie gedrückt (am Computer: Rechtsklick) und
+        tippen Sie auf „Melden“, oder schreiben Sie mir an <EmailLink />.
       </p>
       <h3>Stichwörter und Suche</h3>
       <p>
@@ -949,8 +949,8 @@ export function PrivacyEn() {
         was shared. You can take it out again under “Meine Sticker” at any time.
         The legal basis is again your request (Art. 6 (1) (b) GDPR). A sticker
         may still show a person. If it shows you or you object to it being
-        published, I remove it: select it in the gallery and tap “Melden”
-        (report), or write to me at <EmailLink />.
+        published, I remove it: press and hold it in the gallery (on a computer:
+        right-click) and tap “Melden” (report), or write to me at <EmailLink />.
       </p>
       <h3>Labels and search</h3>
       <p>
