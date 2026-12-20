@@ -19,43 +19,61 @@ export default function proxy(request: NextRequest) {
     return NextResponse.redirect(canonicalUrl, 308);
   }
 
+  const hasLocale = hasLocalePrefix(request.nextUrl.pathname);
+
   const legacyRedirect = getLegacyRedirect(request);
   if (legacyRedirect) {
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = legacyRedirect;
-    return NextResponse.redirect(redirectUrl, 308);
+    const response = NextResponse.redirect(redirectUrl, 308);
+    return hasLocale ? response : varyByLanguage(response);
   }
 
-  return intlMiddleware(request);
+  const response = intlMiddleware(request);
+
+  // A path with a locale always leads to the same place (e.g. /de/imprint to
+  // /de/impressum), so that redirect is permanent. Without one, next-intl
+  // picks the language per visitor and its redirect stays temporary (307):
+  // the NEXT_LOCALE cookie, then Accept-Language, else English, so crawlers
+  // without either always land on /en.
+  return hasLocale ? toPermanent(response) : varyByLanguage(response);
 }
 
 export const config = {
   // Skip paths that should not be internationalized: API routes, the Umami
-  // proxy, Next.js internals, the generated Apple icon and all paths with a
-  // dot (e.g. favicon.ico)
-  matcher: '/((?!api|stats|_next|_vercel|apple-icon|.*\\..*).*)',
+  // proxy, Next.js internals, the old Nuxt assets (answered with 410 by
+  // app/%5Fnuxt), the generated icons and all paths with a dot (e.g.
+  // favicon.ico, icon.svg, apple-touch-icon.png)
+  matcher:
+    '/((?!(?:api|stats|_next|_vercel|_nuxt|apple-icon|icon)(?:/|$)|.*\\..*).*)',
 };
 
 /**
  * Links without a locale prefix (the old site, demo.rufusmai.com and the other
  * rufusmai sites) are sent to the translated page in the visitor's language.
- * Projects under a former slug are sent to their current one.
+ * Projects under a former slug are sent to their current one, and the old
+ * project overview to the consulting page, which lists all client projects.
  */
 function getLegacyRedirect(request: NextRequest) {
   const pathname = request.nextUrl.pathname.replace(/\/$/, '') || '/';
-  const project = /^(?:\/(de|en))?\/(?:projects|projekte)\/([a-z0-9-]+)$/.exec(
-    pathname
-  );
+  const project =
+    /^(?:\/(de|en))?\/(?:projects|projekte)(?:\/([a-z0-9-]+))?$/.exec(pathname);
 
   if (project) {
     const [, locale, slug] = project;
-    const renamed = RENAMED_PROJECTS[slug];
-    if (locale && !renamed) return null;
+    const renamed = slug && RENAMED_PROJECTS[slug];
+    if (locale && slug && !renamed) return null;
 
-    return getPathname({
+    const target = getPathname({
       locale: isLocale(locale) ? locale : resolveLocale(request),
-      href: { pathname: '/projects/[slug]', params: { slug: renamed ?? slug } },
+      href: slug
+        ? {
+            pathname: '/projects/[slug]',
+            params: { slug: renamed || slug },
+          }
+        : '/consulting',
     });
+    return target === pathname ? null : target;
   }
 
   const target = LEGACY_PATHS[pathname];
@@ -69,14 +87,18 @@ const RENAMED_PROJECTS: Record<string, string> = {
   'ludwig-space': 'behncke-gallery',
 };
 
+/** Pages of the former sites without a locale prefix, and where they live now */
 const LEGACY_PATHS: Record<
   string,
-  '/consulting' | '/contact' | '/imprint' | '/privacy'
+  '/' | '/consulting' | '/contact' | '/imprint' | '/privacy'
 > = {
+  // The Nuxt site's sign-in callback, which only led on to the home page
+  '/login': '/',
   '/services': '/consulting',
-  '/projects': '/consulting',
   '/contact': '/contact',
   '/kontakt': '/contact',
+  // The first site's "message sent" page
+  '/sent': '/contact',
   '/impressum': '/imprint',
   '/imprint': '/imprint',
   '/datenschutz': '/privacy',
@@ -103,4 +125,24 @@ function resolveLocale(request: NextRequest): Locale {
 
 function isLocale(value: unknown): value is Locale {
   return routing.locales.includes(value as Locale);
+}
+
+/** Whether the path starts with a locale, e.g. /de or /en/contact */
+function hasLocalePrefix(pathname: string) {
+  return isLocale(pathname.split('/')[1]);
+}
+
+/** next-intl redirects with 307; the same redirect as 308 */
+function toPermanent(response: NextResponse) {
+  if (response.status !== 307) return response;
+  return new NextResponse(null, { status: 308, headers: response.headers });
+}
+
+/**
+ * The response depends on the visitor's language, so caches must keep one
+ * per Accept-Language and NEXT_LOCALE cookie.
+ */
+function varyByLanguage(response: NextResponse) {
+  response.headers.append('Vary', 'Accept-Language, Cookie');
+  return response;
 }
