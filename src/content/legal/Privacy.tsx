@@ -293,7 +293,11 @@ export function PrivacyDe() {
       </p>
       <h3>Besuch der Website</h3>
       <p>
-        StickerPulse nutzt keine Reichweitenmessung. Cookies setzt es nur, wenn
+        Für anonyme Besuchsstatistiken nutzt StickerPulse dieselbe Umami-Instanz
+        wie rufusmai.com, siehe <a href="#rufusmai-com">Abschnitt 5</a>. Die
+        Kennung in Links zu einzelnen Stickern und Links zum Zurücksetzen des
+        Passworts werden vorher aus den erfassten Adressen entfernt, Seiten von
+        Paketen ohne deren Namen erfasst. Cookies setzt StickerPulse nur, wenn
         Sie sich anmelden (siehe unten) oder die Sprache wechseln: Dann wird
         Ihre Wahl im Cookie <code>NEXT_LOCALE</code> gespeichert (§ 25 Abs. 2
         Nr. 2 TDDDG). Welche Sticker Sie auswählen, speichert nur Ihr Browser in
@@ -843,8 +847,12 @@ export function PrivacyEn() {
       </p>
       <h3>Visiting the website</h3>
       <p>
-        StickerPulse uses no analytics. It only sets cookies when you sign in
-        (see below) or switch the language: then your choice is stored in the{' '}
+        For anonymous visitor statistics StickerPulse uses the same Umami
+        instance as rufusmai.com, see <a href="#rufusmai-com">section 5</a>. The
+        ID in links to single stickers and password reset links are removed from
+        the recorded addresses first, and pack pages are recorded without their
+        names. StickerPulse only sets cookies when you sign in (see below) or
+        switch the language: then your choice is stored in the{' '}
         <code>NEXT_LOCALE</code> cookie (§ 25 (2) no. 2 TDDDG). The stickers you
         select are stored only in your browser’s local storage, so the selection
         survives a reload (§ 25 (2) no. 2 TDDDG). It is only transmitted if you
