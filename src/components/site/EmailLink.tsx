@@ -10,8 +10,9 @@ const onClient = () => true;
 const onServer = () => false;
 
 /**
- * The contact address of the page's language as a mailto link, kept out of
- * the page's HTML. On the server, and until the page is hydrated, it is
+ * The contact address of the page's language (or the address `to`, e.g.
+ * StickerPulse's reports) as a mailto link, kept out of the page's HTML. On
+ * the server, and until the page is hydrated, it is
  * rendered without its @, which CSS draws: it reads right, but neither the
  * HTML nor a copy of it holds the address. Once hydrated it is a real link.
  * Crawlers that run scripts (search engines) still see it; harvesters that
@@ -20,11 +21,16 @@ const onServer = () => false;
 export function EmailLink({
   className,
   children,
+  to,
 }: {
   className?: string;
   children?: React.ReactNode;
+  /** Another address than the contact address, in two parts (`@/content/email`) */
+  to?: { user: string; domain: string };
 }) {
-  const user = email.user[useLocale()];
+  const contact = email.user[useLocale()];
+  const user = to?.user ?? contact;
+  const domain = to?.domain ?? email.domain;
   const hydrated = useSyncExternalStore(subscribe, onClient, onServer);
 
   // The address in one span, so a flex `className` doesn't space its parts
@@ -35,16 +41,16 @@ export function EmailLink({
         <span>
           {user}
           <span className="before:content-['@']" />
-          {email.domain}
+          {domain}
         </span>
       </span>
     );
   }
   return (
-    <a href={`mailto:${user}@${email.domain}`} className={className}>
+    <a href={`mailto:${user}@${domain}`} className={className}>
       {children}
       <span>
-        {user}@{email.domain}
+        {user}@{domain}
       </span>
     </a>
   );

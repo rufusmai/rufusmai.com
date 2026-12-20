@@ -1,4 +1,5 @@
 import { EmailLink } from '@/components/site/EmailLink';
+import { stickerPulseReports } from '@/content/email';
 import { profile } from '@/content/profile';
 import { Link } from '@/i18n/routing';
 
@@ -43,10 +44,11 @@ export function ImprintDe() {
         Zeigt ein Sticker auf stickerpulse.app rechtswidrige Inhalte oder
         verletzt er Ihre Rechte, etwa am eigenen Bild oder als Urheberin oder
         Urheber, halten Sie ihn dort gedrückt (am Computer: Rechtsklick) und
-        tippen Sie auf „Melden“. Das öffnet eine vorbereitete E-Mail an dieselbe
-        Adresse. Sie können mir auch direkt schreiben, mit einem Link oder
-        Screenshot des Stickers und den oben genannten Angaben. Betroffene
-        Sticker blende ich in der Regel innerhalb von 48 Stunden aus.
+        tippen Sie auf „Melden“. Das öffnet eine vorbereitete E-Mail an{' '}
+        <EmailLink to={stickerPulseReports} />. Sie können auch direkt dorthin
+        schreiben, mit einem Link oder Screenshot des Stickers und den oben
+        genannten Angaben. Betroffene Sticker blende ich in der Regel innerhalb
+        von 48 Stunden aus.
       </p>
 
       <h2>Umsatzsteuer</h2>
@@ -136,9 +138,10 @@ export function ImprintEn() {
         If a sticker on stickerpulse.app shows illegal content or infringes your
         rights, for example to your own image or as its author, press and hold
         it there (on a computer: right-click) and tap “Melden” (report). This
-        opens a prepared e-mail to the same address. You can also write to me
-        directly with a link to or screenshot of the sticker and the information
-        listed above. I usually hide affected stickers within 48 hours.
+        opens a prepared e-mail to <EmailLink to={stickerPulseReports} />. You
+        can also write there directly with a link to or screenshot of the
+        sticker and the information listed above. I usually hide affected
+        stickers within 48 hours.
       </p>
 
       <h2>VAT</h2>
