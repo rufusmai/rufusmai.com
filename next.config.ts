@@ -8,12 +8,16 @@ const nextConfig: NextConfig = {
   // AVIF where the browser takes it (about a third smaller than WebP for
   // photos), WebP otherwise
   images: { formats: ['image/avif', 'image/webp'] },
-  // Serve Umami first-party from /stats.
   rewrites: () => [
+    // Serve Umami first-party from /stats.
     {
       source: '/stats/:match*',
       destination: 'https://analytics.rufusmai.com/:match*',
     },
+    // Browsers and crawlers ask for the Apple touch icon at these fixed paths
+    // without reading the page's <link>; answer with the generated icon.
+    { source: '/apple-touch-icon.png', destination: '/apple-icon' },
+    { source: '/apple-touch-icon-precomposed.png', destination: '/apple-icon' },
   ],
 };
 
