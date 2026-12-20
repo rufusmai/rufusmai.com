@@ -350,32 +350,33 @@ export function PrivacyDe() {
         Um Ihre Sticker unter „Meine Sticker“ zu sehen, sie in der Galerie zu
         teilen oder Sticker als Pakete zu speichern, brauchen Sie ein Konto. Es
         entsteht mit Ihrem TikTok-Konto (siehe unten); E-Mail-Adresse und
-        Passwort können Sie danach hinzufügen, um sich auch ohne TikTok
-        anzumelden. Ältere Konten wurden zum Teil mit E-Mail-Adresse und
-        Passwort angelegt. Ich speichere die E-Mail-Adresse, wenn Sie eine
-        angeben, ob sie bestätigt ist, das Passwort nur als Hashwert sowie die
-        Zeitpunkte, zu denen das Konto angelegt und geändert wurde. An die
-        Adresse schicke ich nur einen Link zum Bestätigen (auch wenn Sie sie
-        später hinzufügen) und, wenn Sie es anfordern, einen Link für ein neues
-        Passwort; dafür nutze ich den E-Mail-Versanddienst des genannten
-        Cloud-Anbieters (Rechenzentrum in Frankfurt). Angemeldet hält Sie ein
-        technisch notwendiges Cookie für bis zu 90 Tage (§ 25 Abs. 2 Nr. 2
-        TDDDG); zur Sitzung speichere ich weder IP-Adresse noch Browserkennung.
-        Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Damit niemand Passwörter
-        durchprobiert, zähle ich Anmeldeversuche je IP-Adresse, aber nur als mit
-        einem geheimen Schlüssel gebildeten Hashwert, den ich nach einem Tag
-        lösche (Art. 6 Abs. 1 lit. f DSGVO, mein berechtigtes Interesse an
-        sicheren Konten). Beim Anmelden, Anzeigen eines Anmelde-Codes, Anfordern
-        eines Links und Hinzufügen einer E-Mail-Adresse prüft außerdem der
-        Bot-Schutz des Hosting-Dienstleisters aus Abschnitt 3, ob die Anfrage
-        aus einem echten Browser kommt: Ein Skript auf der Seite wertet
-        technische Merkmale Ihres Browsers und Geräts aus und schickt das
-        Ergebnis mit der Anfrage mit, der Dienstleister bewertet es. Ich erfahre
-        nur, ob die Anfrage als automatisiert gilt, und speichere das nicht.
-        Rechtsgrundlage ist mein berechtigtes Interesse, das massenhafte Anlegen
-        von Konten und den Missbrauch des Mailversands zu verhindern (Art. 6
-        Abs. 1 lit. f DSGVO); das Auslesen der Browsermerkmale ist dafür
-        unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).
+        Passwort oder Ihr Google-Konto (siehe „Mit Google anmelden“) können Sie
+        danach hinzufügen, um sich auch ohne TikTok anzumelden. Ältere Konten
+        wurden zum Teil mit E-Mail-Adresse und Passwort angelegt. Ich speichere
+        die E-Mail-Adresse, wenn Sie eine angeben, ob sie bestätigt ist, das
+        Passwort nur als Hashwert sowie die Zeitpunkte, zu denen das Konto
+        angelegt und geändert wurde. An die Adresse schicke ich nur einen Link
+        zum Bestätigen (auch wenn Sie sie später hinzufügen) und, wenn Sie es
+        anfordern, einen Link für ein neues Passwort; dafür nutze ich den
+        E-Mail-Versanddienst des genannten Cloud-Anbieters (Rechenzentrum in
+        Frankfurt). Angemeldet hält Sie ein technisch notwendiges Cookie für bis
+        zu 90 Tage (§ 25 Abs. 2 Nr. 2 TDDDG); zur Sitzung speichere ich weder
+        IP-Adresse noch Browserkennung. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b
+        DSGVO. Damit niemand Passwörter durchprobiert, zähle ich Anmeldeversuche
+        je IP-Adresse, aber nur als mit einem geheimen Schlüssel gebildeten
+        Hashwert, den ich nach einem Tag lösche (Art. 6 Abs. 1 lit. f DSGVO,
+        mein berechtigtes Interesse an sicheren Konten). Beim Anmelden, Anzeigen
+        eines Anmelde-Codes, Anfordern eines Links und Hinzufügen einer
+        E-Mail-Adresse prüft außerdem der Bot-Schutz des Hosting-Dienstleisters
+        aus Abschnitt 3, ob die Anfrage aus einem echten Browser kommt: Ein
+        Skript auf der Seite wertet technische Merkmale Ihres Browsers und
+        Geräts aus und schickt das Ergebnis mit der Anfrage mit, der
+        Dienstleister bewertet es. Ich erfahre nur, ob die Anfrage als
+        automatisiert gilt, und speichere das nicht. Rechtsgrundlage ist mein
+        berechtigtes Interesse, das massenhafte Anlegen von Konten und den
+        Missbrauch des Mailversands zu verhindern (Art. 6 Abs. 1 lit. f DSGVO);
+        das Auslesen der Browsermerkmale ist dafür unbedingt erforderlich (§ 25
+        Abs. 2 Nr. 2 TDDDG).
       </p>
       <h3>Mit TikTok anmelden und TikTok-Konto verknüpfen</h3>
       <p>
@@ -411,6 +412,32 @@ export function PrivacyDe() {
         lösche ich auch Ihre Pakete, die Verknüpfung samt TikTok-Nutzerkennung
         und -Benutzername und alle Sticker aus Ihrer Unterhaltung und nehme sie
         aus der Galerie.
+      </p>
+      <h3>Mit Google anmelden</h3>
+      <p>
+        Unter „Meine Sticker“ können Sie Ihr Google-Konto mit Ihrem Konto
+        verbinden, um sich danach auch mit Google anzumelden. Ein neues Konto
+        lässt sich mit Google nicht anlegen. Tippen Sie auf „Google verbinden“
+        oder „Mit Google anmelden“, leite ich Sie zu Google weiter, wo Sie sich
+        anmelden und zustimmen. Google übermittelt mir dann die Kennung Ihres
+        Google-Kontos (eine Nummer) und Ihre E-Mail-Adresse bei Google; Namen
+        und Profilbild frage ich nicht an. Zu Ihrem Konto speichere ich nur die
+        Kennung und wann Sie Google verbunden haben. Die E-Mail-Adresse nutze
+        ich nur beim Anmelden und speichere sie nicht: Hat ein Konto dieselbe,
+        bereits bestätigte Adresse, verbinde ich Google beim ersten Anmelden
+        damit. Gehört die Kennung zu keinem Konto, speichere ich nichts.
+        Zugangsschlüssel von Google (Tokens) bewahre ich nicht auf, ich rufe
+        also nie Daten bei Google für Sie ab. Rechtsgrundlage ist Art. 6 Abs. 1
+        lit. b DSGVO. Unter „Meine Sticker“ können Sie Google jederzeit wieder
+        trennen; mit Ihrem Konto lösche ich auch die Verbindung. Die Anmeldung
+        bei Google selbst verarbeitet Google Ireland Limited, Gordon House,
+        Barrow Street, Dublin 4, Irland, in eigener Verantwortung; dabei können
+        Daten an Google LLC in den USA gehen, die nach dem EU-US Data Privacy
+        Framework zertifiziert ist. Näheres steht in der{' '}
+        <a href="https://policies.google.com/privacy?hl=de">
+          Datenschutzerklärung von Google
+        </a>
+        .
       </p>
       <h3>Teilen in der Galerie</h3>
       <p>
@@ -910,29 +937,30 @@ export function PrivacyEn() {
         To see your stickers under “Meine Sticker”, share them in the gallery or
         save stickers as packs, you need an account. It is created with your
         TikTok account (see below); you can add an e-mail address and a password
-        afterwards to sign in without TikTok as well. Some older accounts were
-        created with an e-mail address and a password. I store the e-mail
-        address if you provide one, whether it is confirmed, the password only
-        as a hash, and the times the account was created and changed. I only
-        send a link to confirm the address (also when you add it later) and, if
-        you ask for it, a link to set a new password; for this I use the e-mail
-        service of the cloud provider named above (data centre in Frankfurt). A
-        strictly necessary cookie keeps you signed in for up to 90 days (§ 25
-        (2) no. 2 TDDDG); I store neither your IP address nor your browser’s
-        user agent with the session. The legal basis is Art. 6 (1) (b) GDPR. To
-        stop anyone from trying out passwords, I count sign-in attempts per IP
-        address, but only as a hash created with a secret key, which I delete
-        after a day (Art. 6 (1) (f) GDPR, my legitimate interest in secure
-        accounts). When you sign in, display a sign-in code, request a link or
-        add an e-mail address, the bot protection of the hosting provider from
-        section 3 also checks that the request comes from a real browser: a
-        script on the page evaluates technical features of your browser and
-        device and sends the result along with the request, and the provider
-        assesses it. I only learn whether the request counts as automated, and I
-        do not store that. The legal basis is my legitimate interest in
-        preventing accounts from being created in bulk and the e-mail sending
-        from being misused (Art. 6 (1) (f) GDPR); reading the browser features
-        is strictly necessary for this (§ 25 (2) no. 2 TDDDG).
+        or your Google account (see “Signing in with Google”) afterwards to sign
+        in without TikTok as well. Some older accounts were created with an
+        e-mail address and a password. I store the e-mail address if you provide
+        one, whether it is confirmed, the password only as a hash, and the times
+        the account was created and changed. I only send a link to confirm the
+        address (also when you add it later) and, if you ask for it, a link to
+        set a new password; for this I use the e-mail service of the cloud
+        provider named above (data centre in Frankfurt). A strictly necessary
+        cookie keeps you signed in for up to 90 days (§ 25 (2) no. 2 TDDDG); I
+        store neither your IP address nor your browser’s user agent with the
+        session. The legal basis is Art. 6 (1) (b) GDPR. To stop anyone from
+        trying out passwords, I count sign-in attempts per IP address, but only
+        as a hash created with a secret key, which I delete after a day (Art. 6
+        (1) (f) GDPR, my legitimate interest in secure accounts). When you sign
+        in, display a sign-in code, request a link or add an e-mail address, the
+        bot protection of the hosting provider from section 3 also checks that
+        the request comes from a real browser: a script on the page evaluates
+        technical features of your browser and device and sends the result along
+        with the request, and the provider assesses it. I only learn whether the
+        request counts as automated, and I do not store that. The legal basis is
+        my legitimate interest in preventing accounts from being created in bulk
+        and the e-mail sending from being misused (Art. 6 (1) (f) GDPR); reading
+        the browser features is strictly necessary for this (§ 25 (2) no. 2
+        TDDDG).
       </p>
       <h3>Signing in with TikTok and linking your TikTok account</h3>
       <p>
@@ -964,6 +992,31 @@ export function PrivacyEn() {
         Sticker” you can sign out or delete your account. This also deletes your
         packs, the link including your TikTok user ID and username, and all
         stickers from your conversation and takes them out of the gallery.
+      </p>
+      <h3>Signing in with Google</h3>
+      <p>
+        Under “Meine Sticker” you can connect your Google account to your
+        account, so that you can sign in with Google as well. A new account
+        cannot be created with Google. When you tap “Connect Google” or “Sign in
+        with Google”, I send you to Google, where you sign in and agree. Google
+        then gives me your Google account’s ID (a number) and your e-mail
+        address at Google; I do not request your name or profile picture. With
+        your account I only store the ID and when you connected Google. I only
+        use the e-mail address while signing in and do not store it: if an
+        account has the same, already confirmed address, I connect Google to it
+        the first time you sign in. If the ID does not belong to any account, I
+        store nothing. I do not keep any access keys (tokens) from Google, so I
+        never retrieve data from Google on your behalf. The legal basis is Art.
+        6 (1) (b) GDPR. Under “Meine Sticker” you can disconnect Google at any
+        time; deleting your account also deletes the connection. Google Ireland
+        Limited, Gordon House, Barrow Street, Dublin 4, Ireland, processes the
+        sign-in at Google under its own responsibility; data may go to Google
+        LLC in the USA, which is certified under the EU-US Data Privacy
+        Framework. For details, see{' '}
+        <a href="https://policies.google.com/privacy?hl=en">
+          Google’s privacy policy
+        </a>
+        .
       </p>
       <h3>Sharing in the gallery</h3>
       <p>
