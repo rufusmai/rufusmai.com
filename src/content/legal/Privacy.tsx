@@ -321,28 +321,29 @@ export function PrivacyDe() {
         Kennungen von Sticker, Video und Kommentar und die Zahl der Likes. Damit
         dieselbe Nachricht nur einmal verarbeitet wird und ich Ihre Sticker
         Ihrem Konto zuordnen kann, speichere ich außerdem einen mit einem
-        geheimen Schlüssel gebildeten Hashwert der Unterhaltung. Ihren Namen,
-        Ihre Nutzerkennung, Nachrichten- und Kommentartexte sowie andere
-        Nachrichten speichere ich nicht; Nachrichtentexte durchsucht der Dienst
-        nur nach einem Verknüpfungscode (siehe unten). Ist mit der Unterhaltung
-        noch kein Konto verknüpft, schickt Ihnen der Dienst einmal eine kurze
-        Nachricht, wie Sie an Ihre Sticker kommen; dass er sie geschickt hat,
-        speichere ich zum selben Hashwert, damit Sie sie nur einmal bekommen.
-        Der fertige Sticker liegt unter einer zufälligen Adresse, die nirgends
-        verlinkt ist und von Suchmaschinen nicht aufgenommen wird.
-        Rechtsgrundlage ist die Bereitstellung des von Ihnen angefragten
-        Dienstes (Art. 6 Abs. 1 lit. b DSGVO). Unter „Meine Sticker“ können Sie
-        einzelne Sticker oder Ihr ganzes Konto selbst löschen, auf Wunsch
-        übernehme ich das. Die Nachricht bleibt dabei in Ihrer Unterhaltung mit
-        @stickerpulseapp, und der Dienst liest sie beim nächsten Abruf wieder.
-        Damit ein gelöschter Sticker nicht zurückkommt, behalte ich deshalb von
-        jedem gelöschten Sticker einen Hashwert aus dem Hashwert der
-        Unterhaltung und der Kennung des Stickers oder Kommentars, aus dem sich
-        weder der Sticker noch Ihr TikTok-Konto ablesen lässt; schicken Sie
-        denselben Sticker noch einmal, verarbeite ich ihn nicht. Rechtsgrundlage
-        ist mein berechtigtes Interesse, Ihre Löschung dauerhaft umzusetzen
-        (Art. 6 Abs. 1 lit. f DSGVO). Die Nachrichten selbst verarbeitet TikTok
-        in eigener Verantwortung.
+        geheimen Schlüssel gebildeten Hashwert der Unterhaltung. Ihren
+        Benutzernamen und Ihre Nutzerkennung speichere ich nur, wenn die
+        Unterhaltung mit einem Konto verknüpft ist (siehe „Mit TikTok
+        anmelden“); Nachrichten- und Kommentartexte sowie andere Nachrichten
+        speichere ich nie, Nachrichtentexte durchsucht der Dienst nur nach einem
+        Verknüpfungscode (siehe unten). Ist mit der Unterhaltung noch kein Konto
+        verknüpft, schickt Ihnen der Dienst einmal eine kurze Nachricht, wie Sie
+        an Ihre Sticker kommen; dass er sie geschickt hat, speichere ich zum
+        selben Hashwert, damit Sie sie nur einmal bekommen. Der fertige Sticker
+        liegt unter einer zufälligen Adresse, die nirgends verlinkt ist und von
+        Suchmaschinen nicht aufgenommen wird. Rechtsgrundlage ist die
+        Bereitstellung des von Ihnen angefragten Dienstes (Art. 6 Abs. 1 lit. b
+        DSGVO). Unter „Meine Sticker“ können Sie einzelne Sticker oder Ihr
+        ganzes Konto selbst löschen, auf Wunsch übernehme ich das. Die Nachricht
+        bleibt dabei in Ihrer Unterhaltung mit @stickerpulseapp, und der Dienst
+        liest sie beim nächsten Abruf wieder. Damit ein gelöschter Sticker nicht
+        zurückkommt, behalte ich deshalb von jedem gelöschten Sticker einen
+        Hashwert aus dem Hashwert der Unterhaltung und der Kennung des Stickers
+        oder Kommentars, aus dem sich weder der Sticker noch Ihr TikTok-Konto
+        ablesen lässt; schicken Sie denselben Sticker noch einmal, verarbeite
+        ich ihn nicht. Rechtsgrundlage ist mein berechtigtes Interesse, Ihre
+        Löschung dauerhaft umzusetzen (Art. 6 Abs. 1 lit. f DSGVO). Die
+        Nachrichten selbst verarbeitet TikTok in eigener Verantwortung.
       </p>
       <h3>Konto</h3>
       <p>
@@ -381,24 +382,35 @@ export function PrivacyDe() {
         Angemeldet wird mit TikTok: Die Anmeldeseite zeigt Ihnen einen Code, den
         Sie @stickerpulseapp auf TikTok schicken. Der Dienst aus dem Abschnitt
         „Sticker per Nachricht“ erkennt den Code in Ihrer Nachricht und meldet
-        der Website nur den Code und die Unterhaltung, den übrigen Text
-        speichere ich nicht. Zu Ihrem Konto speichere ich dann den Hashwert der
-        Unterhaltung und den Zeitpunkt der Verknüpfung, über Ihr TikTok-Konto
-        sonst nichts; so erscheinen Ihre Sticker in Ihrem Konto. Benutzte Codes
-        bewahre ich 30 Tage auf, damit eine alte Nachricht keinen neuen Code
-        trifft. Damit ein Anmelde-Code nur den Browser anmeldet, der ihn
-        angezeigt hat, speichert Ihr Browser dafür eine Zufallszahl für bis zu
-        eine Stunde in einem technisch notwendigen Cookie (§ 25 Abs. 2 Nr. 2
-        TDDDG); ich speichere davon nur einen Hashwert, zusammen mit dem Code
-        und dem Zeitpunkt, zu dem die Seite zuletzt nachgefragt hat. Kommt der
-        Code an, sind Sie angemeldet. Gehört die Unterhaltung noch zu keinem
-        Konto, lege ich eines ohne E-Mail-Adresse an, das nur aus der
-        Verknüpfung besteht. Ältere Konten mit E-Mail-Adresse verknüpfen ihr
-        TikTok-Konto einmal auf dieselbe Weise mit einem Code. Rechtsgrundlage
-        ist Art. 6 Abs. 1 lit. b DSGVO. Unter „Meine Sticker“ können Sie sich
-        abmelden oder Ihr Konto löschen. Dabei lösche ich auch Ihre Pakete, die
-        Verknüpfung und alle Sticker aus Ihrer Unterhaltung und nehme sie aus
-        der Galerie.
+        der Website nur den Code, die Unterhaltung und die Nutzerkennung des
+        Absenders, den übrigen Text speichere ich nicht. Zu Ihrem Konto
+        speichere ich dann den Hashwert der Unterhaltung und den Zeitpunkt der
+        Verknüpfung; so erscheinen Ihre Sticker in Ihrem Konto. Außerdem
+        speichere ich zu Ihrem Konto die Nutzerkennung (eine Nummer) und den
+        Benutzernamen Ihres TikTok-Kontos, wie das Postfach von @stickerpulseapp
+        sie anzeigt; den Benutzernamen frische ich höchstens einmal am Tag auf,
+        wenn Sie etwas schicken. Beides sehe nur ich im Verwaltungsbereich von
+        StickerPulse, öffentlich steht es nirgends. Ich brauche es, um Konten
+        bei Meldungen, Missbrauch und Supportanfragen dem richtigen TikTok-Konto
+        zuzuordnen und um zu verstehen, wie der Dienst genutzt wird.
+        Rechtsgrundlage ist mein berechtigtes Interesse an einem sicheren und
+        funktionierenden Dienst (Art. 6 Abs. 1 lit. f DSGVO). Über Ihr
+        TikTok-Konto speichere ich sonst nichts, insbesondere weder Anzeigenamen
+        noch Profilbild. Benutzte Codes bewahre ich 30 Tage auf, damit eine alte
+        Nachricht keinen neuen Code trifft. Damit ein Anmelde-Code nur den
+        Browser anmeldet, der ihn angezeigt hat, speichert Ihr Browser dafür
+        eine Zufallszahl für bis zu eine Stunde in einem technisch notwendigen
+        Cookie (§ 25 Abs. 2 Nr. 2 TDDDG); ich speichere davon nur einen
+        Hashwert, zusammen mit dem Code und dem Zeitpunkt, zu dem die Seite
+        zuletzt nachgefragt hat. Kommt der Code an, sind Sie angemeldet. Gehört
+        die Unterhaltung noch zu keinem Konto, lege ich eines ohne
+        E-Mail-Adresse an, das nur aus der Verknüpfung besteht. Ältere Konten
+        mit E-Mail-Adresse verknüpfen ihr TikTok-Konto einmal auf dieselbe Weise
+        mit einem Code. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Unter
+        „Meine Sticker“ können Sie sich abmelden oder Ihr Konto löschen. Dabei
+        lösche ich auch Ihre Pakete, die Verknüpfung samt TikTok-Nutzerkennung
+        und -Benutzername und alle Sticker aus Ihrer Unterhaltung und nehme sie
+        aus der Galerie.
       </p>
       <h3>Teilen in der Galerie</h3>
       <p>
@@ -872,25 +884,26 @@ export function PrivacyEn() {
         file, the IDs of the sticker, video and comment, and the number of
         likes. So that the same message is processed only once and I can assign
         your stickers to your account, I also store a hash of the conversation,
-        created with a secret key. I do not store your name, your user ID, the
-        text of messages or comments, or any other messages; the service only
-        searches message texts for a linking code (see below). If no account is
-        linked to the conversation yet, the service sends you one short message
-        on how to get your stickers; I store that it did so with the same hash,
-        so that you get it only once. The finished sticker is placed at a random
-        address that is not linked anywhere and not indexed by search engines.
-        The legal basis is providing the service you requested (Art. 6 (1) (b)
-        GDPR). Under “Meine Sticker” (my stickers) you can delete single
-        stickers or your whole account yourself, or I do it at your request. The
-        message stays in your conversation with @stickerpulseapp, and the
-        service reads it again on its next check. So that a deleted sticker does
-        not come back, I keep, for each deleted sticker, a hash made from the
-        hash of the conversation and the ID of the sticker or comment, from
-        which neither the sticker nor your TikTok account can be read; if you
-        send the same sticker again, I do not process it. The legal basis is my
-        legitimate interest in making your deletion permanent (Art. 6 (1) (f)
-        GDPR). TikTok processes the messages themselves under its own
-        responsibility.
+        created with a secret key. I only store your username and user ID if the
+        conversation is linked to an account (see “Signing in with TikTok”); I
+        never store the text of messages or comments, or any other messages, and
+        the service only searches message texts for a linking code (see below).
+        If no account is linked to the conversation yet, the service sends you
+        one short message on how to get your stickers; I store that it did so
+        with the same hash, so that you get it only once. The finished sticker
+        is placed at a random address that is not linked anywhere and not
+        indexed by search engines. The legal basis is providing the service you
+        requested (Art. 6 (1) (b) GDPR). Under “Meine Sticker” (my stickers) you
+        can delete single stickers or your whole account yourself, or I do it at
+        your request. The message stays in your conversation with
+        @stickerpulseapp, and the service reads it again on its next check. So
+        that a deleted sticker does not come back, I keep, for each deleted
+        sticker, a hash made from the hash of the conversation and the ID of the
+        sticker or comment, from which neither the sticker nor your TikTok
+        account can be read; if you send the same sticker again, I do not
+        process it. The legal basis is my legitimate interest in making your
+        deletion permanent (Art. 6 (1) (f) GDPR). TikTok processes the messages
+        themselves under its own responsibility.
       </p>
       <h3>Account</h3>
       <p>
@@ -926,22 +939,31 @@ export function PrivacyEn() {
         You sign in with TikTok: the sign-in page shows you a code, which you
         send to @stickerpulseapp on TikTok. The service from the section
         “Stickers by direct message” finds the code in your message and reports
-        only the code and the conversation to the website; I do not store the
-        rest of the text. With your account I then store the hash of the
-        conversation and the time of linking, and nothing else about your TikTok
-        account; this is how your stickers appear in your account. Used codes
-        are kept for 30 days, so that an old message never matches a new code.
-        So that a sign-in code only signs in the browser that displayed it, your
-        browser stores a random number for up to one hour in a strictly
-        necessary cookie (§ 25 (2) no. 2 TDDDG); I only store a hash of it,
-        together with the code and the time the page last checked. Once the code
-        arrives, you are signed in. If the conversation does not belong to an
-        account yet, I create one without an e-mail address that consists only
-        of the link. Older accounts with an e-mail address link their TikTok
-        account once in the same way, with a code. The legal basis is Art. 6 (1)
-        (b) GDPR. Under “Meine Sticker” you can sign out or delete your account.
-        This also deletes your packs, the link and all stickers from your
-        conversation and takes them out of the gallery.
+        only the code, the conversation and the sender’s user ID to the website;
+        I do not store the rest of the text. With your account I then store the
+        hash of the conversation and the time of linking; this is how your
+        stickers appear in your account. I also store your TikTok account’s user
+        ID (a number) and username with your account, as the inbox of
+        @stickerpulseapp shows them; I refresh the username at most once a day,
+        when you send something. Only I see both, in StickerPulse’s admin area;
+        they are not shown anywhere publicly. I need them to match accounts to
+        the right TikTok account for reports, abuse and support requests, and to
+        understand how the service is used. The legal basis is my legitimate
+        interest in a secure and working service (Art. 6 (1) (f) GDPR). I store
+        nothing else about your TikTok account, in particular neither your
+        display name nor your profile picture. Used codes are kept for 30 days,
+        so that an old message never matches a new code. So that a sign-in code
+        only signs in the browser that displayed it, your browser stores a
+        random number for up to one hour in a strictly necessary cookie (§ 25
+        (2) no. 2 TDDDG); I only store a hash of it, together with the code and
+        the time the page last checked. Once the code arrives, you are signed
+        in. If the conversation does not belong to an account yet, I create one
+        without an e-mail address that consists only of the link. Older accounts
+        with an e-mail address link their TikTok account once in the same way,
+        with a code. The legal basis is Art. 6 (1) (b) GDPR. Under “Meine
+        Sticker” you can sign out or delete your account. This also deletes your
+        packs, the link including your TikTok user ID and username, and all
+        stickers from your conversation and takes them out of the gallery.
       </p>
       <h3>Sharing in the gallery</h3>
       <p>
