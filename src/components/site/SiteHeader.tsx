@@ -82,9 +82,11 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        {/* Hover and the current page share the brand's one hover surface,
-            the pale accent with terracotta text, as in the customer portal's
-            sidebar. */}
+        {/* Hover and the current page share one look, as in the customer
+            portal's sidebar: a terracotta pill. The header is transparent over
+            the page, so the pill is `primary` at 10% rather than the opaque
+            `accent`, which stood out as a pale patch on anything darker than
+            the page. Terracotta text holds 4.5:1 on it over `background`. */}
         <nav aria-label={t('primary')} className="hidden md:block">
           <ul className="flex items-center gap-1">
             {NAV_ITEMS.map((item) => {
@@ -95,9 +97,9 @@ export function SiteHeader() {
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
                     className={cn(
-                      'rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 hover:bg-accent hover:text-accent-foreground',
+                      'rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 hover:bg-primary/10 hover:text-primary',
                       active
-                        ? 'bg-accent text-accent-foreground'
+                        ? 'bg-primary/10 text-primary'
                         : 'text-muted-foreground'
                     )}
                   >
