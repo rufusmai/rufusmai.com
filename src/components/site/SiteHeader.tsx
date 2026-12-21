@@ -82,6 +82,9 @@ export function SiteHeader() {
           </span>
         </Link>
 
+        {/* Hover and the current page share the brand's one hover surface,
+            the pale accent with terracotta text, as in the customer portal's
+            sidebar. */}
         <nav aria-label={t('primary')} className="hidden md:block">
           <ul className="flex items-center gap-1">
             {NAV_ITEMS.map((item) => {
@@ -92,14 +95,13 @@ export function SiteHeader() {
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
                     className={cn(
-                      'relative rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 hover:text-primary',
-                      active ? 'text-primary' : 'text-muted-foreground'
+                      'rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 hover:bg-accent hover:text-accent-foreground',
+                      active
+                        ? 'bg-accent text-accent-foreground'
+                        : 'text-muted-foreground'
                     )}
                   >
                     {t(item.key)}
-                    {active && (
-                      <span className="absolute inset-x-4 -bottom-0.5 h-px bg-primary" />
-                    )}
                   </Link>
                 </li>
               );
