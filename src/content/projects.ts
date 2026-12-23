@@ -57,7 +57,7 @@ const pounce: Project = {
   ],
   image: pounceImage,
   logo: { src: pounceLogo, alt: 'Pounce' },
-  demoUrl: 'https://pounce.demo.rufusmai.com',
+  liveUrl: 'https://pounce.rufusmai.com',
   status: { de: 'Invite-only Beta', en: 'Invite-only beta' },
   problem: {
     de: 'Gute Angebote auf Kleinanzeigen sind nach Minuten weg. Den ganzen Tag Suchen zu aktualisieren ist mühsam, und Betrugsversuche oder weite Abholwege kosten Zeit.',
@@ -124,7 +124,7 @@ const zeigLi: Project = {
   ],
   image: zeigLiImage,
   logo: { src: zeigLiLogo, alt: 'zeig.li' },
-  demoUrl: 'https://zeig-li.demo.rufusmai.com',
+  liveUrl: 'https://zeig.li',
   sourceUrl: 'https://github.com/rufusmai/zeig.li',
   status: { de: 'Live', en: 'Live' },
   highlights: {
@@ -225,10 +225,9 @@ const mcone: Project = {
   },
 };
 
-// The demo shows the site in Rufus's design, from before the 2025 redesign.
-// The gallery dropped the name ludwig space in 2023/24, so the demo already
-// says Behncke Gallery. The 2025 design is not Rufus's, only its technical
-// build. The old slug ludwig-space redirects here (src/proxy.ts).
+// The pictures show the site in Rufus's design, from before the 2025 redesign.
+// The 2025 design is not Rufus's, only its technical build. The old slug
+// ludwig-space redirects here (src/proxy.ts).
 const behnckeGallery: Project = {
   slug: 'behncke-gallery',
   brand: 'consulting',
@@ -262,11 +261,10 @@ const behnckeGallery: Project = {
   image: behnckeGalleryImage,
   scrollImage: behnckeGalleryFullImage,
   logo: { src: behnckeGalleryLogo, alt: 'Behncke Gallery' },
-  demoUrl: 'https://behncke-gallery.demo.rufusmai.com',
   liveUrl: 'https://behncke-gallery.com',
   snapshotNote: {
-    de: 'Die Demo zeigt die Seite vor dem Redesign 2025 – mit meinem Design. Das heutige Design der Behncke Gallery stammt nicht von mir, nur die technische Umsetzung. Formulare und Newsletter sind in der Demo deaktiviert.',
-    en: 'The demo shows the site before the 2025 redesign – with my design. Today’s Behncke Gallery design is not mine, only its technical build. Forms and newsletter are disabled in the demo.',
+    de: 'Es zeigt die Seite vor dem Redesign 2025 – mit meinem Design. Das heutige Design der Behncke Gallery stammt nicht von mir, nur die technische Umsetzung.',
+    en: 'It shows the site before the 2025 redesign – with my design. Today’s Behncke Gallery design is not mine, only its technical build.',
   },
   highlights: {
     de: [
@@ -362,11 +360,10 @@ const numi: Project = {
   image: numiImage,
   scrollImage: numiFullImage,
   logo: { src: numiLogo, alt: 'numi' },
-  demoUrl: 'https://numi.demo.rufusmai.com',
   liveUrl: 'https://numi.digital',
   snapshotNote: {
-    de: 'Die Demo zeigt den Stand vor dem Relaunch im Frühjahr 2026. Formulare und Tracking sind dort deaktiviert.',
-    en: 'The demo shows the state before the spring 2026 relaunch. Forms and tracking are disabled there.',
+    de: 'Es zeigt die Website vor dem Relaunch im Frühjahr 2026.',
+    en: 'It shows the website before the spring 2026 relaunch.',
   },
   highlights: {
     de: [
@@ -470,8 +467,8 @@ const immoauk: Project = {
   status: { de: 'Projekt beendet', en: 'Project ended' },
   ended: true,
   snapshotNote: {
-    de: 'Es gibt keine, die Plattform ist inzwischen offline. Das Bild zeigt die Startseite im Oktober 2021, wiederhergestellt aus dem Internet Archive.',
-    en: 'There is none, as the platform is offline now. The picture shows its home page in October 2021, restored from the Internet Archive.',
+    de: 'Die Plattform ist inzwischen offline. Das Bild zeigt die Startseite im Oktober 2021, wiederhergestellt aus dem Internet Archive.',
+    en: 'The platform is offline now. The picture shows its home page in October 2021, restored from the Internet Archive.',
   },
   highlights: {
     de: [
@@ -567,12 +564,7 @@ const oppermann: Project = {
   image: oppermannImage,
   scrollImage: oppermannFullImage,
   logo: { src: oppermannLogo, alt: 'Naturheilkunde Oppermann' },
-  demoUrl: 'https://oppermann.demo.rufusmai.com',
   liveUrl: 'https://www.naturheilkunde-oppermann.de',
-  snapshotNote: {
-    de: 'Die Demo ist ein statischer Klon der WordPress-Seite. Kontaktformular und Online-Terminbuchung sind dort deaktiviert, die Karte ist ein einfaches Google-Maps-Embed.',
-    en: 'The demo is a static clone of the WordPress site. The contact form and online booking are disabled there, and the map is a plain Google Maps embed.',
-  },
   highlights: {
     de: [
       'Eigenes WordPress-Theme mit Tailwind CSS statt Page-Builder',

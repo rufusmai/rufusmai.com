@@ -104,7 +104,7 @@
     "consulting": {
       "eyebrow": "Consulting",
       "title": "Project portfolio",
-      "lead": "From long-term partnerships to a platform for property auctions. Click through the live demos or read how the projects came about.",
+      "lead": "From long-term partnerships to a platform for property auctions. Visit the websites or read how the projects came about.",
       "cta": "More on projects",
       "carousel": {
         "label": "Project portfolio",
@@ -136,7 +136,7 @@
     "work": {
       "eyebrow": "Case studies",
       "title": "What these projects achieved",
-      "lead": "Two long-term partnerships, each with a live demo of the site as I built it – and a platform for property auctions from my time as a working student.",
+      "lead": "Two long-term partnerships – and a platform for property auctions from my time as a working student.",
       "more": {
         "show": "Show more projects",
         "hide": "Show fewer projects"
@@ -240,7 +240,7 @@
     "highlights": "Highlights",
     "outcome": "Outcome",
     "credits": "Team",
-    "snapshot": "About the demo"
+    "snapshot": "About the picture"
   },
   "contact": {
     "meta": {

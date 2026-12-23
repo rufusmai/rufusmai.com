@@ -39,7 +39,10 @@ export interface Project {
   /** A tall screenshot that scrolls inside the preview frame on cards */
   scrollImage?: StaticImageData;
   logo: ProjectLogo;
-  /** Live demo snapshot on demo.rufusmai.com */
+  /**
+   * Live demo on demo.rufusmai.com, `https://{slug}.demo.rufusmai.com`. No
+   * project has one while the demos are turned off there
+   */
   demoUrl?: string;
   liveUrl?: string;
   /** Short proof points for cards and the consulting page */
@@ -59,6 +62,7 @@ export interface Project {
   extra?: boolean;
   /** Public source code, linked with the GitHub logo */
   sourceUrl?: string;
+  /** What the picture shows when the site looks different today, or is gone */
   snapshotNote?: Localized;
   credits?: { name: string; role: Localized }[];
 }
